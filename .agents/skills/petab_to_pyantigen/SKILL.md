@@ -232,3 +232,21 @@ Expect agreement of ~1e-8 or better. `tests/test_zheng.py` is the template for a
   had its selection-matrix check it was 0.25 s (57 RoadRunner replays per model per call) and a project that re-read its data CSV inside
   `Loss_config` per call cost 0.3 s more: cache anything a `loss_config` function reads (`functools.lru_cache`). Profile with `cProfile` around
   `AmiciGradient.linear_gradient` after one warm call; time a fit's s/eval only from a warm AMICI cache.
+
+## 11. Pitfalls found on SalazarCavazos_MBoC2020 (a rule-based model exported as 618 reactions among species_1 ... species_75)
+
+* **Recover the structure from the reactions, not from names** (the SBML has none; the display names were removed as noise). Group the reactions by their
+  rate-law parameters and count: each group's size is a product of the state counts (324 dimerization reactions = 18 x 18 ordered pairs, 36 dissociations = 2 forms x 18 states, 24 adaptor
+  bindings = 4 forms x 6 states with the site phosphorylated). The counts fix the state space (here 3 x 3 x 2 = 18 states x 4 forms + 3 free species = 75) before any labelling.
+* **Prove the pattern, do not eyeball it**: `tests/test_salazar.py::_isomorphism` colour-refines the union of PEtab's and the generated reaction graphs from a few anchor species
+  (reaction colour = its rate-law parameters, species colour = the colours of its reactions) until the partition is stable. A network without symmetry ends with every class one-to-one, which maps the
+  anonymous species onto the named ones and lets every PEtab reaction be checked to have exactly one image. Plain propagation stalls on the donor / receiver symmetry; refinement does not. The same mapping lets
+  the 75 derivatives be compared at random states.
+* **Observables that are SBML assignment rules (sums of species)** are time-varying: the reference must read them at every output time (`r.getAssignmentRuleIds()` in the selections), not
+  `r[...]` after the run. A time course that is constant at its last value is the symptom.
+* **A number in `noiseParameters`** (0.67, 0.69 ...) is a sigma declared for that measurement: a `sigma_<observable>` column in the data and `"noise_column"` in the loss config; the engine scores
+  `0.5 sum (r / sigma_i)^2 + sum ln sigma_i` (PEtab's likelihood without N/2 ln 2 pi) and every sigma is known, so LM works. `compare_fits.score` treats a numeric noise value as that point's declared sigma.
+* **A species set by the condition** (`EGF = EGFconc * NA * Vextra`) is set in `Update_parameters` on the species, in molecules; species initial amounts that are expressions of fitted parameters (GRB2, SHC1 totals) go in
+  `_InitialConditions.csv` (AMICI) and an `Update_opt_parameters` hook (RoadRunner), as in section 10.
+* **The published parameters need not be the optimum**: here all AMICI routes found 350.321 against the published 350.647, on a bound. Compare against the best fit, not only PEtab's number, and use several starts.
+* **`plot_fits.panel_keys`**: an observable that is a time course in one condition and a single time in others gets two panels (time course, dose response); a dose axis spanning two decades is logarithmic.

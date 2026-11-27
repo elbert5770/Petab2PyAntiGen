@@ -75,7 +75,11 @@ def panel_keys(problem):
     pairs = list(dict.fromkeys(zip(m["simulationConditionId"], m["observableId"])))
     if len(conds) > 1 and len(pairs) == len(conds):
         return [{"conds": [c], "obs": None, "xmap": None, "title": c.replace("model1_", "").replace("_", " ")} for c in conds]
-    if len(pairs) <= 20:
+    # an observable that is a time course in one condition and a single time in others (SalazarCavazos: 25 nM over 60-300 s, three doses at 300 s)
+    # gets two panels, so it is not one panel per (condition, observable)
+    per_cond = m.groupby(["observableId", "simulationConditionId"])["time"].nunique()
+    mixed = any(len({v > 1 for v in g.values}) > 1 for _o, g in per_cond.groupby(level=0))
+    if len(pairs) <= 20 and not mixed:
         return [{"conds": [c], "obs": o, "xmap": None,
                  "title": o.replace("observable_", "") if len(conds) == 1 else f"{c.replace('model1_', '')}: {o}"} for c, o in pairs]
     out = []
@@ -85,19 +89,23 @@ def panel_keys(problem):
     if "observableParameters" in m and (m.groupby("observableId")["observableParameters"].nunique() > 1).any():
         keys.append("observableParameters")
     for key, g in m.groupby(keys, sort=False):
-        obs, series = (key[0], key[1]) if len(keys) == 2 else (key, None)
+        obs, series = (key[0], key[1]) if len(keys) == 2 else (key[0] if isinstance(key, tuple) else key, None)
         used = list(dict.fromkeys(g["simulationConditionId"]))
         suffix = ""
         if series is not None and m[m["observableId"] == obs]["observableParameters"].nunique() > 1:
             suffix = " (" + (re.search(r"nExpID\d", str(series)).group(0) if re.search(r"nExpID\d", str(series)) else str(series)) + ")"
-        if g.groupby("simulationConditionId")["time"].nunique().max() > 1:           # a time course (one condition)
-            out.append({"conds": used, "obs": obs, "series": series if suffix else None, "xmap": None,
-                        "title": obs.replace("__", " ").replace("observable_", "") + suffix})
-            continue
+        times = g.groupby("simulationConditionId")["time"].nunique()
+        if times.max() > 1:                                                          # a time course (one condition)
+            course = [c for c in used if times[c] > 1]
+            out.append({"conds": course, "obs": obs, "series": series if suffix else None, "xmap": None,
+                        "title": obs.replace("__", " ").replace("observable_", "") + suffix + (" (time course)" if len(course) < len(used) else "")})
+            used = [c for c in used if times[c] == 1]                                 # the conditions measured once: below, against their dose
+            if not used:
+                continue
         table = problem.conditions.loc[used].apply(pd.to_numeric, errors="coerce")
         column = max(table.columns, key=lambda c: table[c].nunique())
-        if len(used) <= 4:                    # a few conditions that differ in several quantities (Smith 3B): one tick each, labelled
-            varying = [c for c in table.columns if table[c].nunique() > 1]
+        varying = [c for c in table.columns if table[c].nunique() > 1]
+        if len(used) <= 4 and len(varying) != 1:      # a few conditions that differ in several quantities (Smith 3B): one tick each, labelled
             labels = ["\n".join(f"{c.replace('extracellular_ROS', 'H2O2')} {table.loc[u, c]:g}" for c in varying) or u for u in used]
             out.append({"conds": used, "obs": obs, "xmap": {c: i for i, c in enumerate(used)}, "xlabel": "condition",
                         "ticks": labels, "title": obs.replace("__", " ")})
@@ -149,7 +157,7 @@ def main(argv=None):
     order = sorted(drawn, key=lambda k: nll[k])
     best = min(nll[k] for k in order)
     spare = iter(SPARE)
-    colors = {k: ROUTE_COLOR.get(k) or next(spare) for k in order}
+    colors = {k: ROUTE_COLOR.get(k) or ROUTE_COLOR.get(re.sub(r"_seed\d+$", "", k)) or next(spare) for k in order}      # a route keeps its colour at any start
 
     import matplotlib
     matplotlib.use("Agg")
@@ -161,7 +169,7 @@ def main(argv=None):
     dec = 3 if spread < 5 else 1                           # show the digits that tell the routes apart
     long_legend = len(order) > 4                           # many routes: the legend goes under the panels, in two columns
     nrows = math.ceil((len(panels) + (0 if long_legend else 1)) / ncols)
-    fig, axes = plt.subplots(nrows, ncols, figsize=(3.6 * ncols, 2.7 * nrows + 0.8), facecolor=SURFACE, squeeze=False)
+    fig, axes = plt.subplots(nrows, ncols, figsize=(3.6 * ncols, 2.7 * nrows + 0.8 + (0.21 * math.ceil((len(order) + len(failed) + 2) / 2) if long_legend else 0)), facecolor=SURFACE, squeeze=False)
     axes = axes.ravel()
     meas = problem.measurements
     conds_all = list(dict.fromkeys(meas["simulationConditionId"]))
@@ -194,7 +202,7 @@ def main(argv=None):
             ax.set_xticks(range(len(panel["conds"])), panel.get("ticks") or [c.split("__")[-1] for c in panel["conds"]],
                           fontsize=6.5)
             ax.set_xlim(-0.5, len(panel["conds"]) - 0.5)
-        elif xmap is not None and (lambda pos: len(pos) > 1 and max(pos) / min(pos) > 100)([v for v in xmap.values() if v > 0]):
+        elif xmap is not None and (lambda pos: len(pos) > 1 and max(pos) / min(pos) >= 99)([v for v in xmap.values() if v > 0]):
             if min(xmap.values()) > 0:
                 ax.set_xscale("log")
             else:                                         # a dose of zero is there too (Schwen's IR sum)

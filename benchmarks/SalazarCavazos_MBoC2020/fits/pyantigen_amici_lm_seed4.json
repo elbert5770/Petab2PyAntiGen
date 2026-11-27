@@ -1,0 +1,30 @@
+{
+ "problem": "SalazarCavazos_MBoC2020",
+ "label": "pyantigen_amici_lm_seed4",
+ "route": "PyAntiGen / amici / LM",
+ "spec": "OPTIMIZATION_Salazar_lm",
+ "backend": "amici",
+ "method": "LM",
+ "sigma": "declared",
+ "exact_derivatives": true,
+ "observables": "column",
+ "derivatives": "chain rule, exact",
+ "seed": 4,
+ "note": "",
+ "params": {
+  "GRB2_total__FREE": 369961.9793903924,
+  "SHC1_total__FREE": 1000000.0,
+  "kdephosY1068__FREE": 2.1510038924969663,
+  "kdephosYN__FREE": 0.017011994235221345,
+  "ratio_kpkd_Y1068__FREE": 0.11565635013847357,
+  "ratio_kpkd_YN__FREE": 0.4440183006745327
+ },
+ "objective": 350.32071925587775,
+ "success": true,
+ "message": "converged: newton decrement 3.6e-05 < 0.0001 (projected gradient 0.143)",
+ "nfev": 30,
+ "nit": 30,
+ "wall_s": 17.3,
+ "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+ "python": "3.12.3"
+}

@@ -1,0 +1,30 @@
+{
+ "problem": "SalazarCavazos_MBoC2020",
+ "label": "pyantigen_roadrunner_neldermead",
+ "route": "PyAntiGen / roadrunner / Nelder-Mead",
+ "spec": "OPTIMIZATION_Salazar",
+ "backend": "roadrunner",
+ "method": "Nelder-Mead",
+ "sigma": "declared",
+ "exact_derivatives": true,
+ "observables": "column",
+ "derivatives": "chain rule, exact",
+ "seed": 1,
+ "note": "",
+ "params": {
+  "GRB2_total__FREE": 373213.67059411906,
+  "SHC1_total__FREE": 1000000.0,
+  "kdephosY1068__FREE": 1.01517591693023,
+  "kdephosYN__FREE": 0.01692066957025849,
+  "ratio_kpkd_Y1068__FREE": 0.11439510486494255,
+  "ratio_kpkd_YN__FREE": 0.4421579530958678
+ },
+ "objective": 350.40557520155113,
+ "success": true,
+ "message": "Optimization terminated successfully.",
+ "nfev": 221,
+ "nit": 125,
+ "wall_s": 19.3,
+ "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+ "python": "3.12.3"
+}

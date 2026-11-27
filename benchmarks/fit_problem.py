@@ -91,7 +91,7 @@ def main(argv=None):
     rep = next(iter(experiment.replicates.values()))
     elem = next(iter(spec.groups.values()))["loss_elements"][0]
     lc = elem["loss_config"](rep) if callable(elem["loss_config"]) else elem["loss_config"]
-    n_known = sum("sigma_method" in o for o in lc["observables"])           # declared sigmas: all, some (Weber) or none
+    n_known = sum(("sigma_method" in o or "noise_column" in o) for o in lc["observables"])           # declared sigmas: all, some (Weber) or none
     result = {
         "problem": args.problem, "label": args.label, "route": f"PyAntiGen / {backend} / {spec.method}" + (" / smoothed switch" if os.environ.get("SMITH_PIP3_SWITCH_EPS") else ""), "spec": args.spec,
         "backend": backend, "method": spec.method, "sigma": ("declared" if n_known == len(lc["observables"]) else "profiled, some declared" if n_known else "profiled"),

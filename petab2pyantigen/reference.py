@@ -133,13 +133,15 @@ def simulate_petab(problem: PetabProblem, parameters: dict[str, float] | None = 
         if len(times) < 2:                  # RoadRunner needs a start and one more time (a condition measured only at t = 0)
             times = np.concatenate([times, [times[0] + 1.0]])
         # a species in a formula is its concentration, unless the SBML says hasOnlySubstanceUnits (then its amount)
-        res = r.simulate(times=times, selections=["time"] + [s if s in substance_only else f"[{s}]" for s in species])
-        sim_df = pd.DataFrame(res, columns=["time"] + species)
+        # an assignment-rule variable (Salazar's pY1068, EGFRtot: sums of species) moves with time, so it is read at every time
+        ruled = [v for v in r.getAssignmentRuleIds() if v not in species]
+        res = r.simulate(times=times, selections=["time"] + [s if s in substance_only else f"[{s}]" for s in species] + ruled)
+        sim_df = pd.DataFrame(res, columns=["time"] + species + ruled)
         glob = {p: r[p] for p in r.model.getGlobalParameterIds()}
         for _, m in block.iterrows():
             obs = problem.observables.loc[m["observableId"]]
             line = sim_df.loc[np.isclose(sim_df["time"], m["time"])].iloc[0]
-            ns = {**pars, **glob, **{s: line[s] for s in species}, **placeholders(m, pars, "observable", "observableParameters")}
+            ns = {**pars, **glob, **{s: line[s] for s in species + ruled}, **placeholders(m, pars, "observable", "observableParameters")}
             y = float(_eval(obs["observableFormula"], ns))
             rows.append({**m.to_dict(), "simulation": y})
     return pd.DataFrame(rows)

@@ -54,3 +54,11 @@ def schwen_petab():
     if not (d / "problem.yaml").exists():
         pytest.skip(f"PEtab Schwen_PONE2014 not found at {d} (set PETAB_BENCHMARK_DIR)")
     return d
+
+
+@pytest.fixture(scope="session")
+def salazar_petab():
+    d = BENCHMARK / "problems" / "SalazarCavazos_MBoC2020" / "v1"
+    if not (d / "problem.yaml").exists():
+        pytest.skip(f"PEtab SalazarCavazos_MBoC2020 not found at {d} (set PETAB_BENCHMARK_DIR)")
+    return d

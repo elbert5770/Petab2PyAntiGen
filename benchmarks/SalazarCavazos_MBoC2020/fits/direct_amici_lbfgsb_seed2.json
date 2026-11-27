@@ -1,0 +1,27 @@
+{
+ "problem": "SalazarCavazos_MBoC2020",
+ "label": "direct_amici_lbfgsb_seed2",
+ "route": "PEtab -> AMICI directly / L-BFGS-B",
+ "backend": "amici",
+ "method": "L-BFGS-B",
+ "sigma": "estimated jointly (PEtab parameters)",
+ "exact_derivatives": true,
+ "seed": 2,
+ "params": {
+  "GRB2_total__FREE": 369971.7951585586,
+  "SHC1_total__FREE": 1000000.0,
+  "kdephosY1068__FREE": 2.172590678658603,
+  "kdephosYN__FREE": 0.017013859728180182,
+  "ratio_kpkd_Y1068__FREE": 0.11566777730201253,
+  "ratio_kpkd_YN__FREE": 0.44405992065239874
+ },
+ "objective": 350.32070742268235,
+ "success": false,
+ "message": "ABNORMAL: ",
+ "nfev": 113,
+ "nit": 54,
+ "wall_s": 24.4,
+ "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+ "python": "3.12.3",
+ "note": "objective = -llh + priors - N/2 ln(2 pi) - N_est/2 (N_est: points of estimated noise parameters); solver rtol 1e-08, atol 1e-10, retry [(1e-06, 1e-08), (1e-05, 1e-07), (0.0001, 1e-06)]"
+}

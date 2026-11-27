@@ -1,0 +1,27 @@
+{
+ "problem": "SalazarCavazos_MBoC2020",
+ "label": "direct_amici_lbfgsb",
+ "route": "PEtab -> AMICI directly / L-BFGS-B",
+ "backend": "amici",
+ "method": "L-BFGS-B",
+ "sigma": "estimated jointly (PEtab parameters)",
+ "exact_derivatives": true,
+ "seed": 1,
+ "params": {
+  "GRB2_total__FREE": 369961.7338571674,
+  "SHC1_total__FREE": 1000000.0,
+  "kdephosY1068__FREE": 2.169349014252724,
+  "kdephosYN__FREE": 0.017013191978923585,
+  "ratio_kpkd_Y1068__FREE": 0.11566668532816973,
+  "ratio_kpkd_YN__FREE": 0.4440559356659356
+ },
+ "objective": 350.3207101522493,
+ "success": true,
+ "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+ "nfev": 78,
+ "nit": 46,
+ "wall_s": 17.7,
+ "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+ "python": "3.12.3",
+ "note": "objective = -llh + priors - N/2 ln(2 pi) - N_est/2 (N_est: points of estimated noise parameters); solver rtol 1e-08, atol 1e-10, retry [(1e-06, 1e-08), (1e-05, 1e-07), (0.0001, 1e-06)]"
+}

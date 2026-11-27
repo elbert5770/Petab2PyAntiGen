@@ -1,0 +1,30 @@
+{
+ "problem": "SalazarCavazos_MBoC2020",
+ "label": "pyantigen_amici_lbfgsb_seed2",
+ "route": "PyAntiGen / amici / L-BFGS-B",
+ "spec": "OPTIMIZATION_Salazar_amici",
+ "backend": "amici",
+ "method": "L-BFGS-B",
+ "sigma": "declared",
+ "exact_derivatives": true,
+ "observables": "column",
+ "derivatives": "chain rule, exact",
+ "seed": 2,
+ "note": "",
+ "params": {
+  "GRB2_total__FREE": 369962.91518158244,
+  "SHC1_total__FREE": 1000000.0,
+  "kdephosY1068__FREE": 2.168091318037544,
+  "kdephosYN__FREE": 0.017013326652945228,
+  "ratio_kpkd_Y1068__FREE": 0.11566623901139503,
+  "ratio_kpkd_YN__FREE": 0.4440481534969739
+ },
+ "objective": 350.32071132382805,
+ "success": true,
+ "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+ "nfev": 65,
+ "nit": 53,
+ "wall_s": 29.1,
+ "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+ "python": "3.12.3"
+}

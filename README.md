@@ -323,3 +323,41 @@ The fits ran against PyAntiGen at a9a9483 plus the initial-sensitivity fix.
 `benchmarks/Schwen_PONE2014/` holds the comparison, `fits.png` and the size comparison. No Levenberg-Marquardt route: PEtab estimates two noise parameters and least squares needs every sigma declared.
 Compression: the definition is 2.2x smaller than SBML + conditions in bytes but 3.1x larger than the clean Tellurium Antimony (a 12-reaction model is too small for a loop to pay);
 the measurement table (36 kB of repeated ids) becomes an 11 kB data file.
+
+## SalazarCavazos_MBoC2020
+
+EGFR dimerization, multisite phosphorylation and binding of GRB2 and SHC1 (Salazar-Cavazos et al., Mol Biol Cell 2020), generated from a rule-based
+model: **618 reactions among 75 species named `species_1` ... `species_75`**, 4 conditions (an EGF dose and a 25 nM time course), 18 measurements of three
+observables (percent of the receptor phosphorylated at Y1068, at Y1173, or anywhere), a declared sigma on every measurement, 6 estimated parameters.
+
+* `antimony_modules/Signaling/egfr_grb2_shc1_SalazarCavazos_MBoC2020.py`: the anonymous species are 18 modification states of one receptor (Y1068
+  unphosphorylated / phosphorylated / GRB2-bound; Y1173 unphosphorylated / phosphorylated / SHC1-bound; the other tyrosines unphosphorylated /
+  phosphorylated) in four forms (free, ligand-bound, dimer donor, dimer receiver), plus EGF, GRB2 and SHC1: 72 + 3 = 75. The 618 reactions are **eight
+  loops** over them (the counts add up exactly: 18 + 18 ligand, 324 dimerization over ordered pairs, 36 dissociation, 42 phosphorylation, 84 dephosphorylation, 96 adaptor).
+  I found the structure from the reaction counts and rate-law parameters, not from names (the SBML has none).
+* `tests/test_salazar.py` does not take that on trust: it matches PEtab's reaction graph against the generated one by colour refinement from four anchor species
+  (EGF, free EGFR, GRB2, SHC1), which maps **all 75 species one to one, with every one of PEtab's 618 reactions having exactly one image with the same
+  rate-law parameters**, and then compares all 75 time derivatives at random states and parameters (1e-9).
+* The noise is a number in each row of `measurements.tsv` (`noiseParameters` = 0.67, 0.69, ...): a sigma column next to each measurement in the data file and
+  `noise_column` in the loss config. Nothing is profiled, so Levenberg-Marquardt is a route here. `compare_fits` scores a numeric noise value as a declared sigma of that point.
+* `EGFconc` (M) is the condition: the EGF species is set in `Update_parameters` (`EGFconc * NA * Vextra` molecules). The free GRB2 and SHC1 are initial amounts of the fitted totals
+  (expressions in `_InitialConditions.csv` for AMICI, a hook for RoadRunner), as for Schwen's receptors.
+* Found on the way: the reference simulator read rule variables (`pY1068`, `EGFRtot`: sums of species) once after the run instead of at each time, so a
+  time course came out constant. It now selects them at every output time.
+
+```powershell
+cd problems\SalazarCavazos_MBoC2020
+python Model_run.py --simulate Salazar               # figure in results/SalazarCavazos_MBoC2020/
+python Model_run.py --optimize Salazar --no-fit      # the objective at PEtab's parameters: NLL 350.647 (-log L 367.188)
+python Model_run.py --optimize SalazarLM             # WSL: Levenberg-Marquardt, every sigma declared
+```
+
+Checked against PEtab: observables to ~4e-10 relative at the nominal and at random parameters (a random set moves the GRB2 and SHC1 totals); the engine's objective equals the reference's;
+this `simulations.tsv` is a real simulation (1.3e-8).
+
+**PEtab's published parameters are not the optimum.** Every AMICI route from five perturbed starts ends at NLL 350.3207, **0.326 below the published 350.647**, with `SHC1_total` on its upper bound (1e6)
+and `GRB2_total` at 3.7e5: PyAntiGen's LM in 27 to 32 evaluations and 17 to 18 s, its L-BFGS-B in 51 to 83 evaluations and 26 to 35 s (0.5 s per evaluation), PEtab straight through AMICI in 37 to 119 evaluations and 8 to 26 s
+(0.22 s per evaluation; two of its five runs ended with L-BFGS-B's "ABNORMAL" line-search message at that same optimum). Nelder-Mead on RoadRunner stops 0.007 to 0.085 short after 221 to 841 evaluations. The model reproduces the data poorly
+(the phosphorylation is faster than the 60 s of the first measurement, so the time courses are flat while the data rise; the dose response flattens where the data do not), which is PEtab's problem and not a conversion error.
+`benchmarks/SalazarCavazos_MBoC2020/` holds the comparison, `fits.png` and the size comparison. **Compression: the definition is 43x smaller in bytes than SBML + conditions (11 kB against 493 kB; 4.8x after gzip) and 6.2x smaller than the clean Tellurium Antimony (195 against 910 code lines)**,
+the largest saving of the problems so far; the estimation problem is tiny (6 parameters, 18 measurements) and 3.9x larger on PyAntiGen's side.

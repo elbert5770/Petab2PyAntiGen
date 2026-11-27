@@ -1,0 +1,696 @@
+compartment C1 := V_C1
+
+substanceOnly species EGFR_Bound_gpp_C1 in C1
+substanceOnly species EGFR_Bound_gpu_C1 in C1
+substanceOnly species EGFR_Bound_gsp_C1 in C1
+substanceOnly species EGFR_Bound_gsu_C1 in C1
+substanceOnly species EGFR_Bound_gup_C1 in C1
+substanceOnly species EGFR_Bound_guu_C1 in C1
+substanceOnly species EGFR_Bound_ppp_C1 in C1
+substanceOnly species EGFR_Bound_ppu_C1 in C1
+substanceOnly species EGFR_Bound_psp_C1 in C1
+substanceOnly species EGFR_Bound_psu_C1 in C1
+substanceOnly species EGFR_Bound_pup_C1 in C1
+substanceOnly species EGFR_Bound_puu_C1 in C1
+substanceOnly species EGFR_Bound_upp_C1 in C1
+substanceOnly species EGFR_Bound_upu_C1 in C1
+substanceOnly species EGFR_Bound_usp_C1 in C1
+substanceOnly species EGFR_Bound_usu_C1 in C1
+substanceOnly species EGFR_Bound_uup_C1 in C1
+substanceOnly species EGFR_Bound_uuu_C1 in C1
+substanceOnly species EGFR_Donor_gpp_C1 in C1
+substanceOnly species EGFR_Donor_gpu_C1 in C1
+substanceOnly species EGFR_Donor_gsp_C1 in C1
+substanceOnly species EGFR_Donor_gsu_C1 in C1
+substanceOnly species EGFR_Donor_gup_C1 in C1
+substanceOnly species EGFR_Donor_guu_C1 in C1
+substanceOnly species EGFR_Donor_ppp_C1 in C1
+substanceOnly species EGFR_Donor_ppu_C1 in C1
+substanceOnly species EGFR_Donor_psp_C1 in C1
+substanceOnly species EGFR_Donor_psu_C1 in C1
+substanceOnly species EGFR_Donor_pup_C1 in C1
+substanceOnly species EGFR_Donor_puu_C1 in C1
+substanceOnly species EGFR_Donor_upp_C1 in C1
+substanceOnly species EGFR_Donor_upu_C1 in C1
+substanceOnly species EGFR_Donor_usp_C1 in C1
+substanceOnly species EGFR_Donor_usu_C1 in C1
+substanceOnly species EGFR_Donor_uup_C1 in C1
+substanceOnly species EGFR_Donor_uuu_C1 in C1
+substanceOnly species EGFR_Free_gpp_C1 in C1
+substanceOnly species EGFR_Free_gpu_C1 in C1
+substanceOnly species EGFR_Free_gsp_C1 in C1
+substanceOnly species EGFR_Free_gsu_C1 in C1
+substanceOnly species EGFR_Free_gup_C1 in C1
+substanceOnly species EGFR_Free_guu_C1 in C1
+substanceOnly species EGFR_Free_ppp_C1 in C1
+substanceOnly species EGFR_Free_ppu_C1 in C1
+substanceOnly species EGFR_Free_psp_C1 in C1
+substanceOnly species EGFR_Free_psu_C1 in C1
+substanceOnly species EGFR_Free_pup_C1 in C1
+substanceOnly species EGFR_Free_puu_C1 in C1
+substanceOnly species EGFR_Free_upp_C1 in C1
+substanceOnly species EGFR_Free_upu_C1 in C1
+substanceOnly species EGFR_Free_usp_C1 in C1
+substanceOnly species EGFR_Free_usu_C1 in C1
+substanceOnly species EGFR_Free_uup_C1 in C1
+substanceOnly species EGFR_Free_uuu_C1 in C1
+substanceOnly species EGFR_Receiver_gpp_C1 in C1
+substanceOnly species EGFR_Receiver_gpu_C1 in C1
+substanceOnly species EGFR_Receiver_gsp_C1 in C1
+substanceOnly species EGFR_Receiver_gsu_C1 in C1
+substanceOnly species EGFR_Receiver_gup_C1 in C1
+substanceOnly species EGFR_Receiver_guu_C1 in C1
+substanceOnly species EGFR_Receiver_ppp_C1 in C1
+substanceOnly species EGFR_Receiver_ppu_C1 in C1
+substanceOnly species EGFR_Receiver_psp_C1 in C1
+substanceOnly species EGFR_Receiver_psu_C1 in C1
+substanceOnly species EGFR_Receiver_pup_C1 in C1
+substanceOnly species EGFR_Receiver_puu_C1 in C1
+substanceOnly species EGFR_Receiver_upp_C1 in C1
+substanceOnly species EGFR_Receiver_upu_C1 in C1
+substanceOnly species EGFR_Receiver_usp_C1 in C1
+substanceOnly species EGFR_Receiver_usu_C1 in C1
+substanceOnly species EGFR_Receiver_uup_C1 in C1
+substanceOnly species EGFR_Receiver_uuu_C1 in C1
+substanceOnly species EGF_C1 in C1
+substanceOnly species GRB2_C1 in C1
+substanceOnly species SHC1_C1 in C1
+
+EGF_binding_uuu : EGF_C1 + EGFR_Free_uuu_C1 -> EGFR_Bound_uuu_C1; kp_EGF * (EGF_C1/V_C1) * (EGFR_Free_uuu_C1/V_C1) * V_C1
+EGF_release_uuu : EGFR_Bound_uuu_C1 -> EGF_C1 + EGFR_Free_uuu_C1; km_EGF * (EGFR_Bound_uuu_C1/V_C1) * V_C1
+Dimer_dissociation_Donor_uuu : EGFR_Donor_uuu_C1 -> EGFR_Bound_uuu_C1; km_dim_L_L * (EGFR_Donor_uuu_C1/V_C1) * V_C1
+Dimer_dissociation_Receiver_uuu : EGFR_Receiver_uuu_C1 -> EGFR_Bound_uuu_C1; km_dim_L_L * (EGFR_Receiver_uuu_C1/V_C1) * V_C1
+Dimerization_uuu_uuu : EGFR_Bound_uuu_C1 + EGFR_Bound_uuu_C1 -> EGFR_Donor_uuu_C1 + EGFR_Receiver_uuu_C1; _rateLaw1 * (EGFR_Bound_uuu_C1/V_C1) * (EGFR_Bound_uuu_C1/V_C1) * V_C1
+Dimerization_uuu_uup : EGFR_Bound_uuu_C1 + EGFR_Bound_uup_C1 -> EGFR_Donor_uuu_C1 + EGFR_Receiver_uup_C1; _rateLaw1 * (EGFR_Bound_uuu_C1/V_C1) * (EGFR_Bound_uup_C1/V_C1) * V_C1
+Dimerization_uuu_upu : EGFR_Bound_uuu_C1 + EGFR_Bound_upu_C1 -> EGFR_Donor_uuu_C1 + EGFR_Receiver_upu_C1; _rateLaw1 * (EGFR_Bound_uuu_C1/V_C1) * (EGFR_Bound_upu_C1/V_C1) * V_C1
+Dimerization_uuu_upp : EGFR_Bound_uuu_C1 + EGFR_Bound_upp_C1 -> EGFR_Donor_uuu_C1 + EGFR_Receiver_upp_C1; _rateLaw1 * (EGFR_Bound_uuu_C1/V_C1) * (EGFR_Bound_upp_C1/V_C1) * V_C1
+Dimerization_uuu_usu : EGFR_Bound_uuu_C1 + EGFR_Bound_usu_C1 -> EGFR_Donor_uuu_C1 + EGFR_Receiver_usu_C1; _rateLaw1 * (EGFR_Bound_uuu_C1/V_C1) * (EGFR_Bound_usu_C1/V_C1) * V_C1
+Dimerization_uuu_usp : EGFR_Bound_uuu_C1 + EGFR_Bound_usp_C1 -> EGFR_Donor_uuu_C1 + EGFR_Receiver_usp_C1; _rateLaw1 * (EGFR_Bound_uuu_C1/V_C1) * (EGFR_Bound_usp_C1/V_C1) * V_C1
+Dimerization_uuu_puu : EGFR_Bound_uuu_C1 + EGFR_Bound_puu_C1 -> EGFR_Donor_uuu_C1 + EGFR_Receiver_puu_C1; _rateLaw1 * (EGFR_Bound_uuu_C1/V_C1) * (EGFR_Bound_puu_C1/V_C1) * V_C1
+Dimerization_uuu_pup : EGFR_Bound_uuu_C1 + EGFR_Bound_pup_C1 -> EGFR_Donor_uuu_C1 + EGFR_Receiver_pup_C1; _rateLaw1 * (EGFR_Bound_uuu_C1/V_C1) * (EGFR_Bound_pup_C1/V_C1) * V_C1
+Dimerization_uuu_ppu : EGFR_Bound_uuu_C1 + EGFR_Bound_ppu_C1 -> EGFR_Donor_uuu_C1 + EGFR_Receiver_ppu_C1; _rateLaw1 * (EGFR_Bound_uuu_C1/V_C1) * (EGFR_Bound_ppu_C1/V_C1) * V_C1
+Dimerization_uuu_ppp : EGFR_Bound_uuu_C1 + EGFR_Bound_ppp_C1 -> EGFR_Donor_uuu_C1 + EGFR_Receiver_ppp_C1; _rateLaw1 * (EGFR_Bound_uuu_C1/V_C1) * (EGFR_Bound_ppp_C1/V_C1) * V_C1
+Dimerization_uuu_psu : EGFR_Bound_uuu_C1 + EGFR_Bound_psu_C1 -> EGFR_Donor_uuu_C1 + EGFR_Receiver_psu_C1; _rateLaw1 * (EGFR_Bound_uuu_C1/V_C1) * (EGFR_Bound_psu_C1/V_C1) * V_C1
+Dimerization_uuu_psp : EGFR_Bound_uuu_C1 + EGFR_Bound_psp_C1 -> EGFR_Donor_uuu_C1 + EGFR_Receiver_psp_C1; _rateLaw1 * (EGFR_Bound_uuu_C1/V_C1) * (EGFR_Bound_psp_C1/V_C1) * V_C1
+Dimerization_uuu_guu : EGFR_Bound_uuu_C1 + EGFR_Bound_guu_C1 -> EGFR_Donor_uuu_C1 + EGFR_Receiver_guu_C1; _rateLaw1 * (EGFR_Bound_uuu_C1/V_C1) * (EGFR_Bound_guu_C1/V_C1) * V_C1
+Dimerization_uuu_gup : EGFR_Bound_uuu_C1 + EGFR_Bound_gup_C1 -> EGFR_Donor_uuu_C1 + EGFR_Receiver_gup_C1; _rateLaw1 * (EGFR_Bound_uuu_C1/V_C1) * (EGFR_Bound_gup_C1/V_C1) * V_C1
+Dimerization_uuu_gpu : EGFR_Bound_uuu_C1 + EGFR_Bound_gpu_C1 -> EGFR_Donor_uuu_C1 + EGFR_Receiver_gpu_C1; _rateLaw1 * (EGFR_Bound_uuu_C1/V_C1) * (EGFR_Bound_gpu_C1/V_C1) * V_C1
+Dimerization_uuu_gpp : EGFR_Bound_uuu_C1 + EGFR_Bound_gpp_C1 -> EGFR_Donor_uuu_C1 + EGFR_Receiver_gpp_C1; _rateLaw1 * (EGFR_Bound_uuu_C1/V_C1) * (EGFR_Bound_gpp_C1/V_C1) * V_C1
+Dimerization_uuu_gsu : EGFR_Bound_uuu_C1 + EGFR_Bound_gsu_C1 -> EGFR_Donor_uuu_C1 + EGFR_Receiver_gsu_C1; _rateLaw1 * (EGFR_Bound_uuu_C1/V_C1) * (EGFR_Bound_gsu_C1/V_C1) * V_C1
+Dimerization_uuu_gsp : EGFR_Bound_uuu_C1 + EGFR_Bound_gsp_C1 -> EGFR_Donor_uuu_C1 + EGFR_Receiver_gsp_C1; _rateLaw1 * (EGFR_Bound_uuu_C1/V_C1) * (EGFR_Bound_gsp_C1/V_C1) * V_C1
+EGF_binding_uup : EGF_C1 + EGFR_Free_uup_C1 -> EGFR_Bound_uup_C1; kp_EGF * (EGF_C1/V_C1) * (EGFR_Free_uup_C1/V_C1) * V_C1
+EGF_release_uup : EGFR_Bound_uup_C1 -> EGF_C1 + EGFR_Free_uup_C1; km_EGF * (EGFR_Bound_uup_C1/V_C1) * V_C1
+Dimer_dissociation_Donor_uup : EGFR_Donor_uup_C1 -> EGFR_Bound_uup_C1; km_dim_L_L * (EGFR_Donor_uup_C1/V_C1) * V_C1
+Dimer_dissociation_Receiver_uup : EGFR_Receiver_uup_C1 -> EGFR_Bound_uup_C1; km_dim_L_L * (EGFR_Receiver_uup_C1/V_C1) * V_C1
+Dimerization_uup_uuu : EGFR_Bound_uup_C1 + EGFR_Bound_uuu_C1 -> EGFR_Donor_uup_C1 + EGFR_Receiver_uuu_C1; _rateLaw1 * (EGFR_Bound_uup_C1/V_C1) * (EGFR_Bound_uuu_C1/V_C1) * V_C1
+Dimerization_uup_uup : EGFR_Bound_uup_C1 + EGFR_Bound_uup_C1 -> EGFR_Donor_uup_C1 + EGFR_Receiver_uup_C1; _rateLaw1 * (EGFR_Bound_uup_C1/V_C1) * (EGFR_Bound_uup_C1/V_C1) * V_C1
+Dimerization_uup_upu : EGFR_Bound_uup_C1 + EGFR_Bound_upu_C1 -> EGFR_Donor_uup_C1 + EGFR_Receiver_upu_C1; _rateLaw1 * (EGFR_Bound_uup_C1/V_C1) * (EGFR_Bound_upu_C1/V_C1) * V_C1
+Dimerization_uup_upp : EGFR_Bound_uup_C1 + EGFR_Bound_upp_C1 -> EGFR_Donor_uup_C1 + EGFR_Receiver_upp_C1; _rateLaw1 * (EGFR_Bound_uup_C1/V_C1) * (EGFR_Bound_upp_C1/V_C1) * V_C1
+Dimerization_uup_usu : EGFR_Bound_uup_C1 + EGFR_Bound_usu_C1 -> EGFR_Donor_uup_C1 + EGFR_Receiver_usu_C1; _rateLaw1 * (EGFR_Bound_uup_C1/V_C1) * (EGFR_Bound_usu_C1/V_C1) * V_C1
+Dimerization_uup_usp : EGFR_Bound_uup_C1 + EGFR_Bound_usp_C1 -> EGFR_Donor_uup_C1 + EGFR_Receiver_usp_C1; _rateLaw1 * (EGFR_Bound_uup_C1/V_C1) * (EGFR_Bound_usp_C1/V_C1) * V_C1
+Dimerization_uup_puu : EGFR_Bound_uup_C1 + EGFR_Bound_puu_C1 -> EGFR_Donor_uup_C1 + EGFR_Receiver_puu_C1; _rateLaw1 * (EGFR_Bound_uup_C1/V_C1) * (EGFR_Bound_puu_C1/V_C1) * V_C1
+Dimerization_uup_pup : EGFR_Bound_uup_C1 + EGFR_Bound_pup_C1 -> EGFR_Donor_uup_C1 + EGFR_Receiver_pup_C1; _rateLaw1 * (EGFR_Bound_uup_C1/V_C1) * (EGFR_Bound_pup_C1/V_C1) * V_C1
+Dimerization_uup_ppu : EGFR_Bound_uup_C1 + EGFR_Bound_ppu_C1 -> EGFR_Donor_uup_C1 + EGFR_Receiver_ppu_C1; _rateLaw1 * (EGFR_Bound_uup_C1/V_C1) * (EGFR_Bound_ppu_C1/V_C1) * V_C1
+Dimerization_uup_ppp : EGFR_Bound_uup_C1 + EGFR_Bound_ppp_C1 -> EGFR_Donor_uup_C1 + EGFR_Receiver_ppp_C1; _rateLaw1 * (EGFR_Bound_uup_C1/V_C1) * (EGFR_Bound_ppp_C1/V_C1) * V_C1
+Dimerization_uup_psu : EGFR_Bound_uup_C1 + EGFR_Bound_psu_C1 -> EGFR_Donor_uup_C1 + EGFR_Receiver_psu_C1; _rateLaw1 * (EGFR_Bound_uup_C1/V_C1) * (EGFR_Bound_psu_C1/V_C1) * V_C1
+Dimerization_uup_psp : EGFR_Bound_uup_C1 + EGFR_Bound_psp_C1 -> EGFR_Donor_uup_C1 + EGFR_Receiver_psp_C1; _rateLaw1 * (EGFR_Bound_uup_C1/V_C1) * (EGFR_Bound_psp_C1/V_C1) * V_C1
+Dimerization_uup_guu : EGFR_Bound_uup_C1 + EGFR_Bound_guu_C1 -> EGFR_Donor_uup_C1 + EGFR_Receiver_guu_C1; _rateLaw1 * (EGFR_Bound_uup_C1/V_C1) * (EGFR_Bound_guu_C1/V_C1) * V_C1
+Dimerization_uup_gup : EGFR_Bound_uup_C1 + EGFR_Bound_gup_C1 -> EGFR_Donor_uup_C1 + EGFR_Receiver_gup_C1; _rateLaw1 * (EGFR_Bound_uup_C1/V_C1) * (EGFR_Bound_gup_C1/V_C1) * V_C1
+Dimerization_uup_gpu : EGFR_Bound_uup_C1 + EGFR_Bound_gpu_C1 -> EGFR_Donor_uup_C1 + EGFR_Receiver_gpu_C1; _rateLaw1 * (EGFR_Bound_uup_C1/V_C1) * (EGFR_Bound_gpu_C1/V_C1) * V_C1
+Dimerization_uup_gpp : EGFR_Bound_uup_C1 + EGFR_Bound_gpp_C1 -> EGFR_Donor_uup_C1 + EGFR_Receiver_gpp_C1; _rateLaw1 * (EGFR_Bound_uup_C1/V_C1) * (EGFR_Bound_gpp_C1/V_C1) * V_C1
+Dimerization_uup_gsu : EGFR_Bound_uup_C1 + EGFR_Bound_gsu_C1 -> EGFR_Donor_uup_C1 + EGFR_Receiver_gsu_C1; _rateLaw1 * (EGFR_Bound_uup_C1/V_C1) * (EGFR_Bound_gsu_C1/V_C1) * V_C1
+Dimerization_uup_gsp : EGFR_Bound_uup_C1 + EGFR_Bound_gsp_C1 -> EGFR_Donor_uup_C1 + EGFR_Receiver_gsp_C1; _rateLaw1 * (EGFR_Bound_uup_C1/V_C1) * (EGFR_Bound_gsp_C1/V_C1) * V_C1
+EGF_binding_upu : EGF_C1 + EGFR_Free_upu_C1 -> EGFR_Bound_upu_C1; kp_EGF * (EGF_C1/V_C1) * (EGFR_Free_upu_C1/V_C1) * V_C1
+EGF_release_upu : EGFR_Bound_upu_C1 -> EGF_C1 + EGFR_Free_upu_C1; km_EGF * (EGFR_Bound_upu_C1/V_C1) * V_C1
+Dimer_dissociation_Donor_upu : EGFR_Donor_upu_C1 -> EGFR_Bound_upu_C1; km_dim_L_L * (EGFR_Donor_upu_C1/V_C1) * V_C1
+Dimer_dissociation_Receiver_upu : EGFR_Receiver_upu_C1 -> EGFR_Bound_upu_C1; km_dim_L_L * (EGFR_Receiver_upu_C1/V_C1) * V_C1
+Dimerization_upu_uuu : EGFR_Bound_upu_C1 + EGFR_Bound_uuu_C1 -> EGFR_Donor_upu_C1 + EGFR_Receiver_uuu_C1; _rateLaw1 * (EGFR_Bound_upu_C1/V_C1) * (EGFR_Bound_uuu_C1/V_C1) * V_C1
+Dimerization_upu_uup : EGFR_Bound_upu_C1 + EGFR_Bound_uup_C1 -> EGFR_Donor_upu_C1 + EGFR_Receiver_uup_C1; _rateLaw1 * (EGFR_Bound_upu_C1/V_C1) * (EGFR_Bound_uup_C1/V_C1) * V_C1
+Dimerization_upu_upu : EGFR_Bound_upu_C1 + EGFR_Bound_upu_C1 -> EGFR_Donor_upu_C1 + EGFR_Receiver_upu_C1; _rateLaw1 * (EGFR_Bound_upu_C1/V_C1) * (EGFR_Bound_upu_C1/V_C1) * V_C1
+Dimerization_upu_upp : EGFR_Bound_upu_C1 + EGFR_Bound_upp_C1 -> EGFR_Donor_upu_C1 + EGFR_Receiver_upp_C1; _rateLaw1 * (EGFR_Bound_upu_C1/V_C1) * (EGFR_Bound_upp_C1/V_C1) * V_C1
+Dimerization_upu_usu : EGFR_Bound_upu_C1 + EGFR_Bound_usu_C1 -> EGFR_Donor_upu_C1 + EGFR_Receiver_usu_C1; _rateLaw1 * (EGFR_Bound_upu_C1/V_C1) * (EGFR_Bound_usu_C1/V_C1) * V_C1
+Dimerization_upu_usp : EGFR_Bound_upu_C1 + EGFR_Bound_usp_C1 -> EGFR_Donor_upu_C1 + EGFR_Receiver_usp_C1; _rateLaw1 * (EGFR_Bound_upu_C1/V_C1) * (EGFR_Bound_usp_C1/V_C1) * V_C1
+Dimerization_upu_puu : EGFR_Bound_upu_C1 + EGFR_Bound_puu_C1 -> EGFR_Donor_upu_C1 + EGFR_Receiver_puu_C1; _rateLaw1 * (EGFR_Bound_upu_C1/V_C1) * (EGFR_Bound_puu_C1/V_C1) * V_C1
+Dimerization_upu_pup : EGFR_Bound_upu_C1 + EGFR_Bound_pup_C1 -> EGFR_Donor_upu_C1 + EGFR_Receiver_pup_C1; _rateLaw1 * (EGFR_Bound_upu_C1/V_C1) * (EGFR_Bound_pup_C1/V_C1) * V_C1
+Dimerization_upu_ppu : EGFR_Bound_upu_C1 + EGFR_Bound_ppu_C1 -> EGFR_Donor_upu_C1 + EGFR_Receiver_ppu_C1; _rateLaw1 * (EGFR_Bound_upu_C1/V_C1) * (EGFR_Bound_ppu_C1/V_C1) * V_C1
+Dimerization_upu_ppp : EGFR_Bound_upu_C1 + EGFR_Bound_ppp_C1 -> EGFR_Donor_upu_C1 + EGFR_Receiver_ppp_C1; _rateLaw1 * (EGFR_Bound_upu_C1/V_C1) * (EGFR_Bound_ppp_C1/V_C1) * V_C1
+Dimerization_upu_psu : EGFR_Bound_upu_C1 + EGFR_Bound_psu_C1 -> EGFR_Donor_upu_C1 + EGFR_Receiver_psu_C1; _rateLaw1 * (EGFR_Bound_upu_C1/V_C1) * (EGFR_Bound_psu_C1/V_C1) * V_C1
+Dimerization_upu_psp : EGFR_Bound_upu_C1 + EGFR_Bound_psp_C1 -> EGFR_Donor_upu_C1 + EGFR_Receiver_psp_C1; _rateLaw1 * (EGFR_Bound_upu_C1/V_C1) * (EGFR_Bound_psp_C1/V_C1) * V_C1
+Dimerization_upu_guu : EGFR_Bound_upu_C1 + EGFR_Bound_guu_C1 -> EGFR_Donor_upu_C1 + EGFR_Receiver_guu_C1; _rateLaw1 * (EGFR_Bound_upu_C1/V_C1) * (EGFR_Bound_guu_C1/V_C1) * V_C1
+Dimerization_upu_gup : EGFR_Bound_upu_C1 + EGFR_Bound_gup_C1 -> EGFR_Donor_upu_C1 + EGFR_Receiver_gup_C1; _rateLaw1 * (EGFR_Bound_upu_C1/V_C1) * (EGFR_Bound_gup_C1/V_C1) * V_C1
+Dimerization_upu_gpu : EGFR_Bound_upu_C1 + EGFR_Bound_gpu_C1 -> EGFR_Donor_upu_C1 + EGFR_Receiver_gpu_C1; _rateLaw1 * (EGFR_Bound_upu_C1/V_C1) * (EGFR_Bound_gpu_C1/V_C1) * V_C1
+Dimerization_upu_gpp : EGFR_Bound_upu_C1 + EGFR_Bound_gpp_C1 -> EGFR_Donor_upu_C1 + EGFR_Receiver_gpp_C1; _rateLaw1 * (EGFR_Bound_upu_C1/V_C1) * (EGFR_Bound_gpp_C1/V_C1) * V_C1
+Dimerization_upu_gsu : EGFR_Bound_upu_C1 + EGFR_Bound_gsu_C1 -> EGFR_Donor_upu_C1 + EGFR_Receiver_gsu_C1; _rateLaw1 * (EGFR_Bound_upu_C1/V_C1) * (EGFR_Bound_gsu_C1/V_C1) * V_C1
+Dimerization_upu_gsp : EGFR_Bound_upu_C1 + EGFR_Bound_gsp_C1 -> EGFR_Donor_upu_C1 + EGFR_Receiver_gsp_C1; _rateLaw1 * (EGFR_Bound_upu_C1/V_C1) * (EGFR_Bound_gsp_C1/V_C1) * V_C1
+EGF_binding_upp : EGF_C1 + EGFR_Free_upp_C1 -> EGFR_Bound_upp_C1; kp_EGF * (EGF_C1/V_C1) * (EGFR_Free_upp_C1/V_C1) * V_C1
+EGF_release_upp : EGFR_Bound_upp_C1 -> EGF_C1 + EGFR_Free_upp_C1; km_EGF * (EGFR_Bound_upp_C1/V_C1) * V_C1
+Dimer_dissociation_Donor_upp : EGFR_Donor_upp_C1 -> EGFR_Bound_upp_C1; km_dim_L_L * (EGFR_Donor_upp_C1/V_C1) * V_C1
+Dimer_dissociation_Receiver_upp : EGFR_Receiver_upp_C1 -> EGFR_Bound_upp_C1; km_dim_L_L * (EGFR_Receiver_upp_C1/V_C1) * V_C1
+Dimerization_upp_uuu : EGFR_Bound_upp_C1 + EGFR_Bound_uuu_C1 -> EGFR_Donor_upp_C1 + EGFR_Receiver_uuu_C1; _rateLaw1 * (EGFR_Bound_upp_C1/V_C1) * (EGFR_Bound_uuu_C1/V_C1) * V_C1
+Dimerization_upp_uup : EGFR_Bound_upp_C1 + EGFR_Bound_uup_C1 -> EGFR_Donor_upp_C1 + EGFR_Receiver_uup_C1; _rateLaw1 * (EGFR_Bound_upp_C1/V_C1) * (EGFR_Bound_uup_C1/V_C1) * V_C1
+Dimerization_upp_upu : EGFR_Bound_upp_C1 + EGFR_Bound_upu_C1 -> EGFR_Donor_upp_C1 + EGFR_Receiver_upu_C1; _rateLaw1 * (EGFR_Bound_upp_C1/V_C1) * (EGFR_Bound_upu_C1/V_C1) * V_C1
+Dimerization_upp_upp : EGFR_Bound_upp_C1 + EGFR_Bound_upp_C1 -> EGFR_Donor_upp_C1 + EGFR_Receiver_upp_C1; _rateLaw1 * (EGFR_Bound_upp_C1/V_C1) * (EGFR_Bound_upp_C1/V_C1) * V_C1
+Dimerization_upp_usu : EGFR_Bound_upp_C1 + EGFR_Bound_usu_C1 -> EGFR_Donor_upp_C1 + EGFR_Receiver_usu_C1; _rateLaw1 * (EGFR_Bound_upp_C1/V_C1) * (EGFR_Bound_usu_C1/V_C1) * V_C1
+Dimerization_upp_usp : EGFR_Bound_upp_C1 + EGFR_Bound_usp_C1 -> EGFR_Donor_upp_C1 + EGFR_Receiver_usp_C1; _rateLaw1 * (EGFR_Bound_upp_C1/V_C1) * (EGFR_Bound_usp_C1/V_C1) * V_C1
+Dimerization_upp_puu : EGFR_Bound_upp_C1 + EGFR_Bound_puu_C1 -> EGFR_Donor_upp_C1 + EGFR_Receiver_puu_C1; _rateLaw1 * (EGFR_Bound_upp_C1/V_C1) * (EGFR_Bound_puu_C1/V_C1) * V_C1
+Dimerization_upp_pup : EGFR_Bound_upp_C1 + EGFR_Bound_pup_C1 -> EGFR_Donor_upp_C1 + EGFR_Receiver_pup_C1; _rateLaw1 * (EGFR_Bound_upp_C1/V_C1) * (EGFR_Bound_pup_C1/V_C1) * V_C1
+Dimerization_upp_ppu : EGFR_Bound_upp_C1 + EGFR_Bound_ppu_C1 -> EGFR_Donor_upp_C1 + EGFR_Receiver_ppu_C1; _rateLaw1 * (EGFR_Bound_upp_C1/V_C1) * (EGFR_Bound_ppu_C1/V_C1) * V_C1
+Dimerization_upp_ppp : EGFR_Bound_upp_C1 + EGFR_Bound_ppp_C1 -> EGFR_Donor_upp_C1 + EGFR_Receiver_ppp_C1; _rateLaw1 * (EGFR_Bound_upp_C1/V_C1) * (EGFR_Bound_ppp_C1/V_C1) * V_C1
+Dimerization_upp_psu : EGFR_Bound_upp_C1 + EGFR_Bound_psu_C1 -> EGFR_Donor_upp_C1 + EGFR_Receiver_psu_C1; _rateLaw1 * (EGFR_Bound_upp_C1/V_C1) * (EGFR_Bound_psu_C1/V_C1) * V_C1
+Dimerization_upp_psp : EGFR_Bound_upp_C1 + EGFR_Bound_psp_C1 -> EGFR_Donor_upp_C1 + EGFR_Receiver_psp_C1; _rateLaw1 * (EGFR_Bound_upp_C1/V_C1) * (EGFR_Bound_psp_C1/V_C1) * V_C1
+Dimerization_upp_guu : EGFR_Bound_upp_C1 + EGFR_Bound_guu_C1 -> EGFR_Donor_upp_C1 + EGFR_Receiver_guu_C1; _rateLaw1 * (EGFR_Bound_upp_C1/V_C1) * (EGFR_Bound_guu_C1/V_C1) * V_C1
+Dimerization_upp_gup : EGFR_Bound_upp_C1 + EGFR_Bound_gup_C1 -> EGFR_Donor_upp_C1 + EGFR_Receiver_gup_C1; _rateLaw1 * (EGFR_Bound_upp_C1/V_C1) * (EGFR_Bound_gup_C1/V_C1) * V_C1
+Dimerization_upp_gpu : EGFR_Bound_upp_C1 + EGFR_Bound_gpu_C1 -> EGFR_Donor_upp_C1 + EGFR_Receiver_gpu_C1; _rateLaw1 * (EGFR_Bound_upp_C1/V_C1) * (EGFR_Bound_gpu_C1/V_C1) * V_C1
+Dimerization_upp_gpp : EGFR_Bound_upp_C1 + EGFR_Bound_gpp_C1 -> EGFR_Donor_upp_C1 + EGFR_Receiver_gpp_C1; _rateLaw1 * (EGFR_Bound_upp_C1/V_C1) * (EGFR_Bound_gpp_C1/V_C1) * V_C1
+Dimerization_upp_gsu : EGFR_Bound_upp_C1 + EGFR_Bound_gsu_C1 -> EGFR_Donor_upp_C1 + EGFR_Receiver_gsu_C1; _rateLaw1 * (EGFR_Bound_upp_C1/V_C1) * (EGFR_Bound_gsu_C1/V_C1) * V_C1
+Dimerization_upp_gsp : EGFR_Bound_upp_C1 + EGFR_Bound_gsp_C1 -> EGFR_Donor_upp_C1 + EGFR_Receiver_gsp_C1; _rateLaw1 * (EGFR_Bound_upp_C1/V_C1) * (EGFR_Bound_gsp_C1/V_C1) * V_C1
+EGF_binding_usu : EGF_C1 + EGFR_Free_usu_C1 -> EGFR_Bound_usu_C1; kp_EGF * (EGF_C1/V_C1) * (EGFR_Free_usu_C1/V_C1) * V_C1
+EGF_release_usu : EGFR_Bound_usu_C1 -> EGF_C1 + EGFR_Free_usu_C1; km_EGF * (EGFR_Bound_usu_C1/V_C1) * V_C1
+Dimer_dissociation_Donor_usu : EGFR_Donor_usu_C1 -> EGFR_Bound_usu_C1; km_dim_L_L * (EGFR_Donor_usu_C1/V_C1) * V_C1
+Dimer_dissociation_Receiver_usu : EGFR_Receiver_usu_C1 -> EGFR_Bound_usu_C1; km_dim_L_L * (EGFR_Receiver_usu_C1/V_C1) * V_C1
+Dimerization_usu_uuu : EGFR_Bound_usu_C1 + EGFR_Bound_uuu_C1 -> EGFR_Donor_usu_C1 + EGFR_Receiver_uuu_C1; _rateLaw1 * (EGFR_Bound_usu_C1/V_C1) * (EGFR_Bound_uuu_C1/V_C1) * V_C1
+Dimerization_usu_uup : EGFR_Bound_usu_C1 + EGFR_Bound_uup_C1 -> EGFR_Donor_usu_C1 + EGFR_Receiver_uup_C1; _rateLaw1 * (EGFR_Bound_usu_C1/V_C1) * (EGFR_Bound_uup_C1/V_C1) * V_C1
+Dimerization_usu_upu : EGFR_Bound_usu_C1 + EGFR_Bound_upu_C1 -> EGFR_Donor_usu_C1 + EGFR_Receiver_upu_C1; _rateLaw1 * (EGFR_Bound_usu_C1/V_C1) * (EGFR_Bound_upu_C1/V_C1) * V_C1
+Dimerization_usu_upp : EGFR_Bound_usu_C1 + EGFR_Bound_upp_C1 -> EGFR_Donor_usu_C1 + EGFR_Receiver_upp_C1; _rateLaw1 * (EGFR_Bound_usu_C1/V_C1) * (EGFR_Bound_upp_C1/V_C1) * V_C1
+Dimerization_usu_usu : EGFR_Bound_usu_C1 + EGFR_Bound_usu_C1 -> EGFR_Donor_usu_C1 + EGFR_Receiver_usu_C1; _rateLaw1 * (EGFR_Bound_usu_C1/V_C1) * (EGFR_Bound_usu_C1/V_C1) * V_C1
+Dimerization_usu_usp : EGFR_Bound_usu_C1 + EGFR_Bound_usp_C1 -> EGFR_Donor_usu_C1 + EGFR_Receiver_usp_C1; _rateLaw1 * (EGFR_Bound_usu_C1/V_C1) * (EGFR_Bound_usp_C1/V_C1) * V_C1
+Dimerization_usu_puu : EGFR_Bound_usu_C1 + EGFR_Bound_puu_C1 -> EGFR_Donor_usu_C1 + EGFR_Receiver_puu_C1; _rateLaw1 * (EGFR_Bound_usu_C1/V_C1) * (EGFR_Bound_puu_C1/V_C1) * V_C1
+Dimerization_usu_pup : EGFR_Bound_usu_C1 + EGFR_Bound_pup_C1 -> EGFR_Donor_usu_C1 + EGFR_Receiver_pup_C1; _rateLaw1 * (EGFR_Bound_usu_C1/V_C1) * (EGFR_Bound_pup_C1/V_C1) * V_C1
+Dimerization_usu_ppu : EGFR_Bound_usu_C1 + EGFR_Bound_ppu_C1 -> EGFR_Donor_usu_C1 + EGFR_Receiver_ppu_C1; _rateLaw1 * (EGFR_Bound_usu_C1/V_C1) * (EGFR_Bound_ppu_C1/V_C1) * V_C1
+Dimerization_usu_ppp : EGFR_Bound_usu_C1 + EGFR_Bound_ppp_C1 -> EGFR_Donor_usu_C1 + EGFR_Receiver_ppp_C1; _rateLaw1 * (EGFR_Bound_usu_C1/V_C1) * (EGFR_Bound_ppp_C1/V_C1) * V_C1
+Dimerization_usu_psu : EGFR_Bound_usu_C1 + EGFR_Bound_psu_C1 -> EGFR_Donor_usu_C1 + EGFR_Receiver_psu_C1; _rateLaw1 * (EGFR_Bound_usu_C1/V_C1) * (EGFR_Bound_psu_C1/V_C1) * V_C1
+Dimerization_usu_psp : EGFR_Bound_usu_C1 + EGFR_Bound_psp_C1 -> EGFR_Donor_usu_C1 + EGFR_Receiver_psp_C1; _rateLaw1 * (EGFR_Bound_usu_C1/V_C1) * (EGFR_Bound_psp_C1/V_C1) * V_C1
+Dimerization_usu_guu : EGFR_Bound_usu_C1 + EGFR_Bound_guu_C1 -> EGFR_Donor_usu_C1 + EGFR_Receiver_guu_C1; _rateLaw1 * (EGFR_Bound_usu_C1/V_C1) * (EGFR_Bound_guu_C1/V_C1) * V_C1
+Dimerization_usu_gup : EGFR_Bound_usu_C1 + EGFR_Bound_gup_C1 -> EGFR_Donor_usu_C1 + EGFR_Receiver_gup_C1; _rateLaw1 * (EGFR_Bound_usu_C1/V_C1) * (EGFR_Bound_gup_C1/V_C1) * V_C1
+Dimerization_usu_gpu : EGFR_Bound_usu_C1 + EGFR_Bound_gpu_C1 -> EGFR_Donor_usu_C1 + EGFR_Receiver_gpu_C1; _rateLaw1 * (EGFR_Bound_usu_C1/V_C1) * (EGFR_Bound_gpu_C1/V_C1) * V_C1
+Dimerization_usu_gpp : EGFR_Bound_usu_C1 + EGFR_Bound_gpp_C1 -> EGFR_Donor_usu_C1 + EGFR_Receiver_gpp_C1; _rateLaw1 * (EGFR_Bound_usu_C1/V_C1) * (EGFR_Bound_gpp_C1/V_C1) * V_C1
+Dimerization_usu_gsu : EGFR_Bound_usu_C1 + EGFR_Bound_gsu_C1 -> EGFR_Donor_usu_C1 + EGFR_Receiver_gsu_C1; _rateLaw1 * (EGFR_Bound_usu_C1/V_C1) * (EGFR_Bound_gsu_C1/V_C1) * V_C1
+Dimerization_usu_gsp : EGFR_Bound_usu_C1 + EGFR_Bound_gsp_C1 -> EGFR_Donor_usu_C1 + EGFR_Receiver_gsp_C1; _rateLaw1 * (EGFR_Bound_usu_C1/V_C1) * (EGFR_Bound_gsp_C1/V_C1) * V_C1
+EGF_binding_usp : EGF_C1 + EGFR_Free_usp_C1 -> EGFR_Bound_usp_C1; kp_EGF * (EGF_C1/V_C1) * (EGFR_Free_usp_C1/V_C1) * V_C1
+EGF_release_usp : EGFR_Bound_usp_C1 -> EGF_C1 + EGFR_Free_usp_C1; km_EGF * (EGFR_Bound_usp_C1/V_C1) * V_C1
+Dimer_dissociation_Donor_usp : EGFR_Donor_usp_C1 -> EGFR_Bound_usp_C1; km_dim_L_L * (EGFR_Donor_usp_C1/V_C1) * V_C1
+Dimer_dissociation_Receiver_usp : EGFR_Receiver_usp_C1 -> EGFR_Bound_usp_C1; km_dim_L_L * (EGFR_Receiver_usp_C1/V_C1) * V_C1
+Dimerization_usp_uuu : EGFR_Bound_usp_C1 + EGFR_Bound_uuu_C1 -> EGFR_Donor_usp_C1 + EGFR_Receiver_uuu_C1; _rateLaw1 * (EGFR_Bound_usp_C1/V_C1) * (EGFR_Bound_uuu_C1/V_C1) * V_C1
+Dimerization_usp_uup : EGFR_Bound_usp_C1 + EGFR_Bound_uup_C1 -> EGFR_Donor_usp_C1 + EGFR_Receiver_uup_C1; _rateLaw1 * (EGFR_Bound_usp_C1/V_C1) * (EGFR_Bound_uup_C1/V_C1) * V_C1
+Dimerization_usp_upu : EGFR_Bound_usp_C1 + EGFR_Bound_upu_C1 -> EGFR_Donor_usp_C1 + EGFR_Receiver_upu_C1; _rateLaw1 * (EGFR_Bound_usp_C1/V_C1) * (EGFR_Bound_upu_C1/V_C1) * V_C1
+Dimerization_usp_upp : EGFR_Bound_usp_C1 + EGFR_Bound_upp_C1 -> EGFR_Donor_usp_C1 + EGFR_Receiver_upp_C1; _rateLaw1 * (EGFR_Bound_usp_C1/V_C1) * (EGFR_Bound_upp_C1/V_C1) * V_C1
+Dimerization_usp_usu : EGFR_Bound_usp_C1 + EGFR_Bound_usu_C1 -> EGFR_Donor_usp_C1 + EGFR_Receiver_usu_C1; _rateLaw1 * (EGFR_Bound_usp_C1/V_C1) * (EGFR_Bound_usu_C1/V_C1) * V_C1
+Dimerization_usp_usp : EGFR_Bound_usp_C1 + EGFR_Bound_usp_C1 -> EGFR_Donor_usp_C1 + EGFR_Receiver_usp_C1; _rateLaw1 * (EGFR_Bound_usp_C1/V_C1) * (EGFR_Bound_usp_C1/V_C1) * V_C1
+Dimerization_usp_puu : EGFR_Bound_usp_C1 + EGFR_Bound_puu_C1 -> EGFR_Donor_usp_C1 + EGFR_Receiver_puu_C1; _rateLaw1 * (EGFR_Bound_usp_C1/V_C1) * (EGFR_Bound_puu_C1/V_C1) * V_C1
+Dimerization_usp_pup : EGFR_Bound_usp_C1 + EGFR_Bound_pup_C1 -> EGFR_Donor_usp_C1 + EGFR_Receiver_pup_C1; _rateLaw1 * (EGFR_Bound_usp_C1/V_C1) * (EGFR_Bound_pup_C1/V_C1) * V_C1
+Dimerization_usp_ppu : EGFR_Bound_usp_C1 + EGFR_Bound_ppu_C1 -> EGFR_Donor_usp_C1 + EGFR_Receiver_ppu_C1; _rateLaw1 * (EGFR_Bound_usp_C1/V_C1) * (EGFR_Bound_ppu_C1/V_C1) * V_C1
+Dimerization_usp_ppp : EGFR_Bound_usp_C1 + EGFR_Bound_ppp_C1 -> EGFR_Donor_usp_C1 + EGFR_Receiver_ppp_C1; _rateLaw1 * (EGFR_Bound_usp_C1/V_C1) * (EGFR_Bound_ppp_C1/V_C1) * V_C1
+Dimerization_usp_psu : EGFR_Bound_usp_C1 + EGFR_Bound_psu_C1 -> EGFR_Donor_usp_C1 + EGFR_Receiver_psu_C1; _rateLaw1 * (EGFR_Bound_usp_C1/V_C1) * (EGFR_Bound_psu_C1/V_C1) * V_C1
+Dimerization_usp_psp : EGFR_Bound_usp_C1 + EGFR_Bound_psp_C1 -> EGFR_Donor_usp_C1 + EGFR_Receiver_psp_C1; _rateLaw1 * (EGFR_Bound_usp_C1/V_C1) * (EGFR_Bound_psp_C1/V_C1) * V_C1
+Dimerization_usp_guu : EGFR_Bound_usp_C1 + EGFR_Bound_guu_C1 -> EGFR_Donor_usp_C1 + EGFR_Receiver_guu_C1; _rateLaw1 * (EGFR_Bound_usp_C1/V_C1) * (EGFR_Bound_guu_C1/V_C1) * V_C1
+Dimerization_usp_gup : EGFR_Bound_usp_C1 + EGFR_Bound_gup_C1 -> EGFR_Donor_usp_C1 + EGFR_Receiver_gup_C1; _rateLaw1 * (EGFR_Bound_usp_C1/V_C1) * (EGFR_Bound_gup_C1/V_C1) * V_C1
+Dimerization_usp_gpu : EGFR_Bound_usp_C1 + EGFR_Bound_gpu_C1 -> EGFR_Donor_usp_C1 + EGFR_Receiver_gpu_C1; _rateLaw1 * (EGFR_Bound_usp_C1/V_C1) * (EGFR_Bound_gpu_C1/V_C1) * V_C1
+Dimerization_usp_gpp : EGFR_Bound_usp_C1 + EGFR_Bound_gpp_C1 -> EGFR_Donor_usp_C1 + EGFR_Receiver_gpp_C1; _rateLaw1 * (EGFR_Bound_usp_C1/V_C1) * (EGFR_Bound_gpp_C1/V_C1) * V_C1
+Dimerization_usp_gsu : EGFR_Bound_usp_C1 + EGFR_Bound_gsu_C1 -> EGFR_Donor_usp_C1 + EGFR_Receiver_gsu_C1; _rateLaw1 * (EGFR_Bound_usp_C1/V_C1) * (EGFR_Bound_gsu_C1/V_C1) * V_C1
+Dimerization_usp_gsp : EGFR_Bound_usp_C1 + EGFR_Bound_gsp_C1 -> EGFR_Donor_usp_C1 + EGFR_Receiver_gsp_C1; _rateLaw1 * (EGFR_Bound_usp_C1/V_C1) * (EGFR_Bound_gsp_C1/V_C1) * V_C1
+EGF_binding_puu : EGF_C1 + EGFR_Free_puu_C1 -> EGFR_Bound_puu_C1; kp_EGF * (EGF_C1/V_C1) * (EGFR_Free_puu_C1/V_C1) * V_C1
+EGF_release_puu : EGFR_Bound_puu_C1 -> EGF_C1 + EGFR_Free_puu_C1; km_EGF * (EGFR_Bound_puu_C1/V_C1) * V_C1
+Dimer_dissociation_Donor_puu : EGFR_Donor_puu_C1 -> EGFR_Bound_puu_C1; km_dim_L_L * (EGFR_Donor_puu_C1/V_C1) * V_C1
+Dimer_dissociation_Receiver_puu : EGFR_Receiver_puu_C1 -> EGFR_Bound_puu_C1; km_dim_L_L * (EGFR_Receiver_puu_C1/V_C1) * V_C1
+Dimerization_puu_uuu : EGFR_Bound_puu_C1 + EGFR_Bound_uuu_C1 -> EGFR_Donor_puu_C1 + EGFR_Receiver_uuu_C1; _rateLaw1 * (EGFR_Bound_puu_C1/V_C1) * (EGFR_Bound_uuu_C1/V_C1) * V_C1
+Dimerization_puu_uup : EGFR_Bound_puu_C1 + EGFR_Bound_uup_C1 -> EGFR_Donor_puu_C1 + EGFR_Receiver_uup_C1; _rateLaw1 * (EGFR_Bound_puu_C1/V_C1) * (EGFR_Bound_uup_C1/V_C1) * V_C1
+Dimerization_puu_upu : EGFR_Bound_puu_C1 + EGFR_Bound_upu_C1 -> EGFR_Donor_puu_C1 + EGFR_Receiver_upu_C1; _rateLaw1 * (EGFR_Bound_puu_C1/V_C1) * (EGFR_Bound_upu_C1/V_C1) * V_C1
+Dimerization_puu_upp : EGFR_Bound_puu_C1 + EGFR_Bound_upp_C1 -> EGFR_Donor_puu_C1 + EGFR_Receiver_upp_C1; _rateLaw1 * (EGFR_Bound_puu_C1/V_C1) * (EGFR_Bound_upp_C1/V_C1) * V_C1
+Dimerization_puu_usu : EGFR_Bound_puu_C1 + EGFR_Bound_usu_C1 -> EGFR_Donor_puu_C1 + EGFR_Receiver_usu_C1; _rateLaw1 * (EGFR_Bound_puu_C1/V_C1) * (EGFR_Bound_usu_C1/V_C1) * V_C1
+Dimerization_puu_usp : EGFR_Bound_puu_C1 + EGFR_Bound_usp_C1 -> EGFR_Donor_puu_C1 + EGFR_Receiver_usp_C1; _rateLaw1 * (EGFR_Bound_puu_C1/V_C1) * (EGFR_Bound_usp_C1/V_C1) * V_C1
+Dimerization_puu_puu : EGFR_Bound_puu_C1 + EGFR_Bound_puu_C1 -> EGFR_Donor_puu_C1 + EGFR_Receiver_puu_C1; _rateLaw1 * (EGFR_Bound_puu_C1/V_C1) * (EGFR_Bound_puu_C1/V_C1) * V_C1
+Dimerization_puu_pup : EGFR_Bound_puu_C1 + EGFR_Bound_pup_C1 -> EGFR_Donor_puu_C1 + EGFR_Receiver_pup_C1; _rateLaw1 * (EGFR_Bound_puu_C1/V_C1) * (EGFR_Bound_pup_C1/V_C1) * V_C1
+Dimerization_puu_ppu : EGFR_Bound_puu_C1 + EGFR_Bound_ppu_C1 -> EGFR_Donor_puu_C1 + EGFR_Receiver_ppu_C1; _rateLaw1 * (EGFR_Bound_puu_C1/V_C1) * (EGFR_Bound_ppu_C1/V_C1) * V_C1
+Dimerization_puu_ppp : EGFR_Bound_puu_C1 + EGFR_Bound_ppp_C1 -> EGFR_Donor_puu_C1 + EGFR_Receiver_ppp_C1; _rateLaw1 * (EGFR_Bound_puu_C1/V_C1) * (EGFR_Bound_ppp_C1/V_C1) * V_C1
+Dimerization_puu_psu : EGFR_Bound_puu_C1 + EGFR_Bound_psu_C1 -> EGFR_Donor_puu_C1 + EGFR_Receiver_psu_C1; _rateLaw1 * (EGFR_Bound_puu_C1/V_C1) * (EGFR_Bound_psu_C1/V_C1) * V_C1
+Dimerization_puu_psp : EGFR_Bound_puu_C1 + EGFR_Bound_psp_C1 -> EGFR_Donor_puu_C1 + EGFR_Receiver_psp_C1; _rateLaw1 * (EGFR_Bound_puu_C1/V_C1) * (EGFR_Bound_psp_C1/V_C1) * V_C1
+Dimerization_puu_guu : EGFR_Bound_puu_C1 + EGFR_Bound_guu_C1 -> EGFR_Donor_puu_C1 + EGFR_Receiver_guu_C1; _rateLaw1 * (EGFR_Bound_puu_C1/V_C1) * (EGFR_Bound_guu_C1/V_C1) * V_C1
+Dimerization_puu_gup : EGFR_Bound_puu_C1 + EGFR_Bound_gup_C1 -> EGFR_Donor_puu_C1 + EGFR_Receiver_gup_C1; _rateLaw1 * (EGFR_Bound_puu_C1/V_C1) * (EGFR_Bound_gup_C1/V_C1) * V_C1
+Dimerization_puu_gpu : EGFR_Bound_puu_C1 + EGFR_Bound_gpu_C1 -> EGFR_Donor_puu_C1 + EGFR_Receiver_gpu_C1; _rateLaw1 * (EGFR_Bound_puu_C1/V_C1) * (EGFR_Bound_gpu_C1/V_C1) * V_C1
+Dimerization_puu_gpp : EGFR_Bound_puu_C1 + EGFR_Bound_gpp_C1 -> EGFR_Donor_puu_C1 + EGFR_Receiver_gpp_C1; _rateLaw1 * (EGFR_Bound_puu_C1/V_C1) * (EGFR_Bound_gpp_C1/V_C1) * V_C1
+Dimerization_puu_gsu : EGFR_Bound_puu_C1 + EGFR_Bound_gsu_C1 -> EGFR_Donor_puu_C1 + EGFR_Receiver_gsu_C1; _rateLaw1 * (EGFR_Bound_puu_C1/V_C1) * (EGFR_Bound_gsu_C1/V_C1) * V_C1
+Dimerization_puu_gsp : EGFR_Bound_puu_C1 + EGFR_Bound_gsp_C1 -> EGFR_Donor_puu_C1 + EGFR_Receiver_gsp_C1; _rateLaw1 * (EGFR_Bound_puu_C1/V_C1) * (EGFR_Bound_gsp_C1/V_C1) * V_C1
+EGF_binding_pup : EGF_C1 + EGFR_Free_pup_C1 -> EGFR_Bound_pup_C1; kp_EGF * (EGF_C1/V_C1) * (EGFR_Free_pup_C1/V_C1) * V_C1
+EGF_release_pup : EGFR_Bound_pup_C1 -> EGF_C1 + EGFR_Free_pup_C1; km_EGF * (EGFR_Bound_pup_C1/V_C1) * V_C1
+Dimer_dissociation_Donor_pup : EGFR_Donor_pup_C1 -> EGFR_Bound_pup_C1; km_dim_L_L * (EGFR_Donor_pup_C1/V_C1) * V_C1
+Dimer_dissociation_Receiver_pup : EGFR_Receiver_pup_C1 -> EGFR_Bound_pup_C1; km_dim_L_L * (EGFR_Receiver_pup_C1/V_C1) * V_C1
+Dimerization_pup_uuu : EGFR_Bound_pup_C1 + EGFR_Bound_uuu_C1 -> EGFR_Donor_pup_C1 + EGFR_Receiver_uuu_C1; _rateLaw1 * (EGFR_Bound_pup_C1/V_C1) * (EGFR_Bound_uuu_C1/V_C1) * V_C1
+Dimerization_pup_uup : EGFR_Bound_pup_C1 + EGFR_Bound_uup_C1 -> EGFR_Donor_pup_C1 + EGFR_Receiver_uup_C1; _rateLaw1 * (EGFR_Bound_pup_C1/V_C1) * (EGFR_Bound_uup_C1/V_C1) * V_C1
+Dimerization_pup_upu : EGFR_Bound_pup_C1 + EGFR_Bound_upu_C1 -> EGFR_Donor_pup_C1 + EGFR_Receiver_upu_C1; _rateLaw1 * (EGFR_Bound_pup_C1/V_C1) * (EGFR_Bound_upu_C1/V_C1) * V_C1
+Dimerization_pup_upp : EGFR_Bound_pup_C1 + EGFR_Bound_upp_C1 -> EGFR_Donor_pup_C1 + EGFR_Receiver_upp_C1; _rateLaw1 * (EGFR_Bound_pup_C1/V_C1) * (EGFR_Bound_upp_C1/V_C1) * V_C1
+Dimerization_pup_usu : EGFR_Bound_pup_C1 + EGFR_Bound_usu_C1 -> EGFR_Donor_pup_C1 + EGFR_Receiver_usu_C1; _rateLaw1 * (EGFR_Bound_pup_C1/V_C1) * (EGFR_Bound_usu_C1/V_C1) * V_C1
+Dimerization_pup_usp : EGFR_Bound_pup_C1 + EGFR_Bound_usp_C1 -> EGFR_Donor_pup_C1 + EGFR_Receiver_usp_C1; _rateLaw1 * (EGFR_Bound_pup_C1/V_C1) * (EGFR_Bound_usp_C1/V_C1) * V_C1
+Dimerization_pup_puu : EGFR_Bound_pup_C1 + EGFR_Bound_puu_C1 -> EGFR_Donor_pup_C1 + EGFR_Receiver_puu_C1; _rateLaw1 * (EGFR_Bound_pup_C1/V_C1) * (EGFR_Bound_puu_C1/V_C1) * V_C1
+Dimerization_pup_pup : EGFR_Bound_pup_C1 + EGFR_Bound_pup_C1 -> EGFR_Donor_pup_C1 + EGFR_Receiver_pup_C1; _rateLaw1 * (EGFR_Bound_pup_C1/V_C1) * (EGFR_Bound_pup_C1/V_C1) * V_C1
+Dimerization_pup_ppu : EGFR_Bound_pup_C1 + EGFR_Bound_ppu_C1 -> EGFR_Donor_pup_C1 + EGFR_Receiver_ppu_C1; _rateLaw1 * (EGFR_Bound_pup_C1/V_C1) * (EGFR_Bound_ppu_C1/V_C1) * V_C1
+Dimerization_pup_ppp : EGFR_Bound_pup_C1 + EGFR_Bound_ppp_C1 -> EGFR_Donor_pup_C1 + EGFR_Receiver_ppp_C1; _rateLaw1 * (EGFR_Bound_pup_C1/V_C1) * (EGFR_Bound_ppp_C1/V_C1) * V_C1
+Dimerization_pup_psu : EGFR_Bound_pup_C1 + EGFR_Bound_psu_C1 -> EGFR_Donor_pup_C1 + EGFR_Receiver_psu_C1; _rateLaw1 * (EGFR_Bound_pup_C1/V_C1) * (EGFR_Bound_psu_C1/V_C1) * V_C1
+Dimerization_pup_psp : EGFR_Bound_pup_C1 + EGFR_Bound_psp_C1 -> EGFR_Donor_pup_C1 + EGFR_Receiver_psp_C1; _rateLaw1 * (EGFR_Bound_pup_C1/V_C1) * (EGFR_Bound_psp_C1/V_C1) * V_C1
+Dimerization_pup_guu : EGFR_Bound_pup_C1 + EGFR_Bound_guu_C1 -> EGFR_Donor_pup_C1 + EGFR_Receiver_guu_C1; _rateLaw1 * (EGFR_Bound_pup_C1/V_C1) * (EGFR_Bound_guu_C1/V_C1) * V_C1
+Dimerization_pup_gup : EGFR_Bound_pup_C1 + EGFR_Bound_gup_C1 -> EGFR_Donor_pup_C1 + EGFR_Receiver_gup_C1; _rateLaw1 * (EGFR_Bound_pup_C1/V_C1) * (EGFR_Bound_gup_C1/V_C1) * V_C1
+Dimerization_pup_gpu : EGFR_Bound_pup_C1 + EGFR_Bound_gpu_C1 -> EGFR_Donor_pup_C1 + EGFR_Receiver_gpu_C1; _rateLaw1 * (EGFR_Bound_pup_C1/V_C1) * (EGFR_Bound_gpu_C1/V_C1) * V_C1
+Dimerization_pup_gpp : EGFR_Bound_pup_C1 + EGFR_Bound_gpp_C1 -> EGFR_Donor_pup_C1 + EGFR_Receiver_gpp_C1; _rateLaw1 * (EGFR_Bound_pup_C1/V_C1) * (EGFR_Bound_gpp_C1/V_C1) * V_C1
+Dimerization_pup_gsu : EGFR_Bound_pup_C1 + EGFR_Bound_gsu_C1 -> EGFR_Donor_pup_C1 + EGFR_Receiver_gsu_C1; _rateLaw1 * (EGFR_Bound_pup_C1/V_C1) * (EGFR_Bound_gsu_C1/V_C1) * V_C1
+Dimerization_pup_gsp : EGFR_Bound_pup_C1 + EGFR_Bound_gsp_C1 -> EGFR_Donor_pup_C1 + EGFR_Receiver_gsp_C1; _rateLaw1 * (EGFR_Bound_pup_C1/V_C1) * (EGFR_Bound_gsp_C1/V_C1) * V_C1
+EGF_binding_ppu : EGF_C1 + EGFR_Free_ppu_C1 -> EGFR_Bound_ppu_C1; kp_EGF * (EGF_C1/V_C1) * (EGFR_Free_ppu_C1/V_C1) * V_C1
+EGF_release_ppu : EGFR_Bound_ppu_C1 -> EGF_C1 + EGFR_Free_ppu_C1; km_EGF * (EGFR_Bound_ppu_C1/V_C1) * V_C1
+Dimer_dissociation_Donor_ppu : EGFR_Donor_ppu_C1 -> EGFR_Bound_ppu_C1; km_dim_L_L * (EGFR_Donor_ppu_C1/V_C1) * V_C1
+Dimer_dissociation_Receiver_ppu : EGFR_Receiver_ppu_C1 -> EGFR_Bound_ppu_C1; km_dim_L_L * (EGFR_Receiver_ppu_C1/V_C1) * V_C1
+Dimerization_ppu_uuu : EGFR_Bound_ppu_C1 + EGFR_Bound_uuu_C1 -> EGFR_Donor_ppu_C1 + EGFR_Receiver_uuu_C1; _rateLaw1 * (EGFR_Bound_ppu_C1/V_C1) * (EGFR_Bound_uuu_C1/V_C1) * V_C1
+Dimerization_ppu_uup : EGFR_Bound_ppu_C1 + EGFR_Bound_uup_C1 -> EGFR_Donor_ppu_C1 + EGFR_Receiver_uup_C1; _rateLaw1 * (EGFR_Bound_ppu_C1/V_C1) * (EGFR_Bound_uup_C1/V_C1) * V_C1
+Dimerization_ppu_upu : EGFR_Bound_ppu_C1 + EGFR_Bound_upu_C1 -> EGFR_Donor_ppu_C1 + EGFR_Receiver_upu_C1; _rateLaw1 * (EGFR_Bound_ppu_C1/V_C1) * (EGFR_Bound_upu_C1/V_C1) * V_C1
+Dimerization_ppu_upp : EGFR_Bound_ppu_C1 + EGFR_Bound_upp_C1 -> EGFR_Donor_ppu_C1 + EGFR_Receiver_upp_C1; _rateLaw1 * (EGFR_Bound_ppu_C1/V_C1) * (EGFR_Bound_upp_C1/V_C1) * V_C1
+Dimerization_ppu_usu : EGFR_Bound_ppu_C1 + EGFR_Bound_usu_C1 -> EGFR_Donor_ppu_C1 + EGFR_Receiver_usu_C1; _rateLaw1 * (EGFR_Bound_ppu_C1/V_C1) * (EGFR_Bound_usu_C1/V_C1) * V_C1
+Dimerization_ppu_usp : EGFR_Bound_ppu_C1 + EGFR_Bound_usp_C1 -> EGFR_Donor_ppu_C1 + EGFR_Receiver_usp_C1; _rateLaw1 * (EGFR_Bound_ppu_C1/V_C1) * (EGFR_Bound_usp_C1/V_C1) * V_C1
+Dimerization_ppu_puu : EGFR_Bound_ppu_C1 + EGFR_Bound_puu_C1 -> EGFR_Donor_ppu_C1 + EGFR_Receiver_puu_C1; _rateLaw1 * (EGFR_Bound_ppu_C1/V_C1) * (EGFR_Bound_puu_C1/V_C1) * V_C1
+Dimerization_ppu_pup : EGFR_Bound_ppu_C1 + EGFR_Bound_pup_C1 -> EGFR_Donor_ppu_C1 + EGFR_Receiver_pup_C1; _rateLaw1 * (EGFR_Bound_ppu_C1/V_C1) * (EGFR_Bound_pup_C1/V_C1) * V_C1
+Dimerization_ppu_ppu : EGFR_Bound_ppu_C1 + EGFR_Bound_ppu_C1 -> EGFR_Donor_ppu_C1 + EGFR_Receiver_ppu_C1; _rateLaw1 * (EGFR_Bound_ppu_C1/V_C1) * (EGFR_Bound_ppu_C1/V_C1) * V_C1
+Dimerization_ppu_ppp : EGFR_Bound_ppu_C1 + EGFR_Bound_ppp_C1 -> EGFR_Donor_ppu_C1 + EGFR_Receiver_ppp_C1; _rateLaw1 * (EGFR_Bound_ppu_C1/V_C1) * (EGFR_Bound_ppp_C1/V_C1) * V_C1
+Dimerization_ppu_psu : EGFR_Bound_ppu_C1 + EGFR_Bound_psu_C1 -> EGFR_Donor_ppu_C1 + EGFR_Receiver_psu_C1; _rateLaw1 * (EGFR_Bound_ppu_C1/V_C1) * (EGFR_Bound_psu_C1/V_C1) * V_C1
+Dimerization_ppu_psp : EGFR_Bound_ppu_C1 + EGFR_Bound_psp_C1 -> EGFR_Donor_ppu_C1 + EGFR_Receiver_psp_C1; _rateLaw1 * (EGFR_Bound_ppu_C1/V_C1) * (EGFR_Bound_psp_C1/V_C1) * V_C1
+Dimerization_ppu_guu : EGFR_Bound_ppu_C1 + EGFR_Bound_guu_C1 -> EGFR_Donor_ppu_C1 + EGFR_Receiver_guu_C1; _rateLaw1 * (EGFR_Bound_ppu_C1/V_C1) * (EGFR_Bound_guu_C1/V_C1) * V_C1
+Dimerization_ppu_gup : EGFR_Bound_ppu_C1 + EGFR_Bound_gup_C1 -> EGFR_Donor_ppu_C1 + EGFR_Receiver_gup_C1; _rateLaw1 * (EGFR_Bound_ppu_C1/V_C1) * (EGFR_Bound_gup_C1/V_C1) * V_C1
+Dimerization_ppu_gpu : EGFR_Bound_ppu_C1 + EGFR_Bound_gpu_C1 -> EGFR_Donor_ppu_C1 + EGFR_Receiver_gpu_C1; _rateLaw1 * (EGFR_Bound_ppu_C1/V_C1) * (EGFR_Bound_gpu_C1/V_C1) * V_C1
+Dimerization_ppu_gpp : EGFR_Bound_ppu_C1 + EGFR_Bound_gpp_C1 -> EGFR_Donor_ppu_C1 + EGFR_Receiver_gpp_C1; _rateLaw1 * (EGFR_Bound_ppu_C1/V_C1) * (EGFR_Bound_gpp_C1/V_C1) * V_C1
+Dimerization_ppu_gsu : EGFR_Bound_ppu_C1 + EGFR_Bound_gsu_C1 -> EGFR_Donor_ppu_C1 + EGFR_Receiver_gsu_C1; _rateLaw1 * (EGFR_Bound_ppu_C1/V_C1) * (EGFR_Bound_gsu_C1/V_C1) * V_C1
+Dimerization_ppu_gsp : EGFR_Bound_ppu_C1 + EGFR_Bound_gsp_C1 -> EGFR_Donor_ppu_C1 + EGFR_Receiver_gsp_C1; _rateLaw1 * (EGFR_Bound_ppu_C1/V_C1) * (EGFR_Bound_gsp_C1/V_C1) * V_C1
+EGF_binding_ppp : EGF_C1 + EGFR_Free_ppp_C1 -> EGFR_Bound_ppp_C1; kp_EGF * (EGF_C1/V_C1) * (EGFR_Free_ppp_C1/V_C1) * V_C1
+EGF_release_ppp : EGFR_Bound_ppp_C1 -> EGF_C1 + EGFR_Free_ppp_C1; km_EGF * (EGFR_Bound_ppp_C1/V_C1) * V_C1
+Dimer_dissociation_Donor_ppp : EGFR_Donor_ppp_C1 -> EGFR_Bound_ppp_C1; km_dim_L_L * (EGFR_Donor_ppp_C1/V_C1) * V_C1
+Dimer_dissociation_Receiver_ppp : EGFR_Receiver_ppp_C1 -> EGFR_Bound_ppp_C1; km_dim_L_L * (EGFR_Receiver_ppp_C1/V_C1) * V_C1
+Dimerization_ppp_uuu : EGFR_Bound_ppp_C1 + EGFR_Bound_uuu_C1 -> EGFR_Donor_ppp_C1 + EGFR_Receiver_uuu_C1; _rateLaw1 * (EGFR_Bound_ppp_C1/V_C1) * (EGFR_Bound_uuu_C1/V_C1) * V_C1
+Dimerization_ppp_uup : EGFR_Bound_ppp_C1 + EGFR_Bound_uup_C1 -> EGFR_Donor_ppp_C1 + EGFR_Receiver_uup_C1; _rateLaw1 * (EGFR_Bound_ppp_C1/V_C1) * (EGFR_Bound_uup_C1/V_C1) * V_C1
+Dimerization_ppp_upu : EGFR_Bound_ppp_C1 + EGFR_Bound_upu_C1 -> EGFR_Donor_ppp_C1 + EGFR_Receiver_upu_C1; _rateLaw1 * (EGFR_Bound_ppp_C1/V_C1) * (EGFR_Bound_upu_C1/V_C1) * V_C1
+Dimerization_ppp_upp : EGFR_Bound_ppp_C1 + EGFR_Bound_upp_C1 -> EGFR_Donor_ppp_C1 + EGFR_Receiver_upp_C1; _rateLaw1 * (EGFR_Bound_ppp_C1/V_C1) * (EGFR_Bound_upp_C1/V_C1) * V_C1
+Dimerization_ppp_usu : EGFR_Bound_ppp_C1 + EGFR_Bound_usu_C1 -> EGFR_Donor_ppp_C1 + EGFR_Receiver_usu_C1; _rateLaw1 * (EGFR_Bound_ppp_C1/V_C1) * (EGFR_Bound_usu_C1/V_C1) * V_C1
+Dimerization_ppp_usp : EGFR_Bound_ppp_C1 + EGFR_Bound_usp_C1 -> EGFR_Donor_ppp_C1 + EGFR_Receiver_usp_C1; _rateLaw1 * (EGFR_Bound_ppp_C1/V_C1) * (EGFR_Bound_usp_C1/V_C1) * V_C1
+Dimerization_ppp_puu : EGFR_Bound_ppp_C1 + EGFR_Bound_puu_C1 -> EGFR_Donor_ppp_C1 + EGFR_Receiver_puu_C1; _rateLaw1 * (EGFR_Bound_ppp_C1/V_C1) * (EGFR_Bound_puu_C1/V_C1) * V_C1
+Dimerization_ppp_pup : EGFR_Bound_ppp_C1 + EGFR_Bound_pup_C1 -> EGFR_Donor_ppp_C1 + EGFR_Receiver_pup_C1; _rateLaw1 * (EGFR_Bound_ppp_C1/V_C1) * (EGFR_Bound_pup_C1/V_C1) * V_C1
+Dimerization_ppp_ppu : EGFR_Bound_ppp_C1 + EGFR_Bound_ppu_C1 -> EGFR_Donor_ppp_C1 + EGFR_Receiver_ppu_C1; _rateLaw1 * (EGFR_Bound_ppp_C1/V_C1) * (EGFR_Bound_ppu_C1/V_C1) * V_C1
+Dimerization_ppp_ppp : EGFR_Bound_ppp_C1 + EGFR_Bound_ppp_C1 -> EGFR_Donor_ppp_C1 + EGFR_Receiver_ppp_C1; _rateLaw1 * (EGFR_Bound_ppp_C1/V_C1) * (EGFR_Bound_ppp_C1/V_C1) * V_C1
+Dimerization_ppp_psu : EGFR_Bound_ppp_C1 + EGFR_Bound_psu_C1 -> EGFR_Donor_ppp_C1 + EGFR_Receiver_psu_C1; _rateLaw1 * (EGFR_Bound_ppp_C1/V_C1) * (EGFR_Bound_psu_C1/V_C1) * V_C1
+Dimerization_ppp_psp : EGFR_Bound_ppp_C1 + EGFR_Bound_psp_C1 -> EGFR_Donor_ppp_C1 + EGFR_Receiver_psp_C1; _rateLaw1 * (EGFR_Bound_ppp_C1/V_C1) * (EGFR_Bound_psp_C1/V_C1) * V_C1
+Dimerization_ppp_guu : EGFR_Bound_ppp_C1 + EGFR_Bound_guu_C1 -> EGFR_Donor_ppp_C1 + EGFR_Receiver_guu_C1; _rateLaw1 * (EGFR_Bound_ppp_C1/V_C1) * (EGFR_Bound_guu_C1/V_C1) * V_C1
+Dimerization_ppp_gup : EGFR_Bound_ppp_C1 + EGFR_Bound_gup_C1 -> EGFR_Donor_ppp_C1 + EGFR_Receiver_gup_C1; _rateLaw1 * (EGFR_Bound_ppp_C1/V_C1) * (EGFR_Bound_gup_C1/V_C1) * V_C1
+Dimerization_ppp_gpu : EGFR_Bound_ppp_C1 + EGFR_Bound_gpu_C1 -> EGFR_Donor_ppp_C1 + EGFR_Receiver_gpu_C1; _rateLaw1 * (EGFR_Bound_ppp_C1/V_C1) * (EGFR_Bound_gpu_C1/V_C1) * V_C1
+Dimerization_ppp_gpp : EGFR_Bound_ppp_C1 + EGFR_Bound_gpp_C1 -> EGFR_Donor_ppp_C1 + EGFR_Receiver_gpp_C1; _rateLaw1 * (EGFR_Bound_ppp_C1/V_C1) * (EGFR_Bound_gpp_C1/V_C1) * V_C1
+Dimerization_ppp_gsu : EGFR_Bound_ppp_C1 + EGFR_Bound_gsu_C1 -> EGFR_Donor_ppp_C1 + EGFR_Receiver_gsu_C1; _rateLaw1 * (EGFR_Bound_ppp_C1/V_C1) * (EGFR_Bound_gsu_C1/V_C1) * V_C1
+Dimerization_ppp_gsp : EGFR_Bound_ppp_C1 + EGFR_Bound_gsp_C1 -> EGFR_Donor_ppp_C1 + EGFR_Receiver_gsp_C1; _rateLaw1 * (EGFR_Bound_ppp_C1/V_C1) * (EGFR_Bound_gsp_C1/V_C1) * V_C1
+EGF_binding_psu : EGF_C1 + EGFR_Free_psu_C1 -> EGFR_Bound_psu_C1; kp_EGF * (EGF_C1/V_C1) * (EGFR_Free_psu_C1/V_C1) * V_C1
+EGF_release_psu : EGFR_Bound_psu_C1 -> EGF_C1 + EGFR_Free_psu_C1; km_EGF * (EGFR_Bound_psu_C1/V_C1) * V_C1
+Dimer_dissociation_Donor_psu : EGFR_Donor_psu_C1 -> EGFR_Bound_psu_C1; km_dim_L_L * (EGFR_Donor_psu_C1/V_C1) * V_C1
+Dimer_dissociation_Receiver_psu : EGFR_Receiver_psu_C1 -> EGFR_Bound_psu_C1; km_dim_L_L * (EGFR_Receiver_psu_C1/V_C1) * V_C1
+Dimerization_psu_uuu : EGFR_Bound_psu_C1 + EGFR_Bound_uuu_C1 -> EGFR_Donor_psu_C1 + EGFR_Receiver_uuu_C1; _rateLaw1 * (EGFR_Bound_psu_C1/V_C1) * (EGFR_Bound_uuu_C1/V_C1) * V_C1
+Dimerization_psu_uup : EGFR_Bound_psu_C1 + EGFR_Bound_uup_C1 -> EGFR_Donor_psu_C1 + EGFR_Receiver_uup_C1; _rateLaw1 * (EGFR_Bound_psu_C1/V_C1) * (EGFR_Bound_uup_C1/V_C1) * V_C1
+Dimerization_psu_upu : EGFR_Bound_psu_C1 + EGFR_Bound_upu_C1 -> EGFR_Donor_psu_C1 + EGFR_Receiver_upu_C1; _rateLaw1 * (EGFR_Bound_psu_C1/V_C1) * (EGFR_Bound_upu_C1/V_C1) * V_C1
+Dimerization_psu_upp : EGFR_Bound_psu_C1 + EGFR_Bound_upp_C1 -> EGFR_Donor_psu_C1 + EGFR_Receiver_upp_C1; _rateLaw1 * (EGFR_Bound_psu_C1/V_C1) * (EGFR_Bound_upp_C1/V_C1) * V_C1
+Dimerization_psu_usu : EGFR_Bound_psu_C1 + EGFR_Bound_usu_C1 -> EGFR_Donor_psu_C1 + EGFR_Receiver_usu_C1; _rateLaw1 * (EGFR_Bound_psu_C1/V_C1) * (EGFR_Bound_usu_C1/V_C1) * V_C1
+Dimerization_psu_usp : EGFR_Bound_psu_C1 + EGFR_Bound_usp_C1 -> EGFR_Donor_psu_C1 + EGFR_Receiver_usp_C1; _rateLaw1 * (EGFR_Bound_psu_C1/V_C1) * (EGFR_Bound_usp_C1/V_C1) * V_C1
+Dimerization_psu_puu : EGFR_Bound_psu_C1 + EGFR_Bound_puu_C1 -> EGFR_Donor_psu_C1 + EGFR_Receiver_puu_C1; _rateLaw1 * (EGFR_Bound_psu_C1/V_C1) * (EGFR_Bound_puu_C1/V_C1) * V_C1
+Dimerization_psu_pup : EGFR_Bound_psu_C1 + EGFR_Bound_pup_C1 -> EGFR_Donor_psu_C1 + EGFR_Receiver_pup_C1; _rateLaw1 * (EGFR_Bound_psu_C1/V_C1) * (EGFR_Bound_pup_C1/V_C1) * V_C1
+Dimerization_psu_ppu : EGFR_Bound_psu_C1 + EGFR_Bound_ppu_C1 -> EGFR_Donor_psu_C1 + EGFR_Receiver_ppu_C1; _rateLaw1 * (EGFR_Bound_psu_C1/V_C1) * (EGFR_Bound_ppu_C1/V_C1) * V_C1
+Dimerization_psu_ppp : EGFR_Bound_psu_C1 + EGFR_Bound_ppp_C1 -> EGFR_Donor_psu_C1 + EGFR_Receiver_ppp_C1; _rateLaw1 * (EGFR_Bound_psu_C1/V_C1) * (EGFR_Bound_ppp_C1/V_C1) * V_C1
+Dimerization_psu_psu : EGFR_Bound_psu_C1 + EGFR_Bound_psu_C1 -> EGFR_Donor_psu_C1 + EGFR_Receiver_psu_C1; _rateLaw1 * (EGFR_Bound_psu_C1/V_C1) * (EGFR_Bound_psu_C1/V_C1) * V_C1
+Dimerization_psu_psp : EGFR_Bound_psu_C1 + EGFR_Bound_psp_C1 -> EGFR_Donor_psu_C1 + EGFR_Receiver_psp_C1; _rateLaw1 * (EGFR_Bound_psu_C1/V_C1) * (EGFR_Bound_psp_C1/V_C1) * V_C1
+Dimerization_psu_guu : EGFR_Bound_psu_C1 + EGFR_Bound_guu_C1 -> EGFR_Donor_psu_C1 + EGFR_Receiver_guu_C1; _rateLaw1 * (EGFR_Bound_psu_C1/V_C1) * (EGFR_Bound_guu_C1/V_C1) * V_C1
+Dimerization_psu_gup : EGFR_Bound_psu_C1 + EGFR_Bound_gup_C1 -> EGFR_Donor_psu_C1 + EGFR_Receiver_gup_C1; _rateLaw1 * (EGFR_Bound_psu_C1/V_C1) * (EGFR_Bound_gup_C1/V_C1) * V_C1
+Dimerization_psu_gpu : EGFR_Bound_psu_C1 + EGFR_Bound_gpu_C1 -> EGFR_Donor_psu_C1 + EGFR_Receiver_gpu_C1; _rateLaw1 * (EGFR_Bound_psu_C1/V_C1) * (EGFR_Bound_gpu_C1/V_C1) * V_C1
+Dimerization_psu_gpp : EGFR_Bound_psu_C1 + EGFR_Bound_gpp_C1 -> EGFR_Donor_psu_C1 + EGFR_Receiver_gpp_C1; _rateLaw1 * (EGFR_Bound_psu_C1/V_C1) * (EGFR_Bound_gpp_C1/V_C1) * V_C1
+Dimerization_psu_gsu : EGFR_Bound_psu_C1 + EGFR_Bound_gsu_C1 -> EGFR_Donor_psu_C1 + EGFR_Receiver_gsu_C1; _rateLaw1 * (EGFR_Bound_psu_C1/V_C1) * (EGFR_Bound_gsu_C1/V_C1) * V_C1
+Dimerization_psu_gsp : EGFR_Bound_psu_C1 + EGFR_Bound_gsp_C1 -> EGFR_Donor_psu_C1 + EGFR_Receiver_gsp_C1; _rateLaw1 * (EGFR_Bound_psu_C1/V_C1) * (EGFR_Bound_gsp_C1/V_C1) * V_C1
+EGF_binding_psp : EGF_C1 + EGFR_Free_psp_C1 -> EGFR_Bound_psp_C1; kp_EGF * (EGF_C1/V_C1) * (EGFR_Free_psp_C1/V_C1) * V_C1
+EGF_release_psp : EGFR_Bound_psp_C1 -> EGF_C1 + EGFR_Free_psp_C1; km_EGF * (EGFR_Bound_psp_C1/V_C1) * V_C1
+Dimer_dissociation_Donor_psp : EGFR_Donor_psp_C1 -> EGFR_Bound_psp_C1; km_dim_L_L * (EGFR_Donor_psp_C1/V_C1) * V_C1
+Dimer_dissociation_Receiver_psp : EGFR_Receiver_psp_C1 -> EGFR_Bound_psp_C1; km_dim_L_L * (EGFR_Receiver_psp_C1/V_C1) * V_C1
+Dimerization_psp_uuu : EGFR_Bound_psp_C1 + EGFR_Bound_uuu_C1 -> EGFR_Donor_psp_C1 + EGFR_Receiver_uuu_C1; _rateLaw1 * (EGFR_Bound_psp_C1/V_C1) * (EGFR_Bound_uuu_C1/V_C1) * V_C1
+Dimerization_psp_uup : EGFR_Bound_psp_C1 + EGFR_Bound_uup_C1 -> EGFR_Donor_psp_C1 + EGFR_Receiver_uup_C1; _rateLaw1 * (EGFR_Bound_psp_C1/V_C1) * (EGFR_Bound_uup_C1/V_C1) * V_C1
+Dimerization_psp_upu : EGFR_Bound_psp_C1 + EGFR_Bound_upu_C1 -> EGFR_Donor_psp_C1 + EGFR_Receiver_upu_C1; _rateLaw1 * (EGFR_Bound_psp_C1/V_C1) * (EGFR_Bound_upu_C1/V_C1) * V_C1
+Dimerization_psp_upp : EGFR_Bound_psp_C1 + EGFR_Bound_upp_C1 -> EGFR_Donor_psp_C1 + EGFR_Receiver_upp_C1; _rateLaw1 * (EGFR_Bound_psp_C1/V_C1) * (EGFR_Bound_upp_C1/V_C1) * V_C1
+Dimerization_psp_usu : EGFR_Bound_psp_C1 + EGFR_Bound_usu_C1 -> EGFR_Donor_psp_C1 + EGFR_Receiver_usu_C1; _rateLaw1 * (EGFR_Bound_psp_C1/V_C1) * (EGFR_Bound_usu_C1/V_C1) * V_C1
+Dimerization_psp_usp : EGFR_Bound_psp_C1 + EGFR_Bound_usp_C1 -> EGFR_Donor_psp_C1 + EGFR_Receiver_usp_C1; _rateLaw1 * (EGFR_Bound_psp_C1/V_C1) * (EGFR_Bound_usp_C1/V_C1) * V_C1
+Dimerization_psp_puu : EGFR_Bound_psp_C1 + EGFR_Bound_puu_C1 -> EGFR_Donor_psp_C1 + EGFR_Receiver_puu_C1; _rateLaw1 * (EGFR_Bound_psp_C1/V_C1) * (EGFR_Bound_puu_C1/V_C1) * V_C1
+Dimerization_psp_pup : EGFR_Bound_psp_C1 + EGFR_Bound_pup_C1 -> EGFR_Donor_psp_C1 + EGFR_Receiver_pup_C1; _rateLaw1 * (EGFR_Bound_psp_C1/V_C1) * (EGFR_Bound_pup_C1/V_C1) * V_C1
+Dimerization_psp_ppu : EGFR_Bound_psp_C1 + EGFR_Bound_ppu_C1 -> EGFR_Donor_psp_C1 + EGFR_Receiver_ppu_C1; _rateLaw1 * (EGFR_Bound_psp_C1/V_C1) * (EGFR_Bound_ppu_C1/V_C1) * V_C1
+Dimerization_psp_ppp : EGFR_Bound_psp_C1 + EGFR_Bound_ppp_C1 -> EGFR_Donor_psp_C1 + EGFR_Receiver_ppp_C1; _rateLaw1 * (EGFR_Bound_psp_C1/V_C1) * (EGFR_Bound_ppp_C1/V_C1) * V_C1
+Dimerization_psp_psu : EGFR_Bound_psp_C1 + EGFR_Bound_psu_C1 -> EGFR_Donor_psp_C1 + EGFR_Receiver_psu_C1; _rateLaw1 * (EGFR_Bound_psp_C1/V_C1) * (EGFR_Bound_psu_C1/V_C1) * V_C1
+Dimerization_psp_psp : EGFR_Bound_psp_C1 + EGFR_Bound_psp_C1 -> EGFR_Donor_psp_C1 + EGFR_Receiver_psp_C1; _rateLaw1 * (EGFR_Bound_psp_C1/V_C1) * (EGFR_Bound_psp_C1/V_C1) * V_C1
+Dimerization_psp_guu : EGFR_Bound_psp_C1 + EGFR_Bound_guu_C1 -> EGFR_Donor_psp_C1 + EGFR_Receiver_guu_C1; _rateLaw1 * (EGFR_Bound_psp_C1/V_C1) * (EGFR_Bound_guu_C1/V_C1) * V_C1
+Dimerization_psp_gup : EGFR_Bound_psp_C1 + EGFR_Bound_gup_C1 -> EGFR_Donor_psp_C1 + EGFR_Receiver_gup_C1; _rateLaw1 * (EGFR_Bound_psp_C1/V_C1) * (EGFR_Bound_gup_C1/V_C1) * V_C1
+Dimerization_psp_gpu : EGFR_Bound_psp_C1 + EGFR_Bound_gpu_C1 -> EGFR_Donor_psp_C1 + EGFR_Receiver_gpu_C1; _rateLaw1 * (EGFR_Bound_psp_C1/V_C1) * (EGFR_Bound_gpu_C1/V_C1) * V_C1
+Dimerization_psp_gpp : EGFR_Bound_psp_C1 + EGFR_Bound_gpp_C1 -> EGFR_Donor_psp_C1 + EGFR_Receiver_gpp_C1; _rateLaw1 * (EGFR_Bound_psp_C1/V_C1) * (EGFR_Bound_gpp_C1/V_C1) * V_C1
+Dimerization_psp_gsu : EGFR_Bound_psp_C1 + EGFR_Bound_gsu_C1 -> EGFR_Donor_psp_C1 + EGFR_Receiver_gsu_C1; _rateLaw1 * (EGFR_Bound_psp_C1/V_C1) * (EGFR_Bound_gsu_C1/V_C1) * V_C1
+Dimerization_psp_gsp : EGFR_Bound_psp_C1 + EGFR_Bound_gsp_C1 -> EGFR_Donor_psp_C1 + EGFR_Receiver_gsp_C1; _rateLaw1 * (EGFR_Bound_psp_C1/V_C1) * (EGFR_Bound_gsp_C1/V_C1) * V_C1
+EGF_binding_guu : EGF_C1 + EGFR_Free_guu_C1 -> EGFR_Bound_guu_C1; kp_EGF * (EGF_C1/V_C1) * (EGFR_Free_guu_C1/V_C1) * V_C1
+EGF_release_guu : EGFR_Bound_guu_C1 -> EGF_C1 + EGFR_Free_guu_C1; km_EGF * (EGFR_Bound_guu_C1/V_C1) * V_C1
+Dimer_dissociation_Donor_guu : EGFR_Donor_guu_C1 -> EGFR_Bound_guu_C1; km_dim_L_L * (EGFR_Donor_guu_C1/V_C1) * V_C1
+Dimer_dissociation_Receiver_guu : EGFR_Receiver_guu_C1 -> EGFR_Bound_guu_C1; km_dim_L_L * (EGFR_Receiver_guu_C1/V_C1) * V_C1
+Dimerization_guu_uuu : EGFR_Bound_guu_C1 + EGFR_Bound_uuu_C1 -> EGFR_Donor_guu_C1 + EGFR_Receiver_uuu_C1; _rateLaw1 * (EGFR_Bound_guu_C1/V_C1) * (EGFR_Bound_uuu_C1/V_C1) * V_C1
+Dimerization_guu_uup : EGFR_Bound_guu_C1 + EGFR_Bound_uup_C1 -> EGFR_Donor_guu_C1 + EGFR_Receiver_uup_C1; _rateLaw1 * (EGFR_Bound_guu_C1/V_C1) * (EGFR_Bound_uup_C1/V_C1) * V_C1
+Dimerization_guu_upu : EGFR_Bound_guu_C1 + EGFR_Bound_upu_C1 -> EGFR_Donor_guu_C1 + EGFR_Receiver_upu_C1; _rateLaw1 * (EGFR_Bound_guu_C1/V_C1) * (EGFR_Bound_upu_C1/V_C1) * V_C1
+Dimerization_guu_upp : EGFR_Bound_guu_C1 + EGFR_Bound_upp_C1 -> EGFR_Donor_guu_C1 + EGFR_Receiver_upp_C1; _rateLaw1 * (EGFR_Bound_guu_C1/V_C1) * (EGFR_Bound_upp_C1/V_C1) * V_C1
+Dimerization_guu_usu : EGFR_Bound_guu_C1 + EGFR_Bound_usu_C1 -> EGFR_Donor_guu_C1 + EGFR_Receiver_usu_C1; _rateLaw1 * (EGFR_Bound_guu_C1/V_C1) * (EGFR_Bound_usu_C1/V_C1) * V_C1
+Dimerization_guu_usp : EGFR_Bound_guu_C1 + EGFR_Bound_usp_C1 -> EGFR_Donor_guu_C1 + EGFR_Receiver_usp_C1; _rateLaw1 * (EGFR_Bound_guu_C1/V_C1) * (EGFR_Bound_usp_C1/V_C1) * V_C1
+Dimerization_guu_puu : EGFR_Bound_guu_C1 + EGFR_Bound_puu_C1 -> EGFR_Donor_guu_C1 + EGFR_Receiver_puu_C1; _rateLaw1 * (EGFR_Bound_guu_C1/V_C1) * (EGFR_Bound_puu_C1/V_C1) * V_C1
+Dimerization_guu_pup : EGFR_Bound_guu_C1 + EGFR_Bound_pup_C1 -> EGFR_Donor_guu_C1 + EGFR_Receiver_pup_C1; _rateLaw1 * (EGFR_Bound_guu_C1/V_C1) * (EGFR_Bound_pup_C1/V_C1) * V_C1
+Dimerization_guu_ppu : EGFR_Bound_guu_C1 + EGFR_Bound_ppu_C1 -> EGFR_Donor_guu_C1 + EGFR_Receiver_ppu_C1; _rateLaw1 * (EGFR_Bound_guu_C1/V_C1) * (EGFR_Bound_ppu_C1/V_C1) * V_C1
+Dimerization_guu_ppp : EGFR_Bound_guu_C1 + EGFR_Bound_ppp_C1 -> EGFR_Donor_guu_C1 + EGFR_Receiver_ppp_C1; _rateLaw1 * (EGFR_Bound_guu_C1/V_C1) * (EGFR_Bound_ppp_C1/V_C1) * V_C1
+Dimerization_guu_psu : EGFR_Bound_guu_C1 + EGFR_Bound_psu_C1 -> EGFR_Donor_guu_C1 + EGFR_Receiver_psu_C1; _rateLaw1 * (EGFR_Bound_guu_C1/V_C1) * (EGFR_Bound_psu_C1/V_C1) * V_C1
+Dimerization_guu_psp : EGFR_Bound_guu_C1 + EGFR_Bound_psp_C1 -> EGFR_Donor_guu_C1 + EGFR_Receiver_psp_C1; _rateLaw1 * (EGFR_Bound_guu_C1/V_C1) * (EGFR_Bound_psp_C1/V_C1) * V_C1
+Dimerization_guu_guu : EGFR_Bound_guu_C1 + EGFR_Bound_guu_C1 -> EGFR_Donor_guu_C1 + EGFR_Receiver_guu_C1; _rateLaw1 * (EGFR_Bound_guu_C1/V_C1) * (EGFR_Bound_guu_C1/V_C1) * V_C1
+Dimerization_guu_gup : EGFR_Bound_guu_C1 + EGFR_Bound_gup_C1 -> EGFR_Donor_guu_C1 + EGFR_Receiver_gup_C1; _rateLaw1 * (EGFR_Bound_guu_C1/V_C1) * (EGFR_Bound_gup_C1/V_C1) * V_C1
+Dimerization_guu_gpu : EGFR_Bound_guu_C1 + EGFR_Bound_gpu_C1 -> EGFR_Donor_guu_C1 + EGFR_Receiver_gpu_C1; _rateLaw1 * (EGFR_Bound_guu_C1/V_C1) * (EGFR_Bound_gpu_C1/V_C1) * V_C1
+Dimerization_guu_gpp : EGFR_Bound_guu_C1 + EGFR_Bound_gpp_C1 -> EGFR_Donor_guu_C1 + EGFR_Receiver_gpp_C1; _rateLaw1 * (EGFR_Bound_guu_C1/V_C1) * (EGFR_Bound_gpp_C1/V_C1) * V_C1
+Dimerization_guu_gsu : EGFR_Bound_guu_C1 + EGFR_Bound_gsu_C1 -> EGFR_Donor_guu_C1 + EGFR_Receiver_gsu_C1; _rateLaw1 * (EGFR_Bound_guu_C1/V_C1) * (EGFR_Bound_gsu_C1/V_C1) * V_C1
+Dimerization_guu_gsp : EGFR_Bound_guu_C1 + EGFR_Bound_gsp_C1 -> EGFR_Donor_guu_C1 + EGFR_Receiver_gsp_C1; _rateLaw1 * (EGFR_Bound_guu_C1/V_C1) * (EGFR_Bound_gsp_C1/V_C1) * V_C1
+EGF_binding_gup : EGF_C1 + EGFR_Free_gup_C1 -> EGFR_Bound_gup_C1; kp_EGF * (EGF_C1/V_C1) * (EGFR_Free_gup_C1/V_C1) * V_C1
+EGF_release_gup : EGFR_Bound_gup_C1 -> EGF_C1 + EGFR_Free_gup_C1; km_EGF * (EGFR_Bound_gup_C1/V_C1) * V_C1
+Dimer_dissociation_Donor_gup : EGFR_Donor_gup_C1 -> EGFR_Bound_gup_C1; km_dim_L_L * (EGFR_Donor_gup_C1/V_C1) * V_C1
+Dimer_dissociation_Receiver_gup : EGFR_Receiver_gup_C1 -> EGFR_Bound_gup_C1; km_dim_L_L * (EGFR_Receiver_gup_C1/V_C1) * V_C1
+Dimerization_gup_uuu : EGFR_Bound_gup_C1 + EGFR_Bound_uuu_C1 -> EGFR_Donor_gup_C1 + EGFR_Receiver_uuu_C1; _rateLaw1 * (EGFR_Bound_gup_C1/V_C1) * (EGFR_Bound_uuu_C1/V_C1) * V_C1
+Dimerization_gup_uup : EGFR_Bound_gup_C1 + EGFR_Bound_uup_C1 -> EGFR_Donor_gup_C1 + EGFR_Receiver_uup_C1; _rateLaw1 * (EGFR_Bound_gup_C1/V_C1) * (EGFR_Bound_uup_C1/V_C1) * V_C1
+Dimerization_gup_upu : EGFR_Bound_gup_C1 + EGFR_Bound_upu_C1 -> EGFR_Donor_gup_C1 + EGFR_Receiver_upu_C1; _rateLaw1 * (EGFR_Bound_gup_C1/V_C1) * (EGFR_Bound_upu_C1/V_C1) * V_C1
+Dimerization_gup_upp : EGFR_Bound_gup_C1 + EGFR_Bound_upp_C1 -> EGFR_Donor_gup_C1 + EGFR_Receiver_upp_C1; _rateLaw1 * (EGFR_Bound_gup_C1/V_C1) * (EGFR_Bound_upp_C1/V_C1) * V_C1
+Dimerization_gup_usu : EGFR_Bound_gup_C1 + EGFR_Bound_usu_C1 -> EGFR_Donor_gup_C1 + EGFR_Receiver_usu_C1; _rateLaw1 * (EGFR_Bound_gup_C1/V_C1) * (EGFR_Bound_usu_C1/V_C1) * V_C1
+Dimerization_gup_usp : EGFR_Bound_gup_C1 + EGFR_Bound_usp_C1 -> EGFR_Donor_gup_C1 + EGFR_Receiver_usp_C1; _rateLaw1 * (EGFR_Bound_gup_C1/V_C1) * (EGFR_Bound_usp_C1/V_C1) * V_C1
+Dimerization_gup_puu : EGFR_Bound_gup_C1 + EGFR_Bound_puu_C1 -> EGFR_Donor_gup_C1 + EGFR_Receiver_puu_C1; _rateLaw1 * (EGFR_Bound_gup_C1/V_C1) * (EGFR_Bound_puu_C1/V_C1) * V_C1
+Dimerization_gup_pup : EGFR_Bound_gup_C1 + EGFR_Bound_pup_C1 -> EGFR_Donor_gup_C1 + EGFR_Receiver_pup_C1; _rateLaw1 * (EGFR_Bound_gup_C1/V_C1) * (EGFR_Bound_pup_C1/V_C1) * V_C1
+Dimerization_gup_ppu : EGFR_Bound_gup_C1 + EGFR_Bound_ppu_C1 -> EGFR_Donor_gup_C1 + EGFR_Receiver_ppu_C1; _rateLaw1 * (EGFR_Bound_gup_C1/V_C1) * (EGFR_Bound_ppu_C1/V_C1) * V_C1
+Dimerization_gup_ppp : EGFR_Bound_gup_C1 + EGFR_Bound_ppp_C1 -> EGFR_Donor_gup_C1 + EGFR_Receiver_ppp_C1; _rateLaw1 * (EGFR_Bound_gup_C1/V_C1) * (EGFR_Bound_ppp_C1/V_C1) * V_C1
+Dimerization_gup_psu : EGFR_Bound_gup_C1 + EGFR_Bound_psu_C1 -> EGFR_Donor_gup_C1 + EGFR_Receiver_psu_C1; _rateLaw1 * (EGFR_Bound_gup_C1/V_C1) * (EGFR_Bound_psu_C1/V_C1) * V_C1
+Dimerization_gup_psp : EGFR_Bound_gup_C1 + EGFR_Bound_psp_C1 -> EGFR_Donor_gup_C1 + EGFR_Receiver_psp_C1; _rateLaw1 * (EGFR_Bound_gup_C1/V_C1) * (EGFR_Bound_psp_C1/V_C1) * V_C1
+Dimerization_gup_guu : EGFR_Bound_gup_C1 + EGFR_Bound_guu_C1 -> EGFR_Donor_gup_C1 + EGFR_Receiver_guu_C1; _rateLaw1 * (EGFR_Bound_gup_C1/V_C1) * (EGFR_Bound_guu_C1/V_C1) * V_C1
+Dimerization_gup_gup : EGFR_Bound_gup_C1 + EGFR_Bound_gup_C1 -> EGFR_Donor_gup_C1 + EGFR_Receiver_gup_C1; _rateLaw1 * (EGFR_Bound_gup_C1/V_C1) * (EGFR_Bound_gup_C1/V_C1) * V_C1
+Dimerization_gup_gpu : EGFR_Bound_gup_C1 + EGFR_Bound_gpu_C1 -> EGFR_Donor_gup_C1 + EGFR_Receiver_gpu_C1; _rateLaw1 * (EGFR_Bound_gup_C1/V_C1) * (EGFR_Bound_gpu_C1/V_C1) * V_C1
+Dimerization_gup_gpp : EGFR_Bound_gup_C1 + EGFR_Bound_gpp_C1 -> EGFR_Donor_gup_C1 + EGFR_Receiver_gpp_C1; _rateLaw1 * (EGFR_Bound_gup_C1/V_C1) * (EGFR_Bound_gpp_C1/V_C1) * V_C1
+Dimerization_gup_gsu : EGFR_Bound_gup_C1 + EGFR_Bound_gsu_C1 -> EGFR_Donor_gup_C1 + EGFR_Receiver_gsu_C1; _rateLaw1 * (EGFR_Bound_gup_C1/V_C1) * (EGFR_Bound_gsu_C1/V_C1) * V_C1
+Dimerization_gup_gsp : EGFR_Bound_gup_C1 + EGFR_Bound_gsp_C1 -> EGFR_Donor_gup_C1 + EGFR_Receiver_gsp_C1; _rateLaw1 * (EGFR_Bound_gup_C1/V_C1) * (EGFR_Bound_gsp_C1/V_C1) * V_C1
+EGF_binding_gpu : EGF_C1 + EGFR_Free_gpu_C1 -> EGFR_Bound_gpu_C1; kp_EGF * (EGF_C1/V_C1) * (EGFR_Free_gpu_C1/V_C1) * V_C1
+EGF_release_gpu : EGFR_Bound_gpu_C1 -> EGF_C1 + EGFR_Free_gpu_C1; km_EGF * (EGFR_Bound_gpu_C1/V_C1) * V_C1
+Dimer_dissociation_Donor_gpu : EGFR_Donor_gpu_C1 -> EGFR_Bound_gpu_C1; km_dim_L_L * (EGFR_Donor_gpu_C1/V_C1) * V_C1
+Dimer_dissociation_Receiver_gpu : EGFR_Receiver_gpu_C1 -> EGFR_Bound_gpu_C1; km_dim_L_L * (EGFR_Receiver_gpu_C1/V_C1) * V_C1
+Dimerization_gpu_uuu : EGFR_Bound_gpu_C1 + EGFR_Bound_uuu_C1 -> EGFR_Donor_gpu_C1 + EGFR_Receiver_uuu_C1; _rateLaw1 * (EGFR_Bound_gpu_C1/V_C1) * (EGFR_Bound_uuu_C1/V_C1) * V_C1
+Dimerization_gpu_uup : EGFR_Bound_gpu_C1 + EGFR_Bound_uup_C1 -> EGFR_Donor_gpu_C1 + EGFR_Receiver_uup_C1; _rateLaw1 * (EGFR_Bound_gpu_C1/V_C1) * (EGFR_Bound_uup_C1/V_C1) * V_C1
+Dimerization_gpu_upu : EGFR_Bound_gpu_C1 + EGFR_Bound_upu_C1 -> EGFR_Donor_gpu_C1 + EGFR_Receiver_upu_C1; _rateLaw1 * (EGFR_Bound_gpu_C1/V_C1) * (EGFR_Bound_upu_C1/V_C1) * V_C1
+Dimerization_gpu_upp : EGFR_Bound_gpu_C1 + EGFR_Bound_upp_C1 -> EGFR_Donor_gpu_C1 + EGFR_Receiver_upp_C1; _rateLaw1 * (EGFR_Bound_gpu_C1/V_C1) * (EGFR_Bound_upp_C1/V_C1) * V_C1
+Dimerization_gpu_usu : EGFR_Bound_gpu_C1 + EGFR_Bound_usu_C1 -> EGFR_Donor_gpu_C1 + EGFR_Receiver_usu_C1; _rateLaw1 * (EGFR_Bound_gpu_C1/V_C1) * (EGFR_Bound_usu_C1/V_C1) * V_C1
+Dimerization_gpu_usp : EGFR_Bound_gpu_C1 + EGFR_Bound_usp_C1 -> EGFR_Donor_gpu_C1 + EGFR_Receiver_usp_C1; _rateLaw1 * (EGFR_Bound_gpu_C1/V_C1) * (EGFR_Bound_usp_C1/V_C1) * V_C1
+Dimerization_gpu_puu : EGFR_Bound_gpu_C1 + EGFR_Bound_puu_C1 -> EGFR_Donor_gpu_C1 + EGFR_Receiver_puu_C1; _rateLaw1 * (EGFR_Bound_gpu_C1/V_C1) * (EGFR_Bound_puu_C1/V_C1) * V_C1
+Dimerization_gpu_pup : EGFR_Bound_gpu_C1 + EGFR_Bound_pup_C1 -> EGFR_Donor_gpu_C1 + EGFR_Receiver_pup_C1; _rateLaw1 * (EGFR_Bound_gpu_C1/V_C1) * (EGFR_Bound_pup_C1/V_C1) * V_C1
+Dimerization_gpu_ppu : EGFR_Bound_gpu_C1 + EGFR_Bound_ppu_C1 -> EGFR_Donor_gpu_C1 + EGFR_Receiver_ppu_C1; _rateLaw1 * (EGFR_Bound_gpu_C1/V_C1) * (EGFR_Bound_ppu_C1/V_C1) * V_C1
+Dimerization_gpu_ppp : EGFR_Bound_gpu_C1 + EGFR_Bound_ppp_C1 -> EGFR_Donor_gpu_C1 + EGFR_Receiver_ppp_C1; _rateLaw1 * (EGFR_Bound_gpu_C1/V_C1) * (EGFR_Bound_ppp_C1/V_C1) * V_C1
+Dimerization_gpu_psu : EGFR_Bound_gpu_C1 + EGFR_Bound_psu_C1 -> EGFR_Donor_gpu_C1 + EGFR_Receiver_psu_C1; _rateLaw1 * (EGFR_Bound_gpu_C1/V_C1) * (EGFR_Bound_psu_C1/V_C1) * V_C1
+Dimerization_gpu_psp : EGFR_Bound_gpu_C1 + EGFR_Bound_psp_C1 -> EGFR_Donor_gpu_C1 + EGFR_Receiver_psp_C1; _rateLaw1 * (EGFR_Bound_gpu_C1/V_C1) * (EGFR_Bound_psp_C1/V_C1) * V_C1
+Dimerization_gpu_guu : EGFR_Bound_gpu_C1 + EGFR_Bound_guu_C1 -> EGFR_Donor_gpu_C1 + EGFR_Receiver_guu_C1; _rateLaw1 * (EGFR_Bound_gpu_C1/V_C1) * (EGFR_Bound_guu_C1/V_C1) * V_C1
+Dimerization_gpu_gup : EGFR_Bound_gpu_C1 + EGFR_Bound_gup_C1 -> EGFR_Donor_gpu_C1 + EGFR_Receiver_gup_C1; _rateLaw1 * (EGFR_Bound_gpu_C1/V_C1) * (EGFR_Bound_gup_C1/V_C1) * V_C1
+Dimerization_gpu_gpu : EGFR_Bound_gpu_C1 + EGFR_Bound_gpu_C1 -> EGFR_Donor_gpu_C1 + EGFR_Receiver_gpu_C1; _rateLaw1 * (EGFR_Bound_gpu_C1/V_C1) * (EGFR_Bound_gpu_C1/V_C1) * V_C1
+Dimerization_gpu_gpp : EGFR_Bound_gpu_C1 + EGFR_Bound_gpp_C1 -> EGFR_Donor_gpu_C1 + EGFR_Receiver_gpp_C1; _rateLaw1 * (EGFR_Bound_gpu_C1/V_C1) * (EGFR_Bound_gpp_C1/V_C1) * V_C1
+Dimerization_gpu_gsu : EGFR_Bound_gpu_C1 + EGFR_Bound_gsu_C1 -> EGFR_Donor_gpu_C1 + EGFR_Receiver_gsu_C1; _rateLaw1 * (EGFR_Bound_gpu_C1/V_C1) * (EGFR_Bound_gsu_C1/V_C1) * V_C1
+Dimerization_gpu_gsp : EGFR_Bound_gpu_C1 + EGFR_Bound_gsp_C1 -> EGFR_Donor_gpu_C1 + EGFR_Receiver_gsp_C1; _rateLaw1 * (EGFR_Bound_gpu_C1/V_C1) * (EGFR_Bound_gsp_C1/V_C1) * V_C1
+EGF_binding_gpp : EGF_C1 + EGFR_Free_gpp_C1 -> EGFR_Bound_gpp_C1; kp_EGF * (EGF_C1/V_C1) * (EGFR_Free_gpp_C1/V_C1) * V_C1
+EGF_release_gpp : EGFR_Bound_gpp_C1 -> EGF_C1 + EGFR_Free_gpp_C1; km_EGF * (EGFR_Bound_gpp_C1/V_C1) * V_C1
+Dimer_dissociation_Donor_gpp : EGFR_Donor_gpp_C1 -> EGFR_Bound_gpp_C1; km_dim_L_L * (EGFR_Donor_gpp_C1/V_C1) * V_C1
+Dimer_dissociation_Receiver_gpp : EGFR_Receiver_gpp_C1 -> EGFR_Bound_gpp_C1; km_dim_L_L * (EGFR_Receiver_gpp_C1/V_C1) * V_C1
+Dimerization_gpp_uuu : EGFR_Bound_gpp_C1 + EGFR_Bound_uuu_C1 -> EGFR_Donor_gpp_C1 + EGFR_Receiver_uuu_C1; _rateLaw1 * (EGFR_Bound_gpp_C1/V_C1) * (EGFR_Bound_uuu_C1/V_C1) * V_C1
+Dimerization_gpp_uup : EGFR_Bound_gpp_C1 + EGFR_Bound_uup_C1 -> EGFR_Donor_gpp_C1 + EGFR_Receiver_uup_C1; _rateLaw1 * (EGFR_Bound_gpp_C1/V_C1) * (EGFR_Bound_uup_C1/V_C1) * V_C1
+Dimerization_gpp_upu : EGFR_Bound_gpp_C1 + EGFR_Bound_upu_C1 -> EGFR_Donor_gpp_C1 + EGFR_Receiver_upu_C1; _rateLaw1 * (EGFR_Bound_gpp_C1/V_C1) * (EGFR_Bound_upu_C1/V_C1) * V_C1
+Dimerization_gpp_upp : EGFR_Bound_gpp_C1 + EGFR_Bound_upp_C1 -> EGFR_Donor_gpp_C1 + EGFR_Receiver_upp_C1; _rateLaw1 * (EGFR_Bound_gpp_C1/V_C1) * (EGFR_Bound_upp_C1/V_C1) * V_C1
+Dimerization_gpp_usu : EGFR_Bound_gpp_C1 + EGFR_Bound_usu_C1 -> EGFR_Donor_gpp_C1 + EGFR_Receiver_usu_C1; _rateLaw1 * (EGFR_Bound_gpp_C1/V_C1) * (EGFR_Bound_usu_C1/V_C1) * V_C1
+Dimerization_gpp_usp : EGFR_Bound_gpp_C1 + EGFR_Bound_usp_C1 -> EGFR_Donor_gpp_C1 + EGFR_Receiver_usp_C1; _rateLaw1 * (EGFR_Bound_gpp_C1/V_C1) * (EGFR_Bound_usp_C1/V_C1) * V_C1
+Dimerization_gpp_puu : EGFR_Bound_gpp_C1 + EGFR_Bound_puu_C1 -> EGFR_Donor_gpp_C1 + EGFR_Receiver_puu_C1; _rateLaw1 * (EGFR_Bound_gpp_C1/V_C1) * (EGFR_Bound_puu_C1/V_C1) * V_C1
+Dimerization_gpp_pup : EGFR_Bound_gpp_C1 + EGFR_Bound_pup_C1 -> EGFR_Donor_gpp_C1 + EGFR_Receiver_pup_C1; _rateLaw1 * (EGFR_Bound_gpp_C1/V_C1) * (EGFR_Bound_pup_C1/V_C1) * V_C1
+Dimerization_gpp_ppu : EGFR_Bound_gpp_C1 + EGFR_Bound_ppu_C1 -> EGFR_Donor_gpp_C1 + EGFR_Receiver_ppu_C1; _rateLaw1 * (EGFR_Bound_gpp_C1/V_C1) * (EGFR_Bound_ppu_C1/V_C1) * V_C1
+Dimerization_gpp_ppp : EGFR_Bound_gpp_C1 + EGFR_Bound_ppp_C1 -> EGFR_Donor_gpp_C1 + EGFR_Receiver_ppp_C1; _rateLaw1 * (EGFR_Bound_gpp_C1/V_C1) * (EGFR_Bound_ppp_C1/V_C1) * V_C1
+Dimerization_gpp_psu : EGFR_Bound_gpp_C1 + EGFR_Bound_psu_C1 -> EGFR_Donor_gpp_C1 + EGFR_Receiver_psu_C1; _rateLaw1 * (EGFR_Bound_gpp_C1/V_C1) * (EGFR_Bound_psu_C1/V_C1) * V_C1
+Dimerization_gpp_psp : EGFR_Bound_gpp_C1 + EGFR_Bound_psp_C1 -> EGFR_Donor_gpp_C1 + EGFR_Receiver_psp_C1; _rateLaw1 * (EGFR_Bound_gpp_C1/V_C1) * (EGFR_Bound_psp_C1/V_C1) * V_C1
+Dimerization_gpp_guu : EGFR_Bound_gpp_C1 + EGFR_Bound_guu_C1 -> EGFR_Donor_gpp_C1 + EGFR_Receiver_guu_C1; _rateLaw1 * (EGFR_Bound_gpp_C1/V_C1) * (EGFR_Bound_guu_C1/V_C1) * V_C1
+Dimerization_gpp_gup : EGFR_Bound_gpp_C1 + EGFR_Bound_gup_C1 -> EGFR_Donor_gpp_C1 + EGFR_Receiver_gup_C1; _rateLaw1 * (EGFR_Bound_gpp_C1/V_C1) * (EGFR_Bound_gup_C1/V_C1) * V_C1
+Dimerization_gpp_gpu : EGFR_Bound_gpp_C1 + EGFR_Bound_gpu_C1 -> EGFR_Donor_gpp_C1 + EGFR_Receiver_gpu_C1; _rateLaw1 * (EGFR_Bound_gpp_C1/V_C1) * (EGFR_Bound_gpu_C1/V_C1) * V_C1
+Dimerization_gpp_gpp : EGFR_Bound_gpp_C1 + EGFR_Bound_gpp_C1 -> EGFR_Donor_gpp_C1 + EGFR_Receiver_gpp_C1; _rateLaw1 * (EGFR_Bound_gpp_C1/V_C1) * (EGFR_Bound_gpp_C1/V_C1) * V_C1
+Dimerization_gpp_gsu : EGFR_Bound_gpp_C1 + EGFR_Bound_gsu_C1 -> EGFR_Donor_gpp_C1 + EGFR_Receiver_gsu_C1; _rateLaw1 * (EGFR_Bound_gpp_C1/V_C1) * (EGFR_Bound_gsu_C1/V_C1) * V_C1
+Dimerization_gpp_gsp : EGFR_Bound_gpp_C1 + EGFR_Bound_gsp_C1 -> EGFR_Donor_gpp_C1 + EGFR_Receiver_gsp_C1; _rateLaw1 * (EGFR_Bound_gpp_C1/V_C1) * (EGFR_Bound_gsp_C1/V_C1) * V_C1
+EGF_binding_gsu : EGF_C1 + EGFR_Free_gsu_C1 -> EGFR_Bound_gsu_C1; kp_EGF * (EGF_C1/V_C1) * (EGFR_Free_gsu_C1/V_C1) * V_C1
+EGF_release_gsu : EGFR_Bound_gsu_C1 -> EGF_C1 + EGFR_Free_gsu_C1; km_EGF * (EGFR_Bound_gsu_C1/V_C1) * V_C1
+Dimer_dissociation_Donor_gsu : EGFR_Donor_gsu_C1 -> EGFR_Bound_gsu_C1; km_dim_L_L * (EGFR_Donor_gsu_C1/V_C1) * V_C1
+Dimer_dissociation_Receiver_gsu : EGFR_Receiver_gsu_C1 -> EGFR_Bound_gsu_C1; km_dim_L_L * (EGFR_Receiver_gsu_C1/V_C1) * V_C1
+Dimerization_gsu_uuu : EGFR_Bound_gsu_C1 + EGFR_Bound_uuu_C1 -> EGFR_Donor_gsu_C1 + EGFR_Receiver_uuu_C1; _rateLaw1 * (EGFR_Bound_gsu_C1/V_C1) * (EGFR_Bound_uuu_C1/V_C1) * V_C1
+Dimerization_gsu_uup : EGFR_Bound_gsu_C1 + EGFR_Bound_uup_C1 -> EGFR_Donor_gsu_C1 + EGFR_Receiver_uup_C1; _rateLaw1 * (EGFR_Bound_gsu_C1/V_C1) * (EGFR_Bound_uup_C1/V_C1) * V_C1
+Dimerization_gsu_upu : EGFR_Bound_gsu_C1 + EGFR_Bound_upu_C1 -> EGFR_Donor_gsu_C1 + EGFR_Receiver_upu_C1; _rateLaw1 * (EGFR_Bound_gsu_C1/V_C1) * (EGFR_Bound_upu_C1/V_C1) * V_C1
+Dimerization_gsu_upp : EGFR_Bound_gsu_C1 + EGFR_Bound_upp_C1 -> EGFR_Donor_gsu_C1 + EGFR_Receiver_upp_C1; _rateLaw1 * (EGFR_Bound_gsu_C1/V_C1) * (EGFR_Bound_upp_C1/V_C1) * V_C1
+Dimerization_gsu_usu : EGFR_Bound_gsu_C1 + EGFR_Bound_usu_C1 -> EGFR_Donor_gsu_C1 + EGFR_Receiver_usu_C1; _rateLaw1 * (EGFR_Bound_gsu_C1/V_C1) * (EGFR_Bound_usu_C1/V_C1) * V_C1
+Dimerization_gsu_usp : EGFR_Bound_gsu_C1 + EGFR_Bound_usp_C1 -> EGFR_Donor_gsu_C1 + EGFR_Receiver_usp_C1; _rateLaw1 * (EGFR_Bound_gsu_C1/V_C1) * (EGFR_Bound_usp_C1/V_C1) * V_C1
+Dimerization_gsu_puu : EGFR_Bound_gsu_C1 + EGFR_Bound_puu_C1 -> EGFR_Donor_gsu_C1 + EGFR_Receiver_puu_C1; _rateLaw1 * (EGFR_Bound_gsu_C1/V_C1) * (EGFR_Bound_puu_C1/V_C1) * V_C1
+Dimerization_gsu_pup : EGFR_Bound_gsu_C1 + EGFR_Bound_pup_C1 -> EGFR_Donor_gsu_C1 + EGFR_Receiver_pup_C1; _rateLaw1 * (EGFR_Bound_gsu_C1/V_C1) * (EGFR_Bound_pup_C1/V_C1) * V_C1
+Dimerization_gsu_ppu : EGFR_Bound_gsu_C1 + EGFR_Bound_ppu_C1 -> EGFR_Donor_gsu_C1 + EGFR_Receiver_ppu_C1; _rateLaw1 * (EGFR_Bound_gsu_C1/V_C1) * (EGFR_Bound_ppu_C1/V_C1) * V_C1
+Dimerization_gsu_ppp : EGFR_Bound_gsu_C1 + EGFR_Bound_ppp_C1 -> EGFR_Donor_gsu_C1 + EGFR_Receiver_ppp_C1; _rateLaw1 * (EGFR_Bound_gsu_C1/V_C1) * (EGFR_Bound_ppp_C1/V_C1) * V_C1
+Dimerization_gsu_psu : EGFR_Bound_gsu_C1 + EGFR_Bound_psu_C1 -> EGFR_Donor_gsu_C1 + EGFR_Receiver_psu_C1; _rateLaw1 * (EGFR_Bound_gsu_C1/V_C1) * (EGFR_Bound_psu_C1/V_C1) * V_C1
+Dimerization_gsu_psp : EGFR_Bound_gsu_C1 + EGFR_Bound_psp_C1 -> EGFR_Donor_gsu_C1 + EGFR_Receiver_psp_C1; _rateLaw1 * (EGFR_Bound_gsu_C1/V_C1) * (EGFR_Bound_psp_C1/V_C1) * V_C1
+Dimerization_gsu_guu : EGFR_Bound_gsu_C1 + EGFR_Bound_guu_C1 -> EGFR_Donor_gsu_C1 + EGFR_Receiver_guu_C1; _rateLaw1 * (EGFR_Bound_gsu_C1/V_C1) * (EGFR_Bound_guu_C1/V_C1) * V_C1
+Dimerization_gsu_gup : EGFR_Bound_gsu_C1 + EGFR_Bound_gup_C1 -> EGFR_Donor_gsu_C1 + EGFR_Receiver_gup_C1; _rateLaw1 * (EGFR_Bound_gsu_C1/V_C1) * (EGFR_Bound_gup_C1/V_C1) * V_C1
+Dimerization_gsu_gpu : EGFR_Bound_gsu_C1 + EGFR_Bound_gpu_C1 -> EGFR_Donor_gsu_C1 + EGFR_Receiver_gpu_C1; _rateLaw1 * (EGFR_Bound_gsu_C1/V_C1) * (EGFR_Bound_gpu_C1/V_C1) * V_C1
+Dimerization_gsu_gpp : EGFR_Bound_gsu_C1 + EGFR_Bound_gpp_C1 -> EGFR_Donor_gsu_C1 + EGFR_Receiver_gpp_C1; _rateLaw1 * (EGFR_Bound_gsu_C1/V_C1) * (EGFR_Bound_gpp_C1/V_C1) * V_C1
+Dimerization_gsu_gsu : EGFR_Bound_gsu_C1 + EGFR_Bound_gsu_C1 -> EGFR_Donor_gsu_C1 + EGFR_Receiver_gsu_C1; _rateLaw1 * (EGFR_Bound_gsu_C1/V_C1) * (EGFR_Bound_gsu_C1/V_C1) * V_C1
+Dimerization_gsu_gsp : EGFR_Bound_gsu_C1 + EGFR_Bound_gsp_C1 -> EGFR_Donor_gsu_C1 + EGFR_Receiver_gsp_C1; _rateLaw1 * (EGFR_Bound_gsu_C1/V_C1) * (EGFR_Bound_gsp_C1/V_C1) * V_C1
+EGF_binding_gsp : EGF_C1 + EGFR_Free_gsp_C1 -> EGFR_Bound_gsp_C1; kp_EGF * (EGF_C1/V_C1) * (EGFR_Free_gsp_C1/V_C1) * V_C1
+EGF_release_gsp : EGFR_Bound_gsp_C1 -> EGF_C1 + EGFR_Free_gsp_C1; km_EGF * (EGFR_Bound_gsp_C1/V_C1) * V_C1
+Dimer_dissociation_Donor_gsp : EGFR_Donor_gsp_C1 -> EGFR_Bound_gsp_C1; km_dim_L_L * (EGFR_Donor_gsp_C1/V_C1) * V_C1
+Dimer_dissociation_Receiver_gsp : EGFR_Receiver_gsp_C1 -> EGFR_Bound_gsp_C1; km_dim_L_L * (EGFR_Receiver_gsp_C1/V_C1) * V_C1
+Dimerization_gsp_uuu : EGFR_Bound_gsp_C1 + EGFR_Bound_uuu_C1 -> EGFR_Donor_gsp_C1 + EGFR_Receiver_uuu_C1; _rateLaw1 * (EGFR_Bound_gsp_C1/V_C1) * (EGFR_Bound_uuu_C1/V_C1) * V_C1
+Dimerization_gsp_uup : EGFR_Bound_gsp_C1 + EGFR_Bound_uup_C1 -> EGFR_Donor_gsp_C1 + EGFR_Receiver_uup_C1; _rateLaw1 * (EGFR_Bound_gsp_C1/V_C1) * (EGFR_Bound_uup_C1/V_C1) * V_C1
+Dimerization_gsp_upu : EGFR_Bound_gsp_C1 + EGFR_Bound_upu_C1 -> EGFR_Donor_gsp_C1 + EGFR_Receiver_upu_C1; _rateLaw1 * (EGFR_Bound_gsp_C1/V_C1) * (EGFR_Bound_upu_C1/V_C1) * V_C1
+Dimerization_gsp_upp : EGFR_Bound_gsp_C1 + EGFR_Bound_upp_C1 -> EGFR_Donor_gsp_C1 + EGFR_Receiver_upp_C1; _rateLaw1 * (EGFR_Bound_gsp_C1/V_C1) * (EGFR_Bound_upp_C1/V_C1) * V_C1
+Dimerization_gsp_usu : EGFR_Bound_gsp_C1 + EGFR_Bound_usu_C1 -> EGFR_Donor_gsp_C1 + EGFR_Receiver_usu_C1; _rateLaw1 * (EGFR_Bound_gsp_C1/V_C1) * (EGFR_Bound_usu_C1/V_C1) * V_C1
+Dimerization_gsp_usp : EGFR_Bound_gsp_C1 + EGFR_Bound_usp_C1 -> EGFR_Donor_gsp_C1 + EGFR_Receiver_usp_C1; _rateLaw1 * (EGFR_Bound_gsp_C1/V_C1) * (EGFR_Bound_usp_C1/V_C1) * V_C1
+Dimerization_gsp_puu : EGFR_Bound_gsp_C1 + EGFR_Bound_puu_C1 -> EGFR_Donor_gsp_C1 + EGFR_Receiver_puu_C1; _rateLaw1 * (EGFR_Bound_gsp_C1/V_C1) * (EGFR_Bound_puu_C1/V_C1) * V_C1
+Dimerization_gsp_pup : EGFR_Bound_gsp_C1 + EGFR_Bound_pup_C1 -> EGFR_Donor_gsp_C1 + EGFR_Receiver_pup_C1; _rateLaw1 * (EGFR_Bound_gsp_C1/V_C1) * (EGFR_Bound_pup_C1/V_C1) * V_C1
+Dimerization_gsp_ppu : EGFR_Bound_gsp_C1 + EGFR_Bound_ppu_C1 -> EGFR_Donor_gsp_C1 + EGFR_Receiver_ppu_C1; _rateLaw1 * (EGFR_Bound_gsp_C1/V_C1) * (EGFR_Bound_ppu_C1/V_C1) * V_C1
+Dimerization_gsp_ppp : EGFR_Bound_gsp_C1 + EGFR_Bound_ppp_C1 -> EGFR_Donor_gsp_C1 + EGFR_Receiver_ppp_C1; _rateLaw1 * (EGFR_Bound_gsp_C1/V_C1) * (EGFR_Bound_ppp_C1/V_C1) * V_C1
+Dimerization_gsp_psu : EGFR_Bound_gsp_C1 + EGFR_Bound_psu_C1 -> EGFR_Donor_gsp_C1 + EGFR_Receiver_psu_C1; _rateLaw1 * (EGFR_Bound_gsp_C1/V_C1) * (EGFR_Bound_psu_C1/V_C1) * V_C1
+Dimerization_gsp_psp : EGFR_Bound_gsp_C1 + EGFR_Bound_psp_C1 -> EGFR_Donor_gsp_C1 + EGFR_Receiver_psp_C1; _rateLaw1 * (EGFR_Bound_gsp_C1/V_C1) * (EGFR_Bound_psp_C1/V_C1) * V_C1
+Dimerization_gsp_guu : EGFR_Bound_gsp_C1 + EGFR_Bound_guu_C1 -> EGFR_Donor_gsp_C1 + EGFR_Receiver_guu_C1; _rateLaw1 * (EGFR_Bound_gsp_C1/V_C1) * (EGFR_Bound_guu_C1/V_C1) * V_C1
+Dimerization_gsp_gup : EGFR_Bound_gsp_C1 + EGFR_Bound_gup_C1 -> EGFR_Donor_gsp_C1 + EGFR_Receiver_gup_C1; _rateLaw1 * (EGFR_Bound_gsp_C1/V_C1) * (EGFR_Bound_gup_C1/V_C1) * V_C1
+Dimerization_gsp_gpu : EGFR_Bound_gsp_C1 + EGFR_Bound_gpu_C1 -> EGFR_Donor_gsp_C1 + EGFR_Receiver_gpu_C1; _rateLaw1 * (EGFR_Bound_gsp_C1/V_C1) * (EGFR_Bound_gpu_C1/V_C1) * V_C1
+Dimerization_gsp_gpp : EGFR_Bound_gsp_C1 + EGFR_Bound_gpp_C1 -> EGFR_Donor_gsp_C1 + EGFR_Receiver_gpp_C1; _rateLaw1 * (EGFR_Bound_gsp_C1/V_C1) * (EGFR_Bound_gpp_C1/V_C1) * V_C1
+Dimerization_gsp_gsu : EGFR_Bound_gsp_C1 + EGFR_Bound_gsu_C1 -> EGFR_Donor_gsp_C1 + EGFR_Receiver_gsu_C1; _rateLaw1 * (EGFR_Bound_gsp_C1/V_C1) * (EGFR_Bound_gsu_C1/V_C1) * V_C1
+Dimerization_gsp_gsp : EGFR_Bound_gsp_C1 + EGFR_Bound_gsp_C1 -> EGFR_Donor_gsp_C1 + EGFR_Receiver_gsp_C1; _rateLaw1 * (EGFR_Bound_gsp_C1/V_C1) * (EGFR_Bound_gsp_C1/V_C1) * V_C1
+YN_dephosphorylation_Free_uup : EGFR_Free_uup_C1 -> EGFR_Free_uuu_C1; kdephosYN__FREE * (EGFR_Free_uup_C1/V_C1) * V_C1
+Y1173_dephosphorylation_Free_upu : EGFR_Free_upu_C1 -> EGFR_Free_uuu_C1; kdephosY1068__FREE * kdephosY1173_f * ratio_kdephosY1173 * (EGFR_Free_upu_C1/V_C1) * V_C1
+SHC1_binding_Free_upu : SHC1_C1 + EGFR_Free_upu_C1 -> EGFR_Free_usu_C1; kp_SE * (SHC1_C1/V_C1) * (EGFR_Free_upu_C1/V_C1) * V_C1
+Y1173_dephosphorylation_Free_upp : EGFR_Free_upp_C1 -> EGFR_Free_uup_C1; kdephosY1068__FREE * kdephosY1173_f * ratio_kdephosY1173 * (EGFR_Free_upp_C1/V_C1) * V_C1
+YN_dephosphorylation_Free_upp : EGFR_Free_upp_C1 -> EGFR_Free_upu_C1; kdephosYN__FREE * (EGFR_Free_upp_C1/V_C1) * V_C1
+SHC1_binding_Free_upp : SHC1_C1 + EGFR_Free_upp_C1 -> EGFR_Free_usp_C1; kp_SE * (SHC1_C1/V_C1) * (EGFR_Free_upp_C1/V_C1) * V_C1
+SHC1_release_Free_usu : EGFR_Free_usu_C1 -> SHC1_C1 + EGFR_Free_upu_C1; km_SE * (EGFR_Free_usu_C1/V_C1) * V_C1
+YN_dephosphorylation_Free_usp : EGFR_Free_usp_C1 -> EGFR_Free_usu_C1; kdephosYN__FREE * (EGFR_Free_usp_C1/V_C1) * V_C1
+SHC1_release_Free_usp : EGFR_Free_usp_C1 -> SHC1_C1 + EGFR_Free_upp_C1; km_SE * (EGFR_Free_usp_C1/V_C1) * V_C1
+Y1068_dephosphorylation_Free_puu : EGFR_Free_puu_C1 -> EGFR_Free_uuu_C1; kdephosY1068__FREE * kdephosY1068_f * (EGFR_Free_puu_C1/V_C1) * V_C1
+GRB2_binding_Free_puu : GRB2_C1 + EGFR_Free_puu_C1 -> EGFR_Free_guu_C1; kp_GE * (GRB2_C1/V_C1) * (EGFR_Free_puu_C1/V_C1) * V_C1
+Y1068_dephosphorylation_Free_pup : EGFR_Free_pup_C1 -> EGFR_Free_uup_C1; kdephosY1068__FREE * kdephosY1068_f * (EGFR_Free_pup_C1/V_C1) * V_C1
+YN_dephosphorylation_Free_pup : EGFR_Free_pup_C1 -> EGFR_Free_puu_C1; kdephosYN__FREE * (EGFR_Free_pup_C1/V_C1) * V_C1
+GRB2_binding_Free_pup : GRB2_C1 + EGFR_Free_pup_C1 -> EGFR_Free_gup_C1; kp_GE * (GRB2_C1/V_C1) * (EGFR_Free_pup_C1/V_C1) * V_C1
+Y1068_dephosphorylation_Free_ppu : EGFR_Free_ppu_C1 -> EGFR_Free_upu_C1; kdephosY1068__FREE * kdephosY1068_f * (EGFR_Free_ppu_C1/V_C1) * V_C1
+Y1173_dephosphorylation_Free_ppu : EGFR_Free_ppu_C1 -> EGFR_Free_puu_C1; kdephosY1068__FREE * kdephosY1173_f * ratio_kdephosY1173 * (EGFR_Free_ppu_C1/V_C1) * V_C1
+GRB2_binding_Free_ppu : GRB2_C1 + EGFR_Free_ppu_C1 -> EGFR_Free_gpu_C1; kp_GE * (GRB2_C1/V_C1) * (EGFR_Free_ppu_C1/V_C1) * V_C1
+SHC1_binding_Free_ppu : SHC1_C1 + EGFR_Free_ppu_C1 -> EGFR_Free_psu_C1; kp_SE * (SHC1_C1/V_C1) * (EGFR_Free_ppu_C1/V_C1) * V_C1
+Y1068_dephosphorylation_Free_ppp : EGFR_Free_ppp_C1 -> EGFR_Free_upp_C1; kdephosY1068__FREE * kdephosY1068_f * (EGFR_Free_ppp_C1/V_C1) * V_C1
+Y1173_dephosphorylation_Free_ppp : EGFR_Free_ppp_C1 -> EGFR_Free_pup_C1; kdephosY1068__FREE * kdephosY1173_f * ratio_kdephosY1173 * (EGFR_Free_ppp_C1/V_C1) * V_C1
+YN_dephosphorylation_Free_ppp : EGFR_Free_ppp_C1 -> EGFR_Free_ppu_C1; kdephosYN__FREE * (EGFR_Free_ppp_C1/V_C1) * V_C1
+GRB2_binding_Free_ppp : GRB2_C1 + EGFR_Free_ppp_C1 -> EGFR_Free_gpp_C1; kp_GE * (GRB2_C1/V_C1) * (EGFR_Free_ppp_C1/V_C1) * V_C1
+SHC1_binding_Free_ppp : SHC1_C1 + EGFR_Free_ppp_C1 -> EGFR_Free_psp_C1; kp_SE * (SHC1_C1/V_C1) * (EGFR_Free_ppp_C1/V_C1) * V_C1
+Y1068_dephosphorylation_Free_psu : EGFR_Free_psu_C1 -> EGFR_Free_usu_C1; kdephosY1068__FREE * kdephosY1068_f * (EGFR_Free_psu_C1/V_C1) * V_C1
+GRB2_binding_Free_psu : GRB2_C1 + EGFR_Free_psu_C1 -> EGFR_Free_gsu_C1; kp_GE * (GRB2_C1/V_C1) * (EGFR_Free_psu_C1/V_C1) * V_C1
+SHC1_release_Free_psu : EGFR_Free_psu_C1 -> SHC1_C1 + EGFR_Free_ppu_C1; km_SE * (EGFR_Free_psu_C1/V_C1) * V_C1
+Y1068_dephosphorylation_Free_psp : EGFR_Free_psp_C1 -> EGFR_Free_usp_C1; kdephosY1068__FREE * kdephosY1068_f * (EGFR_Free_psp_C1/V_C1) * V_C1
+YN_dephosphorylation_Free_psp : EGFR_Free_psp_C1 -> EGFR_Free_psu_C1; kdephosYN__FREE * (EGFR_Free_psp_C1/V_C1) * V_C1
+GRB2_binding_Free_psp : GRB2_C1 + EGFR_Free_psp_C1 -> EGFR_Free_gsp_C1; kp_GE * (GRB2_C1/V_C1) * (EGFR_Free_psp_C1/V_C1) * V_C1
+SHC1_release_Free_psp : EGFR_Free_psp_C1 -> SHC1_C1 + EGFR_Free_ppp_C1; km_SE * (EGFR_Free_psp_C1/V_C1) * V_C1
+GRB2_release_Free_guu : EGFR_Free_guu_C1 -> GRB2_C1 + EGFR_Free_puu_C1; km_GE * (EGFR_Free_guu_C1/V_C1) * V_C1
+YN_dephosphorylation_Free_gup : EGFR_Free_gup_C1 -> EGFR_Free_guu_C1; kdephosYN__FREE * (EGFR_Free_gup_C1/V_C1) * V_C1
+GRB2_release_Free_gup : EGFR_Free_gup_C1 -> GRB2_C1 + EGFR_Free_pup_C1; km_GE * (EGFR_Free_gup_C1/V_C1) * V_C1
+Y1173_dephosphorylation_Free_gpu : EGFR_Free_gpu_C1 -> EGFR_Free_guu_C1; kdephosY1068__FREE * kdephosY1173_f * ratio_kdephosY1173 * (EGFR_Free_gpu_C1/V_C1) * V_C1
+GRB2_release_Free_gpu : EGFR_Free_gpu_C1 -> GRB2_C1 + EGFR_Free_ppu_C1; km_GE * (EGFR_Free_gpu_C1/V_C1) * V_C1
+SHC1_binding_Free_gpu : SHC1_C1 + EGFR_Free_gpu_C1 -> EGFR_Free_gsu_C1; kp_SE * (SHC1_C1/V_C1) * (EGFR_Free_gpu_C1/V_C1) * V_C1
+Y1173_dephosphorylation_Free_gpp : EGFR_Free_gpp_C1 -> EGFR_Free_gup_C1; kdephosY1068__FREE * kdephosY1173_f * ratio_kdephosY1173 * (EGFR_Free_gpp_C1/V_C1) * V_C1
+YN_dephosphorylation_Free_gpp : EGFR_Free_gpp_C1 -> EGFR_Free_gpu_C1; kdephosYN__FREE * (EGFR_Free_gpp_C1/V_C1) * V_C1
+GRB2_release_Free_gpp : EGFR_Free_gpp_C1 -> GRB2_C1 + EGFR_Free_ppp_C1; km_GE * (EGFR_Free_gpp_C1/V_C1) * V_C1
+SHC1_binding_Free_gpp : SHC1_C1 + EGFR_Free_gpp_C1 -> EGFR_Free_gsp_C1; kp_SE * (SHC1_C1/V_C1) * (EGFR_Free_gpp_C1/V_C1) * V_C1
+GRB2_release_Free_gsu : EGFR_Free_gsu_C1 -> GRB2_C1 + EGFR_Free_psu_C1; km_GE * (EGFR_Free_gsu_C1/V_C1) * V_C1
+SHC1_release_Free_gsu : EGFR_Free_gsu_C1 -> SHC1_C1 + EGFR_Free_gpu_C1; km_SE * (EGFR_Free_gsu_C1/V_C1) * V_C1
+YN_dephosphorylation_Free_gsp : EGFR_Free_gsp_C1 -> EGFR_Free_gsu_C1; kdephosYN__FREE * (EGFR_Free_gsp_C1/V_C1) * V_C1
+GRB2_release_Free_gsp : EGFR_Free_gsp_C1 -> GRB2_C1 + EGFR_Free_psp_C1; km_GE * (EGFR_Free_gsp_C1/V_C1) * V_C1
+SHC1_release_Free_gsp : EGFR_Free_gsp_C1 -> SHC1_C1 + EGFR_Free_gpp_C1; km_SE * (EGFR_Free_gsp_C1/V_C1) * V_C1
+YN_dephosphorylation_Bound_uup : EGFR_Bound_uup_C1 -> EGFR_Bound_uuu_C1; kdephosYN__FREE * (EGFR_Bound_uup_C1/V_C1) * V_C1
+Y1173_dephosphorylation_Bound_upu : EGFR_Bound_upu_C1 -> EGFR_Bound_uuu_C1; kdephosY1068__FREE * kdephosY1173_f * ratio_kdephosY1173 * (EGFR_Bound_upu_C1/V_C1) * V_C1
+SHC1_binding_Bound_upu : SHC1_C1 + EGFR_Bound_upu_C1 -> EGFR_Bound_usu_C1; kp_SE * (SHC1_C1/V_C1) * (EGFR_Bound_upu_C1/V_C1) * V_C1
+Y1173_dephosphorylation_Bound_upp : EGFR_Bound_upp_C1 -> EGFR_Bound_uup_C1; kdephosY1068__FREE * kdephosY1173_f * ratio_kdephosY1173 * (EGFR_Bound_upp_C1/V_C1) * V_C1
+YN_dephosphorylation_Bound_upp : EGFR_Bound_upp_C1 -> EGFR_Bound_upu_C1; kdephosYN__FREE * (EGFR_Bound_upp_C1/V_C1) * V_C1
+SHC1_binding_Bound_upp : SHC1_C1 + EGFR_Bound_upp_C1 -> EGFR_Bound_usp_C1; kp_SE * (SHC1_C1/V_C1) * (EGFR_Bound_upp_C1/V_C1) * V_C1
+SHC1_release_Bound_usu : EGFR_Bound_usu_C1 -> SHC1_C1 + EGFR_Bound_upu_C1; km_SE * (EGFR_Bound_usu_C1/V_C1) * V_C1
+YN_dephosphorylation_Bound_usp : EGFR_Bound_usp_C1 -> EGFR_Bound_usu_C1; kdephosYN__FREE * (EGFR_Bound_usp_C1/V_C1) * V_C1
+SHC1_release_Bound_usp : EGFR_Bound_usp_C1 -> SHC1_C1 + EGFR_Bound_upp_C1; km_SE * (EGFR_Bound_usp_C1/V_C1) * V_C1
+Y1068_dephosphorylation_Bound_puu : EGFR_Bound_puu_C1 -> EGFR_Bound_uuu_C1; kdephosY1068__FREE * kdephosY1068_f * (EGFR_Bound_puu_C1/V_C1) * V_C1
+GRB2_binding_Bound_puu : GRB2_C1 + EGFR_Bound_puu_C1 -> EGFR_Bound_guu_C1; kp_GE * (GRB2_C1/V_C1) * (EGFR_Bound_puu_C1/V_C1) * V_C1
+Y1068_dephosphorylation_Bound_pup : EGFR_Bound_pup_C1 -> EGFR_Bound_uup_C1; kdephosY1068__FREE * kdephosY1068_f * (EGFR_Bound_pup_C1/V_C1) * V_C1
+YN_dephosphorylation_Bound_pup : EGFR_Bound_pup_C1 -> EGFR_Bound_puu_C1; kdephosYN__FREE * (EGFR_Bound_pup_C1/V_C1) * V_C1
+GRB2_binding_Bound_pup : GRB2_C1 + EGFR_Bound_pup_C1 -> EGFR_Bound_gup_C1; kp_GE * (GRB2_C1/V_C1) * (EGFR_Bound_pup_C1/V_C1) * V_C1
+Y1068_dephosphorylation_Bound_ppu : EGFR_Bound_ppu_C1 -> EGFR_Bound_upu_C1; kdephosY1068__FREE * kdephosY1068_f * (EGFR_Bound_ppu_C1/V_C1) * V_C1
+Y1173_dephosphorylation_Bound_ppu : EGFR_Bound_ppu_C1 -> EGFR_Bound_puu_C1; kdephosY1068__FREE * kdephosY1173_f * ratio_kdephosY1173 * (EGFR_Bound_ppu_C1/V_C1) * V_C1
+GRB2_binding_Bound_ppu : GRB2_C1 + EGFR_Bound_ppu_C1 -> EGFR_Bound_gpu_C1; kp_GE * (GRB2_C1/V_C1) * (EGFR_Bound_ppu_C1/V_C1) * V_C1
+SHC1_binding_Bound_ppu : SHC1_C1 + EGFR_Bound_ppu_C1 -> EGFR_Bound_psu_C1; kp_SE * (SHC1_C1/V_C1) * (EGFR_Bound_ppu_C1/V_C1) * V_C1
+Y1068_dephosphorylation_Bound_ppp : EGFR_Bound_ppp_C1 -> EGFR_Bound_upp_C1; kdephosY1068__FREE * kdephosY1068_f * (EGFR_Bound_ppp_C1/V_C1) * V_C1
+Y1173_dephosphorylation_Bound_ppp : EGFR_Bound_ppp_C1 -> EGFR_Bound_pup_C1; kdephosY1068__FREE * kdephosY1173_f * ratio_kdephosY1173 * (EGFR_Bound_ppp_C1/V_C1) * V_C1
+YN_dephosphorylation_Bound_ppp : EGFR_Bound_ppp_C1 -> EGFR_Bound_ppu_C1; kdephosYN__FREE * (EGFR_Bound_ppp_C1/V_C1) * V_C1
+GRB2_binding_Bound_ppp : GRB2_C1 + EGFR_Bound_ppp_C1 -> EGFR_Bound_gpp_C1; kp_GE * (GRB2_C1/V_C1) * (EGFR_Bound_ppp_C1/V_C1) * V_C1
+SHC1_binding_Bound_ppp : SHC1_C1 + EGFR_Bound_ppp_C1 -> EGFR_Bound_psp_C1; kp_SE * (SHC1_C1/V_C1) * (EGFR_Bound_ppp_C1/V_C1) * V_C1
+Y1068_dephosphorylation_Bound_psu : EGFR_Bound_psu_C1 -> EGFR_Bound_usu_C1; kdephosY1068__FREE * kdephosY1068_f * (EGFR_Bound_psu_C1/V_C1) * V_C1
+GRB2_binding_Bound_psu : GRB2_C1 + EGFR_Bound_psu_C1 -> EGFR_Bound_gsu_C1; kp_GE * (GRB2_C1/V_C1) * (EGFR_Bound_psu_C1/V_C1) * V_C1
+SHC1_release_Bound_psu : EGFR_Bound_psu_C1 -> SHC1_C1 + EGFR_Bound_ppu_C1; km_SE * (EGFR_Bound_psu_C1/V_C1) * V_C1
+Y1068_dephosphorylation_Bound_psp : EGFR_Bound_psp_C1 -> EGFR_Bound_usp_C1; kdephosY1068__FREE * kdephosY1068_f * (EGFR_Bound_psp_C1/V_C1) * V_C1
+YN_dephosphorylation_Bound_psp : EGFR_Bound_psp_C1 -> EGFR_Bound_psu_C1; kdephosYN__FREE * (EGFR_Bound_psp_C1/V_C1) * V_C1
+GRB2_binding_Bound_psp : GRB2_C1 + EGFR_Bound_psp_C1 -> EGFR_Bound_gsp_C1; kp_GE * (GRB2_C1/V_C1) * (EGFR_Bound_psp_C1/V_C1) * V_C1
+SHC1_release_Bound_psp : EGFR_Bound_psp_C1 -> SHC1_C1 + EGFR_Bound_ppp_C1; km_SE * (EGFR_Bound_psp_C1/V_C1) * V_C1
+GRB2_release_Bound_guu : EGFR_Bound_guu_C1 -> GRB2_C1 + EGFR_Bound_puu_C1; km_GE * (EGFR_Bound_guu_C1/V_C1) * V_C1
+YN_dephosphorylation_Bound_gup : EGFR_Bound_gup_C1 -> EGFR_Bound_guu_C1; kdephosYN__FREE * (EGFR_Bound_gup_C1/V_C1) * V_C1
+GRB2_release_Bound_gup : EGFR_Bound_gup_C1 -> GRB2_C1 + EGFR_Bound_pup_C1; km_GE * (EGFR_Bound_gup_C1/V_C1) * V_C1
+Y1173_dephosphorylation_Bound_gpu : EGFR_Bound_gpu_C1 -> EGFR_Bound_guu_C1; kdephosY1068__FREE * kdephosY1173_f * ratio_kdephosY1173 * (EGFR_Bound_gpu_C1/V_C1) * V_C1
+GRB2_release_Bound_gpu : EGFR_Bound_gpu_C1 -> GRB2_C1 + EGFR_Bound_ppu_C1; km_GE * (EGFR_Bound_gpu_C1/V_C1) * V_C1
+SHC1_binding_Bound_gpu : SHC1_C1 + EGFR_Bound_gpu_C1 -> EGFR_Bound_gsu_C1; kp_SE * (SHC1_C1/V_C1) * (EGFR_Bound_gpu_C1/V_C1) * V_C1
+Y1173_dephosphorylation_Bound_gpp : EGFR_Bound_gpp_C1 -> EGFR_Bound_gup_C1; kdephosY1068__FREE * kdephosY1173_f * ratio_kdephosY1173 * (EGFR_Bound_gpp_C1/V_C1) * V_C1
+YN_dephosphorylation_Bound_gpp : EGFR_Bound_gpp_C1 -> EGFR_Bound_gpu_C1; kdephosYN__FREE * (EGFR_Bound_gpp_C1/V_C1) * V_C1
+GRB2_release_Bound_gpp : EGFR_Bound_gpp_C1 -> GRB2_C1 + EGFR_Bound_ppp_C1; km_GE * (EGFR_Bound_gpp_C1/V_C1) * V_C1
+SHC1_binding_Bound_gpp : SHC1_C1 + EGFR_Bound_gpp_C1 -> EGFR_Bound_gsp_C1; kp_SE * (SHC1_C1/V_C1) * (EGFR_Bound_gpp_C1/V_C1) * V_C1
+GRB2_release_Bound_gsu : EGFR_Bound_gsu_C1 -> GRB2_C1 + EGFR_Bound_psu_C1; km_GE * (EGFR_Bound_gsu_C1/V_C1) * V_C1
+SHC1_release_Bound_gsu : EGFR_Bound_gsu_C1 -> SHC1_C1 + EGFR_Bound_gpu_C1; km_SE * (EGFR_Bound_gsu_C1/V_C1) * V_C1
+YN_dephosphorylation_Bound_gsp : EGFR_Bound_gsp_C1 -> EGFR_Bound_gsu_C1; kdephosYN__FREE * (EGFR_Bound_gsp_C1/V_C1) * V_C1
+GRB2_release_Bound_gsp : EGFR_Bound_gsp_C1 -> GRB2_C1 + EGFR_Bound_psp_C1; km_GE * (EGFR_Bound_gsp_C1/V_C1) * V_C1
+SHC1_release_Bound_gsp : EGFR_Bound_gsp_C1 -> SHC1_C1 + EGFR_Bound_gpp_C1; km_SE * (EGFR_Bound_gsp_C1/V_C1) * V_C1
+YN_dephosphorylation_Donor_uup : EGFR_Donor_uup_C1 -> EGFR_Donor_uuu_C1; kdephosYN__FREE * (EGFR_Donor_uup_C1/V_C1) * V_C1
+Y1173_dephosphorylation_Donor_upu : EGFR_Donor_upu_C1 -> EGFR_Donor_uuu_C1; kdephosY1068__FREE * kdephosY1173_f * ratio_kdephosY1173 * (EGFR_Donor_upu_C1/V_C1) * V_C1
+SHC1_binding_Donor_upu : SHC1_C1 + EGFR_Donor_upu_C1 -> EGFR_Donor_usu_C1; kp_SE * (SHC1_C1/V_C1) * (EGFR_Donor_upu_C1/V_C1) * V_C1
+Y1173_dephosphorylation_Donor_upp : EGFR_Donor_upp_C1 -> EGFR_Donor_uup_C1; kdephosY1068__FREE * kdephosY1173_f * ratio_kdephosY1173 * (EGFR_Donor_upp_C1/V_C1) * V_C1
+YN_dephosphorylation_Donor_upp : EGFR_Donor_upp_C1 -> EGFR_Donor_upu_C1; kdephosYN__FREE * (EGFR_Donor_upp_C1/V_C1) * V_C1
+SHC1_binding_Donor_upp : SHC1_C1 + EGFR_Donor_upp_C1 -> EGFR_Donor_usp_C1; kp_SE * (SHC1_C1/V_C1) * (EGFR_Donor_upp_C1/V_C1) * V_C1
+SHC1_release_Donor_usu : EGFR_Donor_usu_C1 -> SHC1_C1 + EGFR_Donor_upu_C1; km_SE * (EGFR_Donor_usu_C1/V_C1) * V_C1
+YN_dephosphorylation_Donor_usp : EGFR_Donor_usp_C1 -> EGFR_Donor_usu_C1; kdephosYN__FREE * (EGFR_Donor_usp_C1/V_C1) * V_C1
+SHC1_release_Donor_usp : EGFR_Donor_usp_C1 -> SHC1_C1 + EGFR_Donor_upp_C1; km_SE * (EGFR_Donor_usp_C1/V_C1) * V_C1
+Y1068_dephosphorylation_Donor_puu : EGFR_Donor_puu_C1 -> EGFR_Donor_uuu_C1; kdephosY1068__FREE * kdephosY1068_f * (EGFR_Donor_puu_C1/V_C1) * V_C1
+GRB2_binding_Donor_puu : GRB2_C1 + EGFR_Donor_puu_C1 -> EGFR_Donor_guu_C1; kp_GE * (GRB2_C1/V_C1) * (EGFR_Donor_puu_C1/V_C1) * V_C1
+Y1068_dephosphorylation_Donor_pup : EGFR_Donor_pup_C1 -> EGFR_Donor_uup_C1; kdephosY1068__FREE * kdephosY1068_f * (EGFR_Donor_pup_C1/V_C1) * V_C1
+YN_dephosphorylation_Donor_pup : EGFR_Donor_pup_C1 -> EGFR_Donor_puu_C1; kdephosYN__FREE * (EGFR_Donor_pup_C1/V_C1) * V_C1
+GRB2_binding_Donor_pup : GRB2_C1 + EGFR_Donor_pup_C1 -> EGFR_Donor_gup_C1; kp_GE * (GRB2_C1/V_C1) * (EGFR_Donor_pup_C1/V_C1) * V_C1
+Y1068_dephosphorylation_Donor_ppu : EGFR_Donor_ppu_C1 -> EGFR_Donor_upu_C1; kdephosY1068__FREE * kdephosY1068_f * (EGFR_Donor_ppu_C1/V_C1) * V_C1
+Y1173_dephosphorylation_Donor_ppu : EGFR_Donor_ppu_C1 -> EGFR_Donor_puu_C1; kdephosY1068__FREE * kdephosY1173_f * ratio_kdephosY1173 * (EGFR_Donor_ppu_C1/V_C1) * V_C1
+GRB2_binding_Donor_ppu : GRB2_C1 + EGFR_Donor_ppu_C1 -> EGFR_Donor_gpu_C1; kp_GE * (GRB2_C1/V_C1) * (EGFR_Donor_ppu_C1/V_C1) * V_C1
+SHC1_binding_Donor_ppu : SHC1_C1 + EGFR_Donor_ppu_C1 -> EGFR_Donor_psu_C1; kp_SE * (SHC1_C1/V_C1) * (EGFR_Donor_ppu_C1/V_C1) * V_C1
+Y1068_dephosphorylation_Donor_ppp : EGFR_Donor_ppp_C1 -> EGFR_Donor_upp_C1; kdephosY1068__FREE * kdephosY1068_f * (EGFR_Donor_ppp_C1/V_C1) * V_C1
+Y1173_dephosphorylation_Donor_ppp : EGFR_Donor_ppp_C1 -> EGFR_Donor_pup_C1; kdephosY1068__FREE * kdephosY1173_f * ratio_kdephosY1173 * (EGFR_Donor_ppp_C1/V_C1) * V_C1
+YN_dephosphorylation_Donor_ppp : EGFR_Donor_ppp_C1 -> EGFR_Donor_ppu_C1; kdephosYN__FREE * (EGFR_Donor_ppp_C1/V_C1) * V_C1
+GRB2_binding_Donor_ppp : GRB2_C1 + EGFR_Donor_ppp_C1 -> EGFR_Donor_gpp_C1; kp_GE * (GRB2_C1/V_C1) * (EGFR_Donor_ppp_C1/V_C1) * V_C1
+SHC1_binding_Donor_ppp : SHC1_C1 + EGFR_Donor_ppp_C1 -> EGFR_Donor_psp_C1; kp_SE * (SHC1_C1/V_C1) * (EGFR_Donor_ppp_C1/V_C1) * V_C1
+Y1068_dephosphorylation_Donor_psu : EGFR_Donor_psu_C1 -> EGFR_Donor_usu_C1; kdephosY1068__FREE * kdephosY1068_f * (EGFR_Donor_psu_C1/V_C1) * V_C1
+GRB2_binding_Donor_psu : GRB2_C1 + EGFR_Donor_psu_C1 -> EGFR_Donor_gsu_C1; kp_GE * (GRB2_C1/V_C1) * (EGFR_Donor_psu_C1/V_C1) * V_C1
+SHC1_release_Donor_psu : EGFR_Donor_psu_C1 -> SHC1_C1 + EGFR_Donor_ppu_C1; km_SE * (EGFR_Donor_psu_C1/V_C1) * V_C1
+Y1068_dephosphorylation_Donor_psp : EGFR_Donor_psp_C1 -> EGFR_Donor_usp_C1; kdephosY1068__FREE * kdephosY1068_f * (EGFR_Donor_psp_C1/V_C1) * V_C1
+YN_dephosphorylation_Donor_psp : EGFR_Donor_psp_C1 -> EGFR_Donor_psu_C1; kdephosYN__FREE * (EGFR_Donor_psp_C1/V_C1) * V_C1
+GRB2_binding_Donor_psp : GRB2_C1 + EGFR_Donor_psp_C1 -> EGFR_Donor_gsp_C1; kp_GE * (GRB2_C1/V_C1) * (EGFR_Donor_psp_C1/V_C1) * V_C1
+SHC1_release_Donor_psp : EGFR_Donor_psp_C1 -> SHC1_C1 + EGFR_Donor_ppp_C1; km_SE * (EGFR_Donor_psp_C1/V_C1) * V_C1
+GRB2_release_Donor_guu : EGFR_Donor_guu_C1 -> GRB2_C1 + EGFR_Donor_puu_C1; km_GE * (EGFR_Donor_guu_C1/V_C1) * V_C1
+YN_dephosphorylation_Donor_gup : EGFR_Donor_gup_C1 -> EGFR_Donor_guu_C1; kdephosYN__FREE * (EGFR_Donor_gup_C1/V_C1) * V_C1
+GRB2_release_Donor_gup : EGFR_Donor_gup_C1 -> GRB2_C1 + EGFR_Donor_pup_C1; km_GE * (EGFR_Donor_gup_C1/V_C1) * V_C1
+Y1173_dephosphorylation_Donor_gpu : EGFR_Donor_gpu_C1 -> EGFR_Donor_guu_C1; kdephosY1068__FREE * kdephosY1173_f * ratio_kdephosY1173 * (EGFR_Donor_gpu_C1/V_C1) * V_C1
+GRB2_release_Donor_gpu : EGFR_Donor_gpu_C1 -> GRB2_C1 + EGFR_Donor_ppu_C1; km_GE * (EGFR_Donor_gpu_C1/V_C1) * V_C1
+SHC1_binding_Donor_gpu : SHC1_C1 + EGFR_Donor_gpu_C1 -> EGFR_Donor_gsu_C1; kp_SE * (SHC1_C1/V_C1) * (EGFR_Donor_gpu_C1/V_C1) * V_C1
+Y1173_dephosphorylation_Donor_gpp : EGFR_Donor_gpp_C1 -> EGFR_Donor_gup_C1; kdephosY1068__FREE * kdephosY1173_f * ratio_kdephosY1173 * (EGFR_Donor_gpp_C1/V_C1) * V_C1
+YN_dephosphorylation_Donor_gpp : EGFR_Donor_gpp_C1 -> EGFR_Donor_gpu_C1; kdephosYN__FREE * (EGFR_Donor_gpp_C1/V_C1) * V_C1
+GRB2_release_Donor_gpp : EGFR_Donor_gpp_C1 -> GRB2_C1 + EGFR_Donor_ppp_C1; km_GE * (EGFR_Donor_gpp_C1/V_C1) * V_C1
+SHC1_binding_Donor_gpp : SHC1_C1 + EGFR_Donor_gpp_C1 -> EGFR_Donor_gsp_C1; kp_SE * (SHC1_C1/V_C1) * (EGFR_Donor_gpp_C1/V_C1) * V_C1
+GRB2_release_Donor_gsu : EGFR_Donor_gsu_C1 -> GRB2_C1 + EGFR_Donor_psu_C1; km_GE * (EGFR_Donor_gsu_C1/V_C1) * V_C1
+SHC1_release_Donor_gsu : EGFR_Donor_gsu_C1 -> SHC1_C1 + EGFR_Donor_gpu_C1; km_SE * (EGFR_Donor_gsu_C1/V_C1) * V_C1
+YN_dephosphorylation_Donor_gsp : EGFR_Donor_gsp_C1 -> EGFR_Donor_gsu_C1; kdephosYN__FREE * (EGFR_Donor_gsp_C1/V_C1) * V_C1
+GRB2_release_Donor_gsp : EGFR_Donor_gsp_C1 -> GRB2_C1 + EGFR_Donor_psp_C1; km_GE * (EGFR_Donor_gsp_C1/V_C1) * V_C1
+SHC1_release_Donor_gsp : EGFR_Donor_gsp_C1 -> SHC1_C1 + EGFR_Donor_gpp_C1; km_SE * (EGFR_Donor_gsp_C1/V_C1) * V_C1
+YN_dephosphorylation_Receiver_uup : EGFR_Receiver_uup_C1 -> EGFR_Receiver_uuu_C1; kdephosYN__FREE * (EGFR_Receiver_uup_C1/V_C1) * V_C1
+Y1173_dephosphorylation_Receiver_upu : EGFR_Receiver_upu_C1 -> EGFR_Receiver_uuu_C1; kdephosY1068__FREE * kdephosY1173_f * ratio_kdephosY1173 * (EGFR_Receiver_upu_C1/V_C1) * V_C1
+SHC1_binding_Receiver_upu : SHC1_C1 + EGFR_Receiver_upu_C1 -> EGFR_Receiver_usu_C1; kp_SE * (SHC1_C1/V_C1) * (EGFR_Receiver_upu_C1/V_C1) * V_C1
+Y1173_dephosphorylation_Receiver_upp : EGFR_Receiver_upp_C1 -> EGFR_Receiver_uup_C1; kdephosY1068__FREE * kdephosY1173_f * ratio_kdephosY1173 * (EGFR_Receiver_upp_C1/V_C1) * V_C1
+YN_dephosphorylation_Receiver_upp : EGFR_Receiver_upp_C1 -> EGFR_Receiver_upu_C1; kdephosYN__FREE * (EGFR_Receiver_upp_C1/V_C1) * V_C1
+SHC1_binding_Receiver_upp : SHC1_C1 + EGFR_Receiver_upp_C1 -> EGFR_Receiver_usp_C1; kp_SE * (SHC1_C1/V_C1) * (EGFR_Receiver_upp_C1/V_C1) * V_C1
+SHC1_release_Receiver_usu : EGFR_Receiver_usu_C1 -> SHC1_C1 + EGFR_Receiver_upu_C1; km_SE * (EGFR_Receiver_usu_C1/V_C1) * V_C1
+YN_dephosphorylation_Receiver_usp : EGFR_Receiver_usp_C1 -> EGFR_Receiver_usu_C1; kdephosYN__FREE * (EGFR_Receiver_usp_C1/V_C1) * V_C1
+SHC1_release_Receiver_usp : EGFR_Receiver_usp_C1 -> SHC1_C1 + EGFR_Receiver_upp_C1; km_SE * (EGFR_Receiver_usp_C1/V_C1) * V_C1
+Y1068_dephosphorylation_Receiver_puu : EGFR_Receiver_puu_C1 -> EGFR_Receiver_uuu_C1; kdephosY1068__FREE * kdephosY1068_f * (EGFR_Receiver_puu_C1/V_C1) * V_C1
+GRB2_binding_Receiver_puu : GRB2_C1 + EGFR_Receiver_puu_C1 -> EGFR_Receiver_guu_C1; kp_GE * (GRB2_C1/V_C1) * (EGFR_Receiver_puu_C1/V_C1) * V_C1
+Y1068_dephosphorylation_Receiver_pup : EGFR_Receiver_pup_C1 -> EGFR_Receiver_uup_C1; kdephosY1068__FREE * kdephosY1068_f * (EGFR_Receiver_pup_C1/V_C1) * V_C1
+YN_dephosphorylation_Receiver_pup : EGFR_Receiver_pup_C1 -> EGFR_Receiver_puu_C1; kdephosYN__FREE * (EGFR_Receiver_pup_C1/V_C1) * V_C1
+GRB2_binding_Receiver_pup : GRB2_C1 + EGFR_Receiver_pup_C1 -> EGFR_Receiver_gup_C1; kp_GE * (GRB2_C1/V_C1) * (EGFR_Receiver_pup_C1/V_C1) * V_C1
+Y1068_dephosphorylation_Receiver_ppu : EGFR_Receiver_ppu_C1 -> EGFR_Receiver_upu_C1; kdephosY1068__FREE * kdephosY1068_f * (EGFR_Receiver_ppu_C1/V_C1) * V_C1
+Y1173_dephosphorylation_Receiver_ppu : EGFR_Receiver_ppu_C1 -> EGFR_Receiver_puu_C1; kdephosY1068__FREE * kdephosY1173_f * ratio_kdephosY1173 * (EGFR_Receiver_ppu_C1/V_C1) * V_C1
+GRB2_binding_Receiver_ppu : GRB2_C1 + EGFR_Receiver_ppu_C1 -> EGFR_Receiver_gpu_C1; kp_GE * (GRB2_C1/V_C1) * (EGFR_Receiver_ppu_C1/V_C1) * V_C1
+SHC1_binding_Receiver_ppu : SHC1_C1 + EGFR_Receiver_ppu_C1 -> EGFR_Receiver_psu_C1; kp_SE * (SHC1_C1/V_C1) * (EGFR_Receiver_ppu_C1/V_C1) * V_C1
+Y1068_dephosphorylation_Receiver_ppp : EGFR_Receiver_ppp_C1 -> EGFR_Receiver_upp_C1; kdephosY1068__FREE * kdephosY1068_f * (EGFR_Receiver_ppp_C1/V_C1) * V_C1
+Y1173_dephosphorylation_Receiver_ppp : EGFR_Receiver_ppp_C1 -> EGFR_Receiver_pup_C1; kdephosY1068__FREE * kdephosY1173_f * ratio_kdephosY1173 * (EGFR_Receiver_ppp_C1/V_C1) * V_C1
+YN_dephosphorylation_Receiver_ppp : EGFR_Receiver_ppp_C1 -> EGFR_Receiver_ppu_C1; kdephosYN__FREE * (EGFR_Receiver_ppp_C1/V_C1) * V_C1
+GRB2_binding_Receiver_ppp : GRB2_C1 + EGFR_Receiver_ppp_C1 -> EGFR_Receiver_gpp_C1; kp_GE * (GRB2_C1/V_C1) * (EGFR_Receiver_ppp_C1/V_C1) * V_C1
+SHC1_binding_Receiver_ppp : SHC1_C1 + EGFR_Receiver_ppp_C1 -> EGFR_Receiver_psp_C1; kp_SE * (SHC1_C1/V_C1) * (EGFR_Receiver_ppp_C1/V_C1) * V_C1
+Y1068_dephosphorylation_Receiver_psu : EGFR_Receiver_psu_C1 -> EGFR_Receiver_usu_C1; kdephosY1068__FREE * kdephosY1068_f * (EGFR_Receiver_psu_C1/V_C1) * V_C1
+GRB2_binding_Receiver_psu : GRB2_C1 + EGFR_Receiver_psu_C1 -> EGFR_Receiver_gsu_C1; kp_GE * (GRB2_C1/V_C1) * (EGFR_Receiver_psu_C1/V_C1) * V_C1
+SHC1_release_Receiver_psu : EGFR_Receiver_psu_C1 -> SHC1_C1 + EGFR_Receiver_ppu_C1; km_SE * (EGFR_Receiver_psu_C1/V_C1) * V_C1
+Y1068_dephosphorylation_Receiver_psp : EGFR_Receiver_psp_C1 -> EGFR_Receiver_usp_C1; kdephosY1068__FREE * kdephosY1068_f * (EGFR_Receiver_psp_C1/V_C1) * V_C1
+YN_dephosphorylation_Receiver_psp : EGFR_Receiver_psp_C1 -> EGFR_Receiver_psu_C1; kdephosYN__FREE * (EGFR_Receiver_psp_C1/V_C1) * V_C1
+GRB2_binding_Receiver_psp : GRB2_C1 + EGFR_Receiver_psp_C1 -> EGFR_Receiver_gsp_C1; kp_GE * (GRB2_C1/V_C1) * (EGFR_Receiver_psp_C1/V_C1) * V_C1
+SHC1_release_Receiver_psp : EGFR_Receiver_psp_C1 -> SHC1_C1 + EGFR_Receiver_ppp_C1; km_SE * (EGFR_Receiver_psp_C1/V_C1) * V_C1
+GRB2_release_Receiver_guu : EGFR_Receiver_guu_C1 -> GRB2_C1 + EGFR_Receiver_puu_C1; km_GE * (EGFR_Receiver_guu_C1/V_C1) * V_C1
+YN_dephosphorylation_Receiver_gup : EGFR_Receiver_gup_C1 -> EGFR_Receiver_guu_C1; kdephosYN__FREE * (EGFR_Receiver_gup_C1/V_C1) * V_C1
+GRB2_release_Receiver_gup : EGFR_Receiver_gup_C1 -> GRB2_C1 + EGFR_Receiver_pup_C1; km_GE * (EGFR_Receiver_gup_C1/V_C1) * V_C1
+Y1173_dephosphorylation_Receiver_gpu : EGFR_Receiver_gpu_C1 -> EGFR_Receiver_guu_C1; kdephosY1068__FREE * kdephosY1173_f * ratio_kdephosY1173 * (EGFR_Receiver_gpu_C1/V_C1) * V_C1
+GRB2_release_Receiver_gpu : EGFR_Receiver_gpu_C1 -> GRB2_C1 + EGFR_Receiver_ppu_C1; km_GE * (EGFR_Receiver_gpu_C1/V_C1) * V_C1
+SHC1_binding_Receiver_gpu : SHC1_C1 + EGFR_Receiver_gpu_C1 -> EGFR_Receiver_gsu_C1; kp_SE * (SHC1_C1/V_C1) * (EGFR_Receiver_gpu_C1/V_C1) * V_C1
+Y1173_dephosphorylation_Receiver_gpp : EGFR_Receiver_gpp_C1 -> EGFR_Receiver_gup_C1; kdephosY1068__FREE * kdephosY1173_f * ratio_kdephosY1173 * (EGFR_Receiver_gpp_C1/V_C1) * V_C1
+YN_dephosphorylation_Receiver_gpp : EGFR_Receiver_gpp_C1 -> EGFR_Receiver_gpu_C1; kdephosYN__FREE * (EGFR_Receiver_gpp_C1/V_C1) * V_C1
+GRB2_release_Receiver_gpp : EGFR_Receiver_gpp_C1 -> GRB2_C1 + EGFR_Receiver_ppp_C1; km_GE * (EGFR_Receiver_gpp_C1/V_C1) * V_C1
+SHC1_binding_Receiver_gpp : SHC1_C1 + EGFR_Receiver_gpp_C1 -> EGFR_Receiver_gsp_C1; kp_SE * (SHC1_C1/V_C1) * (EGFR_Receiver_gpp_C1/V_C1) * V_C1
+GRB2_release_Receiver_gsu : EGFR_Receiver_gsu_C1 -> GRB2_C1 + EGFR_Receiver_psu_C1; km_GE * (EGFR_Receiver_gsu_C1/V_C1) * V_C1
+SHC1_release_Receiver_gsu : EGFR_Receiver_gsu_C1 -> SHC1_C1 + EGFR_Receiver_gpu_C1; km_SE * (EGFR_Receiver_gsu_C1/V_C1) * V_C1
+YN_dephosphorylation_Receiver_gsp : EGFR_Receiver_gsp_C1 -> EGFR_Receiver_gsu_C1; kdephosYN__FREE * (EGFR_Receiver_gsp_C1/V_C1) * V_C1
+GRB2_release_Receiver_gsp : EGFR_Receiver_gsp_C1 -> GRB2_C1 + EGFR_Receiver_psp_C1; km_GE * (EGFR_Receiver_gsp_C1/V_C1) * V_C1
+SHC1_release_Receiver_gsp : EGFR_Receiver_gsp_C1 -> SHC1_C1 + EGFR_Receiver_gpp_C1; km_SE * (EGFR_Receiver_gsp_C1/V_C1) * V_C1
+Y1068_phosphorylation_Donor_uuu : EGFR_Donor_uuu_C1 -> EGFR_Donor_puu_C1; kdephosY1068__FREE * kphos_f * ratio_kpkd_Y1068__FREE * (EGFR_Donor_uuu_C1/V_C1) * V_C1
+Y1173_phosphorylation_Donor_uuu : EGFR_Donor_uuu_C1 -> EGFR_Donor_upu_C1; kdephosY1068__FREE * kphos_f * ratio_kphosY1173 * ratio_kpkd_Y1068__FREE * (EGFR_Donor_uuu_C1/V_C1) * V_C1
+YN_phosphorylation_Donor_uuu : EGFR_Donor_uuu_C1 -> EGFR_Donor_uup_C1; kdephosYN__FREE * kphos_f * ratio_kpkd_YN__FREE * (EGFR_Donor_uuu_C1/V_C1) * V_C1
+Y1068_phosphorylation_Donor_uup : EGFR_Donor_uup_C1 -> EGFR_Donor_pup_C1; kdephosY1068__FREE * kphos_f * ratio_kpkd_Y1068__FREE * (EGFR_Donor_uup_C1/V_C1) * V_C1
+Y1173_phosphorylation_Donor_uup : EGFR_Donor_uup_C1 -> EGFR_Donor_upp_C1; kdephosY1068__FREE * kphos_f * ratio_kphosY1173 * ratio_kpkd_Y1068__FREE * (EGFR_Donor_uup_C1/V_C1) * V_C1
+Y1068_phosphorylation_Donor_upu : EGFR_Donor_upu_C1 -> EGFR_Donor_ppu_C1; kdephosY1068__FREE * kphos_f * ratio_kpkd_Y1068__FREE * (EGFR_Donor_upu_C1/V_C1) * V_C1
+YN_phosphorylation_Donor_upu : EGFR_Donor_upu_C1 -> EGFR_Donor_upp_C1; kdephosYN__FREE * kphos_f * ratio_kpkd_YN__FREE * (EGFR_Donor_upu_C1/V_C1) * V_C1
+Y1068_phosphorylation_Donor_upp : EGFR_Donor_upp_C1 -> EGFR_Donor_ppp_C1; kdephosY1068__FREE * kphos_f * ratio_kpkd_Y1068__FREE * (EGFR_Donor_upp_C1/V_C1) * V_C1
+Y1068_phosphorylation_Donor_usu : EGFR_Donor_usu_C1 -> EGFR_Donor_psu_C1; kdephosY1068__FREE * kphos_f * ratio_kpkd_Y1068__FREE * (EGFR_Donor_usu_C1/V_C1) * V_C1
+YN_phosphorylation_Donor_usu : EGFR_Donor_usu_C1 -> EGFR_Donor_usp_C1; kdephosYN__FREE * kphos_f * ratio_kpkd_YN__FREE * (EGFR_Donor_usu_C1/V_C1) * V_C1
+Y1068_phosphorylation_Donor_usp : EGFR_Donor_usp_C1 -> EGFR_Donor_psp_C1; kdephosY1068__FREE * kphos_f * ratio_kpkd_Y1068__FREE * (EGFR_Donor_usp_C1/V_C1) * V_C1
+Y1173_phosphorylation_Donor_puu : EGFR_Donor_puu_C1 -> EGFR_Donor_ppu_C1; kdephosY1068__FREE * kphos_f * ratio_kphosY1173 * ratio_kpkd_Y1068__FREE * (EGFR_Donor_puu_C1/V_C1) * V_C1
+YN_phosphorylation_Donor_puu : EGFR_Donor_puu_C1 -> EGFR_Donor_pup_C1; kdephosYN__FREE * kphos_f * ratio_kpkd_YN__FREE * (EGFR_Donor_puu_C1/V_C1) * V_C1
+Y1173_phosphorylation_Donor_pup : EGFR_Donor_pup_C1 -> EGFR_Donor_ppp_C1; kdephosY1068__FREE * kphos_f * ratio_kphosY1173 * ratio_kpkd_Y1068__FREE * (EGFR_Donor_pup_C1/V_C1) * V_C1
+YN_phosphorylation_Donor_ppu : EGFR_Donor_ppu_C1 -> EGFR_Donor_ppp_C1; kdephosYN__FREE * kphos_f * ratio_kpkd_YN__FREE * (EGFR_Donor_ppu_C1/V_C1) * V_C1
+YN_phosphorylation_Donor_psu : EGFR_Donor_psu_C1 -> EGFR_Donor_psp_C1; kdephosYN__FREE * kphos_f * ratio_kpkd_YN__FREE * (EGFR_Donor_psu_C1/V_C1) * V_C1
+Y1173_phosphorylation_Donor_guu : EGFR_Donor_guu_C1 -> EGFR_Donor_gpu_C1; kdephosY1068__FREE * kphos_f * ratio_kphosY1173 * ratio_kpkd_Y1068__FREE * (EGFR_Donor_guu_C1/V_C1) * V_C1
+YN_phosphorylation_Donor_guu : EGFR_Donor_guu_C1 -> EGFR_Donor_gup_C1; kdephosYN__FREE * kphos_f * ratio_kpkd_YN__FREE * (EGFR_Donor_guu_C1/V_C1) * V_C1
+Y1173_phosphorylation_Donor_gup : EGFR_Donor_gup_C1 -> EGFR_Donor_gpp_C1; kdephosY1068__FREE * kphos_f * ratio_kphosY1173 * ratio_kpkd_Y1068__FREE * (EGFR_Donor_gup_C1/V_C1) * V_C1
+YN_phosphorylation_Donor_gpu : EGFR_Donor_gpu_C1 -> EGFR_Donor_gpp_C1; kdephosYN__FREE * kphos_f * ratio_kpkd_YN__FREE * (EGFR_Donor_gpu_C1/V_C1) * V_C1
+YN_phosphorylation_Donor_gsu : EGFR_Donor_gsu_C1 -> EGFR_Donor_gsp_C1; kdephosYN__FREE * kphos_f * ratio_kpkd_YN__FREE * (EGFR_Donor_gsu_C1/V_C1) * V_C1
+Y1068_phosphorylation_Receiver_uuu : EGFR_Receiver_uuu_C1 -> EGFR_Receiver_puu_C1; kdephosY1068__FREE * kphos_f * ratio_kphos_receiver * ratio_kpkd_Y1068__FREE * (EGFR_Receiver_uuu_C1/V_C1) * V_C1
+Y1173_phosphorylation_Receiver_uuu : EGFR_Receiver_uuu_C1 -> EGFR_Receiver_upu_C1; kdephosY1068__FREE * kphos_f * ratio_kphosY1173 * ratio_kphos_receiver * ratio_kpkd_Y1068__FREE * (EGFR_Receiver_uuu_C1/V_C1) * V_C1
+YN_phosphorylation_Receiver_uuu : EGFR_Receiver_uuu_C1 -> EGFR_Receiver_uup_C1; kdephosYN__FREE * kphos_f * ratio_kphos_receiver * ratio_kpkd_YN__FREE * (EGFR_Receiver_uuu_C1/V_C1) * V_C1
+Y1068_phosphorylation_Receiver_uup : EGFR_Receiver_uup_C1 -> EGFR_Receiver_pup_C1; kdephosY1068__FREE * kphos_f * ratio_kphos_receiver * ratio_kpkd_Y1068__FREE * (EGFR_Receiver_uup_C1/V_C1) * V_C1
+Y1173_phosphorylation_Receiver_uup : EGFR_Receiver_uup_C1 -> EGFR_Receiver_upp_C1; kdephosY1068__FREE * kphos_f * ratio_kphosY1173 * ratio_kphos_receiver * ratio_kpkd_Y1068__FREE * (EGFR_Receiver_uup_C1/V_C1) * V_C1
+Y1068_phosphorylation_Receiver_upu : EGFR_Receiver_upu_C1 -> EGFR_Receiver_ppu_C1; kdephosY1068__FREE * kphos_f * ratio_kphos_receiver * ratio_kpkd_Y1068__FREE * (EGFR_Receiver_upu_C1/V_C1) * V_C1
+YN_phosphorylation_Receiver_upu : EGFR_Receiver_upu_C1 -> EGFR_Receiver_upp_C1; kdephosYN__FREE * kphos_f * ratio_kphos_receiver * ratio_kpkd_YN__FREE * (EGFR_Receiver_upu_C1/V_C1) * V_C1
+Y1068_phosphorylation_Receiver_upp : EGFR_Receiver_upp_C1 -> EGFR_Receiver_ppp_C1; kdephosY1068__FREE * kphos_f * ratio_kphos_receiver * ratio_kpkd_Y1068__FREE * (EGFR_Receiver_upp_C1/V_C1) * V_C1
+Y1068_phosphorylation_Receiver_usu : EGFR_Receiver_usu_C1 -> EGFR_Receiver_psu_C1; kdephosY1068__FREE * kphos_f * ratio_kphos_receiver * ratio_kpkd_Y1068__FREE * (EGFR_Receiver_usu_C1/V_C1) * V_C1
+YN_phosphorylation_Receiver_usu : EGFR_Receiver_usu_C1 -> EGFR_Receiver_usp_C1; kdephosYN__FREE * kphos_f * ratio_kphos_receiver * ratio_kpkd_YN__FREE * (EGFR_Receiver_usu_C1/V_C1) * V_C1
+Y1068_phosphorylation_Receiver_usp : EGFR_Receiver_usp_C1 -> EGFR_Receiver_psp_C1; kdephosY1068__FREE * kphos_f * ratio_kphos_receiver * ratio_kpkd_Y1068__FREE * (EGFR_Receiver_usp_C1/V_C1) * V_C1
+Y1173_phosphorylation_Receiver_puu : EGFR_Receiver_puu_C1 -> EGFR_Receiver_ppu_C1; kdephosY1068__FREE * kphos_f * ratio_kphosY1173 * ratio_kphos_receiver * ratio_kpkd_Y1068__FREE * (EGFR_Receiver_puu_C1/V_C1) * V_C1
+YN_phosphorylation_Receiver_puu : EGFR_Receiver_puu_C1 -> EGFR_Receiver_pup_C1; kdephosYN__FREE * kphos_f * ratio_kphos_receiver * ratio_kpkd_YN__FREE * (EGFR_Receiver_puu_C1/V_C1) * V_C1
+Y1173_phosphorylation_Receiver_pup : EGFR_Receiver_pup_C1 -> EGFR_Receiver_ppp_C1; kdephosY1068__FREE * kphos_f * ratio_kphosY1173 * ratio_kphos_receiver * ratio_kpkd_Y1068__FREE * (EGFR_Receiver_pup_C1/V_C1) * V_C1
+YN_phosphorylation_Receiver_ppu : EGFR_Receiver_ppu_C1 -> EGFR_Receiver_ppp_C1; kdephosYN__FREE * kphos_f * ratio_kphos_receiver * ratio_kpkd_YN__FREE * (EGFR_Receiver_ppu_C1/V_C1) * V_C1
+YN_phosphorylation_Receiver_psu : EGFR_Receiver_psu_C1 -> EGFR_Receiver_psp_C1; kdephosYN__FREE * kphos_f * ratio_kphos_receiver * ratio_kpkd_YN__FREE * (EGFR_Receiver_psu_C1/V_C1) * V_C1
+Y1173_phosphorylation_Receiver_guu : EGFR_Receiver_guu_C1 -> EGFR_Receiver_gpu_C1; kdephosY1068__FREE * kphos_f * ratio_kphosY1173 * ratio_kphos_receiver * ratio_kpkd_Y1068__FREE * (EGFR_Receiver_guu_C1/V_C1) * V_C1
+YN_phosphorylation_Receiver_guu : EGFR_Receiver_guu_C1 -> EGFR_Receiver_gup_C1; kdephosYN__FREE * kphos_f * ratio_kphos_receiver * ratio_kpkd_YN__FREE * (EGFR_Receiver_guu_C1/V_C1) * V_C1
+Y1173_phosphorylation_Receiver_gup : EGFR_Receiver_gup_C1 -> EGFR_Receiver_gpp_C1; kdephosY1068__FREE * kphos_f * ratio_kphosY1173 * ratio_kphos_receiver * ratio_kpkd_Y1068__FREE * (EGFR_Receiver_gup_C1/V_C1) * V_C1
+YN_phosphorylation_Receiver_gpu : EGFR_Receiver_gpu_C1 -> EGFR_Receiver_gpp_C1; kdephosYN__FREE * kphos_f * ratio_kphos_receiver * ratio_kpkd_YN__FREE * (EGFR_Receiver_gpu_C1/V_C1) * V_C1
+YN_phosphorylation_Receiver_gsu : EGFR_Receiver_gsu_C1 -> EGFR_Receiver_gsp_C1; kdephosYN__FREE * kphos_f * ratio_kphos_receiver * ratio_kpkd_YN__FREE * (EGFR_Receiver_gsu_C1/V_C1) * V_C1

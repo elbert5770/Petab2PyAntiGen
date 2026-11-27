@@ -31,7 +31,7 @@ def _noise_ids(problem) -> set:
     col = problem.measurements.get("noiseParameters")
     if col is None:
         return {"sigma"}
-    return {p.strip() for v in col.dropna().unique() for p in str(v).split(";") if p.strip()} | {"sigma"}
+    return {p.strip() for v in col.dropna().unique() for p in str(v).split(";") if p.strip() and not _is_number(p.strip())} | {"sigma"}
 
 
 def known_sigmas(problem) -> dict:
@@ -70,6 +70,11 @@ def score(problem, params: dict, bounded: bool = True) -> dict:
     known = known_sigmas(problem)
     sims = simulate_petab(problem, {k: v for k, v in params.items() if k not in noise})
     key = sims["noiseParameters"].astype(str) if "noiseParameters" in sims else pd.Series("sigma", index=sims.index)
+    # a number in the noiseParameters column (SalazarCavazos: 0.67, 0.69, ...) is a sigma declared for that measurement alone
+    for idx, v in key.items():
+        if v != "nan" and _is_number(v):
+            key.loc[idx] = f"point={idx}"
+            known[f"point={idx}"] = float(v)
     # an observable whose noiseFormula is a number (Smith: 1.0 everywhere) has a declared sigma, not a profiled one
     for obs, formula in problem.observables["noiseFormula"].items():
         if _is_number(formula):
@@ -104,7 +109,7 @@ def score(problem, params: dict, bounded: bool = True) -> dict:
     nll += prior_nll
     n_all = len(sims)
     return {"sse": sse_total, "sigma_ml": sigmas[0] if len(sigmas) == 1 else float(np.median(sigmas)), "n_sigmas": len(sigmas),
-            "nll": nll, "sigma_at_bound": clipped, "prior_nll": prior_nll,
+            "nll": nll, "sigma_at_bound": clipped, "prior_nll": prior_nll, "n_estimated": sum(g not in known for g in sims.groupby(key).groups),
             "neg_log_l": nll + 0.5 * n_all * math.log(2 * math.pi) + float(sims["jac"].sum()) + prior_const
             + 0.5 * sum(len(r) for g, r in sims.groupby(key) if g not in known and g not in clipped)}
 
@@ -165,8 +170,10 @@ def main(argv=None):
         "same footing.",
         "",
         f"PEtab's published parameters score NLL = {base['nll']:.4f} (-log L = {base['neg_log_l']:.4f}; "
-        f"{base['n_sigmas']} noise parameter{'s' if base['n_sigmas'] > 1 else ''} at ML, "
-        f"{'sigma' if base['n_sigmas'] == 1 else 'median sigma'} = {base['sigma_ml']:.6g}). NLL is in the engine's convention, "
+        + (f"every sigma declared: {base['n_sigmas']} of them, median {base['sigma_ml']:.6g}" if base["n_estimated"] == 0 else
+           f"{base['n_estimated']} noise parameter{'s' if base['n_estimated'] > 1 else ''} at ML, "
+           f"{'sigma' if base['n_sigmas'] == 1 else 'median sigma'} = {base['sigma_ml']:.6g}")
+        + "). NLL is in the engine's convention, "
         "`(n/2) ln(SSE/n)` for each estimated noise group and `n ln(sigma) + SSE/(2 sigma^2)` for a declared sigma; -log L adds "
         "N/2 ln 2 pi, and N_est/2 for the points of the estimated groups.",
         "",
@@ -176,7 +183,7 @@ def main(argv=None):
     for r in rows:
         lines.append(
             f"| {r['route']}{deriv_note(r)} | seed {r.get('seed', 1)} | {r['sigma']} | "
-            f"{'yes' if r['success'] else 'no (budget)'} | {r['nfev']} | {r['wall_s']:.0f} | {r['s_per_eval']:.3f} | "
+            f"{'yes' if r['success'] else 'no (' + ('line search failed' if str(r.get('message', '')).startswith('ABNORMAL') else 'budget') + ')'} | {r['nfev']} | {r['wall_s']:.0f} | {r['s_per_eval']:.3f} | "
             + (f"{r['nll']:.4f} | {r['d_nll']:+.4f} | " if not math.isnan(r["nll"]) else
                f"reference solver fails (engine: {r['objective']:.1f}) | | ")
             + f"{r['ag_median']:.3f} / {r['ag_max']:.2f} | {r['ag_n_over_0p1']} of {r['ag_n']} |")
