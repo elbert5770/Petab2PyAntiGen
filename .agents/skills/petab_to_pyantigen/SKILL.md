@@ -279,7 +279,7 @@ Expect agreement of ~1e-8 or better. `tests/test_zheng.py` is the template for a
 * **Engine bug found by scoring the fits (fixed in `Multistart.AnalyticObjective`)**: with priors, the AMICI route's L-BFGS-B took its function value from the engine's objective,
   which has no priors, and its gradient from the AMICI gradient, which has them: scipy minimised a function that did not go with its gradient and stopped early ("converged" at NLL -4.86
   where the direct route found -9.37). The recorded `objective` was the data term alone, and re-scoring every fit with PEtab's objective (`compare_fits`) is what showed it. The value
-  now includes `AmiciGradient.prior_value`. Check that a route's reported objective equals the reference score at its own parameters, priors included.
+  now includes `AmiciGradient.prior_value`. Check that a route's reported objective equals the reference score at its own parameters, priors included. The `objective` a fit records is the data term alone (the engine recalibrates it after the fit); the optimizer's own `res.fun` (printed as "res.fun was ...") carries the priors and equals the reference's total NLL.
 
 ## 13. Pitfalls found on Raia_CancerResearch2011 (compartments of 100 and 10, an estimated noise that depends on the signal)
 
@@ -303,3 +303,25 @@ Expect agreement of ~1e-8 or better. `tests/test_zheng.py` is the template for a
   simulated value (`__y`), with a word boundary so that the observable `SOCS3` is not replaced inside `noiseParameter1_observable_SOCS3`. `compare_fits.score` then takes PEtab's full
   log-likelihood (`signal_noise`, `_score_signal_noise`): no noise parameter is profiled, they are parameters like the others.
 
+## 14. Pitfalls found on Rahman_MBS2016 (a small epidemic model, one condition, a declared sigma, a poorly identified fit)
+
+* **A compact model written as four loops over a stage list** (`STAGES = ("normal", "moderate", "weak")`): worsening and improvement are `zip(STAGES, STAGES[1:])` and its reverse, treatment and death one loop each; the force
+  of infection is a rule built from the same lists. A reaction's name must not be a parameter's (`recruitment` vs `recruitment_rate` is fine; `treatment_rate` would not be).
+* **Constants inside rules are parameters too** (`0.04` as `treated_transmission_relative`, the percent `100`).
+* **A single condition that changes nothing** needs no conditions table, no `Update_parameters` work and no events; the data file is the plain wide one from `emit.write_wide_data_csv`, read without a condition column.
+* **`noiseParameters = 1` in every row is a declared sigma**: `sigma_method: fixed, sigma_value: 1`. `compare_fits.score` already reads a number as a declared sigma; Levenberg-Marquardt is available.
+* **A well-matched model can still be a poor optimization problem**: here the data are one smooth curve and 9 parameters, so many parameter sets give the same NLL (shifts of 0.9 decade at the same 0.0179), and L-BFGS-B ends in a local plateau (0.0200) or a bound corner (1.107)
+  from two of five starts. The direct AMICI route does the same, start by start: when the engine and the direct route agree seed by seed, a poor optimum is the landscape's. Run five starts, and prefer LM when the sigma is declared.
+* **`plot_fits` dense figure with few panels**: it assumed four columns and a legend beside the panels; with one panel and 18 routes the legend overlapped the axis. The legend now takes inches under the panels and the figure is at least 8.5 inches wide.
+
+## 15. Pitfalls found on Perelson_Science1996 (a species named like its compartment's volume, a simulations.tsv at other parameters)
+
+* **A species `V` in a compartment named `default` collides with the volume parameter `V_Default`.** Rename the species (`Virus`) and keep the SBML id in a comment; the PEtab observable id stays as it is. The
+  default compartment of an SBML export is `Default` in PyAntiGen, and every compartment with species has its `V_<Compartment>` parameter.
+* **`simulations.tsv` need not be a simulation at `parameters.tsv`'s nominal values.** Here it is at the fitted values (c = 1.8639, delta = 0.6579), the nominal ones being the original paper's (2.06, 0.53); the log10 sum of squares
+  between the reference and the file is 6e-13 at the fitted ones and 0.10 at the nominal ones. When a comparison with that file fails by tens of percent and everything else agrees, fit the reference to the file (`scipy.optimize.minimize` over
+  the estimated parameters) before suspecting the conversion; the test says so and checks both.
+* **Irregular measurement times** (0.105, 0.169, 0.282 ...): the output grid is the greatest common step of the times (0.001 d, 6,974 points); the loss interpolates the simulation at the data times, which are then grid nodes.
+* **A joint (theta, sigma) objective can stall L-BFGS-B where the profiled one does not**: PEtab straight through AMICI stopped after two evaluations from two of five starts (`ABNORMAL: `), while PyAntiGen's profiled sigma converged from all five.
+  `amici_direct.py` starts the noise parameter at its ML value for the starting parameters (0.2 to 0.45 here); why the line search then fails was not investigated.
+* **`plot_fits` footers wrap** (`wrap=True`): the long note about the published parameters ran off the figure.

@@ -1,0 +1,8 @@
+Species,InitialCondition,Units,Comment
+susceptible_C1,17940000.0,,
+infected_normal_C1,16300.0,,
+infected_moderate_C1,9000.0,,
+infected_weak_C1,11000.0,,
+treated_normal_C1,0.0,,
+treated_moderate_C1,0.0,,
+treated_weak_C1,0.0,,

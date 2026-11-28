@@ -1,0 +1,33 @@
+{
+ "problem": "Rahman_MBS2016",
+ "label": "pyantigen_amici_lbfgsb_seed4",
+ "route": "PyAntiGen / amici / L-BFGS-B",
+ "spec": "OPTIMIZATION_Rahman_amici",
+ "backend": "amici",
+ "method": "L-BFGS-B",
+ "sigma": "declared",
+ "exact_derivatives": true,
+ "observables": "column",
+ "derivatives": "chain rule, exact",
+ "seed": 4,
+ "note": "",
+ "params": {
+  "infected_normal_transmission_rate_relative": 429.80975620059723,
+  "infected_moderate_transmission_rate": 0.0029087369969537716,
+  "infected_weak_transmission_rate_relative": 999.9981751954112,
+  "infected_weak_treatment_rate": 0.00010008405161387315,
+  "infected_normal_worsen_rate": 0.6641391689260727,
+  "infected_moderate_worsen_rate": 0.007984784549498351,
+  "treated_moderate_improve_rate": 0.20693177734955548,
+  "treated_weak_improve_rate": 0.4946891467065761,
+  "behavioural_change_rate": 1.3403245494422082e-07
+ },
+ "objective": 0.017900287865856016,
+ "success": true,
+ "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+ "nfev": 47,
+ "nit": 39,
+ "wall_s": 3.0,
+ "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+ "python": "3.12.3"
+}

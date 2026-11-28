@@ -1,0 +1,26 @@
+compartment C1 := V_C1
+
+substanceOnly species infected_moderate_C1 in C1
+substanceOnly species infected_normal_C1 in C1
+substanceOnly species infected_weak_C1 in C1
+substanceOnly species susceptible_C1 in C1
+substanceOnly species treated_moderate_C1 in C1
+substanceOnly species treated_normal_C1 in C1
+substanceOnly species treated_weak_C1 in C1
+
+recruitment : -> susceptible_C1; recruitment_rate
+infection : susceptible_C1 -> infected_normal_C1; force_of_infection * (susceptible_C1/V_C1)
+worsening_normal : infected_normal_C1 -> infected_moderate_C1; infected_normal_worsen_rate * (infected_normal_C1/V_C1)
+worsening_moderate : infected_moderate_C1 -> infected_weak_C1; infected_moderate_worsen_rate * (infected_moderate_C1/V_C1)
+improvement_weak : treated_weak_C1 -> treated_moderate_C1; treated_weak_improve_rate * (treated_weak_C1/V_C1)
+improvement_moderate : treated_moderate_C1 -> treated_normal_C1; treated_moderate_improve_rate * (treated_moderate_C1/V_C1)
+treatment_normal : infected_normal_C1 -> treated_normal_C1; infected_normal_treatment_rate * (infected_normal_C1/V_C1)
+treatment_moderate : infected_moderate_C1 -> treated_moderate_C1; infected_moderate_treatment_rate * (infected_moderate_C1/V_C1)
+treatment_weak : infected_weak_C1 -> treated_weak_C1; infected_weak_treatment_rate * (infected_weak_C1/V_C1)
+death_susceptible : susceptible_C1 ->; susceptible_death_rate * (susceptible_C1/V_C1)
+death_infected_normal : infected_normal_C1 ->; infected_normal_death_rate * (infected_normal_C1/V_C1)
+death_infected_moderate : infected_moderate_C1 ->; infected_moderate_death_rate * (infected_moderate_C1/V_C1)
+death_infected_weak : infected_weak_C1 ->; infected_weak_death_rate * (infected_weak_C1/V_C1)
+death_treated_normal : treated_normal_C1 ->; treated_normal_death_rate * (treated_normal_C1/V_C1)
+death_treated_moderate : treated_moderate_C1 ->; treated_moderate_death_rate * (treated_moderate_C1/V_C1)
+death_treated_weak : treated_weak_C1 ->; treated_weak_death_rate * (treated_weak_C1/V_C1)

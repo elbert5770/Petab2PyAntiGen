@@ -1,0 +1,33 @@
+{
+ "problem": "Rahman_MBS2016",
+ "label": "pyantigen_amici_lm_seed2",
+ "route": "PyAntiGen / amici / LM",
+ "spec": "OPTIMIZATION_Rahman_lm",
+ "backend": "amici",
+ "method": "LM",
+ "sigma": "declared",
+ "exact_derivatives": true,
+ "observables": "column",
+ "derivatives": "chain rule, exact",
+ "seed": 2,
+ "note": "",
+ "params": {
+  "infected_normal_transmission_rate_relative": 430.6132971313283,
+  "infected_moderate_transmission_rate": 0.002906416363999686,
+  "infected_weak_transmission_rate_relative": 1000.0,
+  "infected_weak_treatment_rate": 0.0001,
+  "infected_normal_worsen_rate": 0.665719483541612,
+  "infected_moderate_worsen_rate": 0.007975250295669829,
+  "treated_moderate_improve_rate": 0.9999554417720239,
+  "treated_weak_improve_rate": 0.36618655718489507,
+  "behavioural_change_rate": 1.3374614419296412e-07
+ },
+ "objective": 0.017900167023308277,
+ "success": true,
+ "message": "converged: newton decrement 8.9e-08 < 0.0001 (projected gradient 0.147)",
+ "nfev": 50,
+ "nit": 50,
+ "wall_s": 2.7,
+ "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+ "python": "3.12.3"
+}

@@ -1,0 +1,12 @@
+compartment Default := V_Default
+
+substanceOnly species Tstar_Default in Default
+substanceOnly species Vin_Default in Default
+substanceOnly species Virus_Default in Default
+substanceOnly species Vni_Default in Default
+
+infection : -> Tstar_Default; K0 * T0 * (Vin_Default/V_Default)
+cell_death : Tstar_Default ->; delta * (Tstar_Default/V_Default)
+release : -> Virus_Default + Vni_Default; delta * NN * (Tstar_Default/V_Default)
+clearance_Vin : Virus_Default + Vin_Default ->; c * (Vin_Default/V_Default)
+clearance_Vni : Virus_Default + Vni_Default ->; c * (Vni_Default/V_Default)

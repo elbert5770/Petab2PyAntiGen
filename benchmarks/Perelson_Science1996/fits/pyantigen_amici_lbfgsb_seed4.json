@@ -1,0 +1,26 @@
+{
+ "problem": "Perelson_Science1996",
+ "label": "pyantigen_amici_lbfgsb_seed4",
+ "route": "PyAntiGen / amici / L-BFGS-B",
+ "spec": "OPTIMIZATION_Perelson_amici",
+ "backend": "amici",
+ "method": "L-BFGS-B",
+ "sigma": "profiled",
+ "exact_derivatives": true,
+ "observables": "column",
+ "derivatives": "chain rule, exact",
+ "seed": 4,
+ "note": "",
+ "params": {
+  "c": 1.8606257691036276,
+  "delta": 0.5473380579085848
+ },
+ "objective": -33.550972857140145,
+ "success": true,
+ "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+ "nfev": 19,
+ "nit": 11,
+ "wall_s": 1.8,
+ "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+ "python": "3.12.3"
+}

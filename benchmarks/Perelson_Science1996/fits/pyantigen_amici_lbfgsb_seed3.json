@@ -1,0 +1,26 @@
+{
+ "problem": "Perelson_Science1996",
+ "label": "pyantigen_amici_lbfgsb_seed3",
+ "route": "PyAntiGen / amici / L-BFGS-B",
+ "spec": "OPTIMIZATION_Perelson_amici",
+ "backend": "amici",
+ "method": "L-BFGS-B",
+ "sigma": "profiled",
+ "exact_derivatives": true,
+ "observables": "column",
+ "derivatives": "chain rule, exact",
+ "seed": 3,
+ "note": "",
+ "params": {
+  "c": 1.86062537843281,
+  "delta": 0.5473381703371017
+ },
+ "objective": -33.550972857139456,
+ "success": true,
+ "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+ "nfev": 11,
+ "nit": 6,
+ "wall_s": 1.9,
+ "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+ "python": "3.12.3"
+}

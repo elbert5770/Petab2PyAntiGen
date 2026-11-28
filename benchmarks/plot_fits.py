@@ -230,12 +230,14 @@ def main(argv=None):
     import matplotlib.pyplot as plt
 
     panels = panel_keys(problem)
-    ncols = 4
     spread = max(nll[k] for k in order) - best
     dec = 3 if spread < 5 else 1                           # show the digits that tell the routes apart
     long_legend = len(order) > 4                           # many routes: the legend goes under the panels, in two columns
+    ncols = min(4, len(panels)) if long_legend else 4      # one panel is not drawn in a quarter of a four-column figure
     nrows = math.ceil((len(panels) + (0 if long_legend else 1)) / ncols)
-    fig, axes = plt.subplots(nrows, ncols, figsize=(3.6 * ncols, 2.7 * nrows + 0.8 + (0.21 * math.ceil((len(order) + len(failed) + 2) / 2) if long_legend else 0)), facecolor=SURFACE, squeeze=False)
+    legend_in = 0.2 * math.ceil((len(order) + len(failed) + 2) / 2) + 0.35 if long_legend else 0.0     # inches under the panels for the legend
+    height = 2.7 * nrows + 0.8 + legend_in
+    fig, axes = plt.subplots(nrows, ncols, figsize=(max(3.6 * ncols, 8.5 if long_legend else 0), height), facecolor=SURFACE, squeeze=False)
     axes = axes.ravel()
     meas = problem.measurements
     conds_all = list(dict.fromkeys(meas["simulationConditionId"]))
@@ -295,7 +297,7 @@ def main(argv=None):
     if leg is not None:
         leg.legend(handles=handles, loc="center left", frameon=False, fontsize=7.6, labelcolor=INK, handlelength=2.2)
     else:
-        fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, 0.03), frameon=False, fontsize=8, ncol=2,
+        fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, 0.35 / height), frameon=False, fontsize=8, ncol=2,
                    labelcolor=INK)
     for ax, panel in zip(axes, panels):
         if panel.get("xlabel") != "condition":
@@ -306,8 +308,8 @@ def main(argv=None):
              "so routes may end in different optima." if spread < 5 else
              "Lower NLL is better. One start per curve: routes end in different optima" + (
                  ", and the published parameters were not fitted with this objective's free noise parameters."
-                 if noise_names(problem) - {"sigma"} else ", and the published parameters are PEtab's nominal values, not a fit."), fontsize=8, color=MUTED, va="bottom")
-    fig.tight_layout(rect=[0, 0.035 + (0.025 + 0.018 * math.ceil((len(order) + len(failed) + 2) / 2) if long_legend else 0), 1, 0.97])
+                 if noise_names(problem) - {"sigma"} else ", and the published parameters are PEtab's nominal values, not a fit."), fontsize=8, color=MUTED, va="bottom", wrap=True)
+    fig.tight_layout(rect=[0, (legend_in + 0.3) / height if long_legend else 0.035, 1, 0.97])
     fig.savefig(out / "fits.png", dpi=150, facecolor=SURFACE)
     print("wrote", out / "fits.png")
     for k in order:

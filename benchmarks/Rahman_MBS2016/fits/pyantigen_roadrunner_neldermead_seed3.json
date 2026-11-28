@@ -1,0 +1,33 @@
+{
+ "problem": "Rahman_MBS2016",
+ "label": "pyantigen_roadrunner_neldermead_seed3",
+ "route": "PyAntiGen / roadrunner / Nelder-Mead",
+ "spec": "OPTIMIZATION_Rahman",
+ "backend": "roadrunner",
+ "method": "Nelder-Mead",
+ "sigma": "declared",
+ "exact_derivatives": true,
+ "observables": "column",
+ "derivatives": "chain rule, exact",
+ "seed": 3,
+ "note": "",
+ "params": {
+  "infected_normal_transmission_rate_relative": 254.4169409299816,
+  "infected_moderate_transmission_rate": 0.003997748939616084,
+  "infected_weak_transmission_rate_relative": 831.7231104652193,
+  "infected_weak_treatment_rate": 0.00012433922021778452,
+  "infected_normal_worsen_rate": 0.3749903255094811,
+  "infected_moderate_worsen_rate": 0.009859520086746275,
+  "treated_moderate_improve_rate": 0.13018405311092718,
+  "treated_weak_improve_rate": 0.486627446959415,
+  "behavioural_change_rate": 2.0192832191185639e-07
+ },
+ "objective": 0.02984574880762645,
+ "success": true,
+ "message": "Optimization terminated successfully.",
+ "nfev": 744,
+ "nit": 466,
+ "wall_s": 3.7,
+ "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+ "python": "3.12.3"
+}

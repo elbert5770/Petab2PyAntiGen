@@ -1,0 +1,7 @@
+Parameter,Value,Units,Comment
+V_Default,1.0,,volume of compartment default
+NN,480.000000026982,,
+T0,11000.0000010581,,
+c,2.06000000014632,,
+delta,0.529999999999037,,
+K0,3.89999999976204e-07,,

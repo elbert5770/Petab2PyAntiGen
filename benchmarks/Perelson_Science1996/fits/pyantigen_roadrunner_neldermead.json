@@ -1,0 +1,26 @@
+{
+ "problem": "Perelson_Science1996",
+ "label": "pyantigen_roadrunner_neldermead",
+ "route": "PyAntiGen / roadrunner / Nelder-Mead",
+ "spec": "OPTIMIZATION_Perelson",
+ "backend": "roadrunner",
+ "method": "Nelder-Mead",
+ "sigma": "profiled",
+ "exact_derivatives": true,
+ "observables": "column",
+ "derivatives": "chain rule, exact",
+ "seed": 1,
+ "note": "",
+ "params": {
+  "c": 1.860552476329354,
+  "delta": 0.5473077788282141
+ },
+ "objective": -33.55097219519877,
+ "success": true,
+ "message": "Optimization terminated successfully.",
+ "nfev": 102,
+ "nit": 53,
+ "wall_s": 1.6,
+ "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+ "python": "3.12.3"
+}

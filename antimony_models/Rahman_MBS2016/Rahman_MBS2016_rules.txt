@@ -1,0 +1,5 @@
+force_of_infection := ((infected_normal_transmission_rate * infected_normal_C1 + infected_moderate_transmission_rate * infected_moderate_C1 + infected_weak_transmission_rate * infected_weak_C1 + treated_transmission_rate * (treated_normal_C1 + treated_moderate_C1 + treated_weak_C1)) / (susceptible_C1 + infected_normal_C1 + infected_moderate_C1 + infected_weak_C1 + treated_normal_C1 + treated_moderate_C1 + treated_weak_C1)) * exp(-1 * behavioural_change_rate * (infected_normal_C1 + infected_moderate_C1 + infected_weak_C1 + treated_normal_C1 + treated_moderate_C1 + treated_weak_C1))
+infected_normal_transmission_rate := infected_normal_transmission_rate_relative * infected_moderate_transmission_rate
+infected_weak_transmission_rate := infected_weak_transmission_rate_relative * infected_moderate_transmission_rate
+treated_transmission_rate := treated_transmission_relative * infected_moderate_transmission_rate
+observable_prevalence := (1 - susceptible_C1 / (susceptible_C1 + infected_normal_C1 + infected_moderate_C1 + infected_weak_C1 + treated_normal_C1 + treated_moderate_C1 + treated_weak_C1)) * percent

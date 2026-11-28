@@ -362,6 +362,35 @@ and `GRB2_total` at 3.7e5: PyAntiGen's LM in 27 to 32 evaluations and 17 to 18 s
 `benchmarks/SalazarCavazos_MBoC2020/` holds the comparison, `fits.png` and the size comparison. **Compression: the definition is 43x smaller in bytes than SBML + conditions (11 kB against 493 kB; 4.8x after gzip) and 6.2x smaller than the clean Tellurium Antimony (195 against 910 code lines)**,
 the largest saving of the problems so far; the estimation problem is tiny (6 parameters, 18 measurements) and 3.9x larger on PyAntiGen's side.
 
+## Raimundez_PCB2020
+
+EGFR and MET signalling to ERK and AKT in two gastric cancer cell lines (Raimundez et al., PLoS Comput Biol 2020): **170 pre-equilibrated conditions** (cell line, medium, EGF and cetuximab), **79 scaled observables** (one per blot),
+627 measurements with a declared sigma on each, **134 estimated parameters** with PEtab's 17 normal and 15 Laplace priors.
+
+* `antimony_modules/Signaling/egfr_met_erk_akt_Raimundez_PCB2020.py`: 57 reactions (PEtab has 67: ten need the MET inhibitor, which is 0 in every condition, so they and their four species are not in the model; `KD_METinh` and
+  `kdim_MMETinh`, which PEtab estimates for them, change nothing and are not fitted). Three phosphorylated dimer families share one chain, six activators of RAS and PI3K share another; every cell-line and medium effect is a rule of
+  condition flags (`k := k__MKN1 * exp(HS746T * d_k__MKN1_2_HS746T)`); the 79 observables are one loop. Each condition is a pre-equilibration (an untracked block of 1e5 min with every input off) followed by an event that switches EGF and cetuximab on.
+* The reference simulator needed four fixes (steady states computed once per pre-equilibration condition and by integration where Newton fails, amounts below 1e-20 of the largest zeroed, every condition restarted fresh): 52 s became 2 s, and it
+  matches the benchmark's `simulations.tsv` to 3e-5 (that file's own steady state is about 1e-5 off).
+* Three PyAntiGen engine features came out of it: **`share_models`** (170 replicates compile to 16 AMICI models, not 170), **`prune_sensitivities`** (AMICI differentiates a replicate only with respect to the parameters that can reach its observables:
+  37 s to 16 s per gradient, the same gradient to 3e-8, and equal to finite differences of PEtab's reference to 1e-7 .. 1e-5), and **normal and Laplace priors on linear parameters**.
+* Not run: Nelder-Mead on RoadRunner (134 parameters at about 10 s per evaluation: hours, and the priors are not in its objective) and Levenberg-Marquardt (a Laplace prior is not a sum of squares).
+
+```powershell
+cd problems\Raimundez_PCB2020
+python Model_run.py --optimize Raimundez --no-fit    # the objective at PEtab's parameters: data term -26.138 (PEtab's NLL -3.5145 less the priors' 22.623)
+python Model_run.py --optimize RaimundezAMICI        # WSL: L-BFGS-B with the exact gradient and the priors (about 16 s per evaluation)
+```
+
+Checked against PEtab: all 627 observables to 2e-9 absolute at the nominal parameters, identical log-likelihoods, 18 derivatives against the SBML's at random states and parameters, the engine's objective at a perturbed start equal to the reference's (26004.589).
+
+**Results (two perturbed starts, 1,200-evaluation budget, two routes at once).** PyAntiGen's AMICI L-BFGS-B ends at NLL **-9.584 and -9.622** (PEtab's published parameters score -3.515) and used its whole budget; PEtab straight through AMICI stops with a line-search failure at -9.370 and -9.163 after 752 and 548 evaluations.
+A gradient evaluation is 16 to 17 s on both routes (each fit took 4 to 6 hours, with the other fits running beside it). The PyAntiGen fits are not converged at the budget; their parameters differ from PEtab's published ones by a median of 0.016 and 0.006 decades and by at most 0.67.
+**The first PyAntiGen fits, run before an engine fix, were wrong** (-4.86 and -1.98): with priors, L-BFGS-B was given an objective without them and a gradient with them, so it stopped early (`Multistart.AnalyticObjective`; the same fix moved the three Schwen fits to the direct route's optimum).
+Re-scoring every fit with PEtab's objective (`compare_fits`) is what showed it: the recorded `objective` of a fit is the data term alone (the engine recalibrates it after the fit), and the optimizer's own value, -9.58405, equals the reference's total exactly.
+`benchmarks/Raimundez_PCB2020/` holds the comparison, `fits.png` (a model-against-data scatter per signal: 79 observables in 170 conditions are too many for time courses) and the size comparison. **Compression: the definition is 3.3x smaller in bytes than SBML + conditions (24.6 kB against 82.0 kB), the same after gzip,
+and 1.9x larger than Tellurium's clean Antimony; the estimation problem is 0.43x of PEtab's tables, mostly the measurements (a long data file, 45.5 kB against 85.3 kB).**
+
 ## Raia_CancerResearch2011
 
 IL-13 signalling through JAK2 and STAT5 to SOCS3 and PD-L1 (CD274) in glioblastoma cells (Raia et al., Cancer Res 2011): **16 reactions, 14 species in two compartments (volumes 100 and 10)**,
@@ -390,3 +419,52 @@ Checked against PEtab: observables to 3e-7 absolute (4e-9 relative) at the nomin
 still 9.7 and 11.7 above the published NLL after 20,000 evaluations. `benchmarks/Raia_CancerResearch2011/` holds the comparison, `fits.png` and the size comparison. **Compression: the definition is 1.7x smaller in bytes than SBML + conditions (10.6 kB against 18.0 kB) but 0.8x after gzip and 3.4x
 as large as Tellurium's clean Antimony: a 16-reaction model has nothing to loop over; the estimation problem is 0.49x of PEtab's tables, almost all of it the measurements (4.7 kB against 24.7 kB).**
 
+## Rahman_MBS2016
+
+An infection that worsens through three stages (normal, moderate, weak), is treated, and changes behaviour as it spreads (Rahman et al., Math Biosci 2016): **16 reactions among 7 species in one compartment of size 1**,
+one condition that changes nothing, 23 yearly prevalences of one observable, a **declared sigma of 1 on every measurement** (the number 1 in `noiseParameters`), 9 estimated parameters (all log10).
+
+* `antimony_modules/Epidemic/infection_stages_Rahman_MBS2016.py`: four loops (worsening, improvement, treatment, death of each of the seven states) plus recruitment and infection; the force of infection is a rule of the
+  stage lists (`exp(-behavioural_change_rate * (I + T))` damps it as cases accumulate), the transmission rates of the normal and the weak stage are rules of fitted multiples of the moderate one. The constants 0.04 and 100 are
+  parameters (`treated_transmission_relative`, `percent`); PEtab's `prevalence` rule is the observable `observable_prevalence`.
+* The noise is a declared sigma: `sigma_method: fixed, sigma_value: 1` in the loss config, so **Levenberg-Marquardt is a route** here.
+* No conditions table: PEtab's one condition has no parameter and no event.
+
+```powershell
+cd problems\Rahman_MBS2016
+python Model_run.py --simulate Rahman               # figure in results/Rahman_MBS2016/
+python Model_run.py --optimize Rahman --no-fit      # the objective at PEtab's parameters: NLL 0.0179 (-log L 21.153)
+python Model_run.py --optimize RahmanLM             # WSL: Levenberg-Marquardt on AMICI's exact Jacobian
+```
+
+Checked against PEtab: the prevalence to 7e-8 absolute at the nominal and at random parameters, the engine's objective equal to the reference's, the 23 rows of the benchmark's `simulations.tsv`.
+
+**Results (five perturbed starts for the AMICI routes, three for Nelder-Mead).** The data are one smooth S-shaped curve, so the problem is **poorly identified**: routes that agree to 0.0001 in the NLL (0.0179, PEtab's published value) can be 0.9 decades apart in a parameter. **Levenberg-Marquardt is the route to use**: from all five starts it ends at 0.0179 or 0.0180 in 35 to 64 evaluations and 2 to 3 s (0.05 s per evaluation); L-BFGS-B on the same AMICI gradient does so from three of five (47 to 157
+evaluations) and stops at 0.0200 from one and at **1.107 from another (a bound corner)**; PEtab straight through AMICI does exactly the same, start by start, so this is the landscape and not the engine. Nelder-Mead on RoadRunner (0.005 s per evaluation) ends 0.0005 to 0.012 above the best in 744 to 931 evaluations.
+`benchmarks/Rahman_MBS2016/` holds the comparison, `fits.png` and the size comparison. **Compression: the definition is 2.6x smaller in bytes than SBML + conditions (7.0 kB against 18.2 kB) but about as large after gzip, and 2.9x larger for the estimation problem (8.8 kB against 3.0 kB): a 16-reaction model with one condition and
+23 numbers is already as small as PEtab, and the Python around it (optimizer variants, solver settings) is more than the tables it replaces.**
+
+## Perelson_Science1996
+
+HIV-1 dynamics after a protease inhibitor (Perelson et al., Science 1996): **5 reactions among 4 species** (infected cells, total virus, infectious and non-infectious virions), one condition, 16 measurements of
+log10(virus) over 7 days, one estimated noise parameter (profiled), two estimated rate constants (the clearance `c` and the death rate `delta`), three fixed.
+
+* `antimony_modules/Virology/viral_dynamics_Perelson_Science1996.py`: the SBML's rates, with the clearance of the two kinds of virion as one loop. The observable is `log10(Virus)` as a rule and the data file holds the log10 of the measurements,
+  as for Schwen. **PEtab's species `V` is `Virus` here**: with the default compartment `Default`, `V_Default` would be both the species and the compartment's volume.
+* The noise is one profiled sigma on the log10 scale (`sd_task0_model0_perelson1_V`, nominal 1e5, bounded 1e-10 .. 1e10); no Levenberg-Marquardt route.
+
+```powershell
+cd problems\Perelson_Science1996
+python Model_run.py --simulate Perelson             # figure in results/Perelson_Science1996/
+python Model_run.py --optimize Perelson --no-fit    # the objective at PEtab's parameters: NLL -32.317
+python Model_run.py --optimize PerelsonAMICI        # WSL: L-BFGS-B with the exact gradient
+```
+
+Checked against PEtab: log10(virus) to 1e-8 at the nominal and at random parameters, the engine's objective equal to the reference's.
+**The benchmark's own `simulations.tsv` is not a simulation at `parameters.tsv`'s nominal values** (c = 2.06, delta = 0.53, the paper's): the reference reproduces it to 6e-13 in log10 only at c = 1.8639 and delta = 0.6579, and that is where the fits end.
+
+**Results (five perturbed starts for each route).** Every PyAntiGen run, on AMICI and on RoadRunner, ends at NLL **-33.551, 1.234 below PEtab's published -32.317** (c = 1.864, delta = 0.658): L-BFGS-B in 11 to 19 evaluations, Nelder-Mead in 61 to 102 (0.017 s per evaluation, 1 to 2 s).
+PEtab straight through AMICI does so from three starts and **stops after 2 evaluations ("ABNORMAL") from the other two, at -24.9 and -18.5**: its objective has the noise parameter as a third free coordinate (started at its ML value for the starting parameters, 0.2 to 0.45 on the log10 scale);
+I did not establish why the line search fails there, only that the profiled sigma does not have the problem. A PyAntiGen AMICI evaluation is 0.1 to 0.17 s against 0.04 s direct: on a model this small the fixed cost per call dominates.
+`benchmarks/Perelson_Science1996/` holds the comparison, `fits.png` and the size comparison. **Compression: the definition is 1.5x smaller in bytes than SBML + conditions (4.1 kB against 6.0 kB), the same after gzip, and 7.5x larger than Tellurium's clean Antimony (a 5-reaction
+model has nothing to loop over); the estimation problem is 3.5x larger (8.7 kB against 2.5 kB).**

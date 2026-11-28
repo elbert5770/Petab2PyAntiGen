@@ -1,0 +1,30 @@
+{
+ "problem": "Rahman_MBS2016",
+ "label": "direct_amici_lbfgsb_seed4",
+ "route": "PEtab -> AMICI directly / L-BFGS-B",
+ "backend": "amici",
+ "method": "L-BFGS-B",
+ "sigma": "estimated jointly (PEtab parameters)",
+ "exact_derivatives": true,
+ "seed": 4,
+ "params": {
+  "infected_normal_transmission_rate_relative": 429.833514878094,
+  "infected_moderate_transmission_rate": 0.0029086245954284594,
+  "infected_weak_transmission_rate_relative": 999.9981051223455,
+  "infected_weak_treatment_rate": 0.00010008389627551359,
+  "infected_normal_worsen_rate": 0.6641564881529657,
+  "infected_moderate_worsen_rate": 0.007985398761491496,
+  "treated_moderate_improve_rate": 0.20693177754020886,
+  "treated_weak_improve_rate": 0.4946891512324335,
+  "behavioural_change_rate": 1.340324674300568e-07
+ },
+ "objective": 0.01790028177211056,
+ "success": true,
+ "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+ "nfev": 62,
+ "nit": 38,
+ "wall_s": 3.0,
+ "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+ "python": "3.12.3",
+ "note": "objective = -llh + priors - N/2 ln(2 pi) - N_est/2 (N_est: points of estimated noise parameters); solver rtol 1e-08, atol 1e-10, retry [(1e-06, 1e-08), (1e-05, 1e-07), (0.0001, 1e-06)]"
+}

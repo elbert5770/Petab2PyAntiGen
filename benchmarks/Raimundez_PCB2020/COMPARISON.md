@@ -6,10 +6,10 @@ PEtab's published parameters score NLL = -3.5145 (-log L = 623.0025; every sigma
 
 | route | start | sigma | converged | evals | wall s | s/eval | NLL (PEtab reference) | vs PEtab's | median / max shift in decades | > 0.1 decade |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- | ---: |
-| PyAntiGen / amici / L-BFGS-B | seed 1 | declared | yes | 284 | 4792 | 16.871 | -4.8553 | -1.3408 | 0.044 / 0.34 | 31 of 119 |
 | PEtab -> AMICI directly / L-BFGS-B | seed 1 | estimated jointly (PEtab parameters) | no (line search failed) | 752 | 13278 | 17.657 | -9.3702 | -5.8557 | 0.027 / 0.68 | 15 of 121 |
-| PyAntiGen / amici / L-BFGS-B | seed 2 | declared | yes | 266 | 4157 | 15.628 | -1.9815 | +1.5330 | 0.038 / 0.32 | 26 of 119 |
+| PyAntiGen / amici / L-BFGS-B | seed 1 | declared | no (budget) | 1334 | 22232 | 16.666 | -9.5841 | -6.0695 | 0.016 / 0.67 | 14 of 119 |
 | PEtab -> AMICI directly / L-BFGS-B | seed 2 | estimated jointly (PEtab parameters) | no (line search failed) | 548 | 9197 | 16.783 | -9.1627 | -5.6481 | 0.018 / 0.66 | 25 of 121 |
+| PyAntiGen / amici / L-BFGS-B | seed 2 | declared | no (budget) | 1329 | 21473 | 16.157 | -9.6217 | -6.1071 | 0.006 / 0.67 | 13 of 119 |
 
 Platform / versions: Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39, Python 3.12.3
 

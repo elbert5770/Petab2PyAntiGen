@@ -1,0 +1,23 @@
+Parameter,Value,Units,Comment
+V_C1,1.0,,volume of compartment c1
+recruitment_rate,1032672.0,,
+infected_normal_transmission_rate_relative,427.47,,
+infected_moderate_transmission_rate,0.0029273,,
+infected_weak_transmission_rate_relative,992.96,,
+infected_normal_treatment_rate,0.0,,
+infected_moderate_treatment_rate,0.0,,
+infected_weak_treatment_rate,0.0001,,
+infected_normal_worsen_rate,0.66545,,
+infected_moderate_worsen_rate,0.0079757,,
+treated_moderate_improve_rate,0.13636,,
+treated_weak_improve_rate,0.77557,,
+susceptible_death_rate,0.0288,,
+infected_normal_death_rate,0.0888,,
+infected_moderate_death_rate,0.1368,,
+infected_weak_death_rate,0.3108,,
+treated_normal_death_rate,0.0408,,
+treated_moderate_death_rate,0.0528,,
+treated_weak_death_rate,0.1752,,
+behavioural_change_rate,1.338e-07,,
+treated_transmission_relative,0.04,,the treated transmit at this share of the moderate stage's rate (PEtab's 0.04)
+percent,100.0,,prevalence as a percentage (PEtab's 100)
