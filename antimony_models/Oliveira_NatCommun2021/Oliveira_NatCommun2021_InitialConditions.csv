@@ -1,0 +1,10 @@
+Species,InitialCondition,Units,Comment
+Exposed_Interior,exposed_init_concentration * population,,
+Susceptible_Interior,population * (1 - asymptomatic_init_concentration - exposed_init_concentration - symptomatic_init_concentration),,
+Asymptomatic_Interior,asymptomatic_init_concentration * population,,
+Symptomatic_Interior,symptomatic_init_concentration * population,,
+Recovered_Interior,0.0,,
+Hospital_Interior,0.0,,
+ICU_Interior,0.0,,
+Deaths_Interior,0.0,,
+Cumulative_cases_Interior,symptomatic_init_concentration * population,,

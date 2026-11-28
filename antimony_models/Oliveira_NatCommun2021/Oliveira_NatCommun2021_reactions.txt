@@ -1,0 +1,25 @@
+compartment Interior := V_Interior
+
+substanceOnly species Asymptomatic_Interior in Interior
+substanceOnly species Cumulative_cases_Interior in Interior
+substanceOnly species Deaths_Interior in Interior
+substanceOnly species Exposed_Interior in Interior
+substanceOnly species Hospital_Interior in Interior
+substanceOnly species ICU_Interior in Interior
+substanceOnly species Recovered_Interior in Interior
+substanceOnly species Susceptible_Interior in Interior
+substanceOnly species Symptomatic_Interior in Interior
+
+Susceptible_to_Exposed : Susceptible_Interior -> Exposed_Interior; beta * (Susceptible_Interior/V_Interior) * ((Symptomatic_Interior/V_Interior) + delta_ * (Asymptomatic_Interior/V_Interior)) / population
+Exposed_to_Asymptomatic : Exposed_Interior -> Asymptomatic_Interior; (exposed_to_asymptomatic) * (Exposed_Interior/V_Interior)
+Exposed_to_Symptomatic : Exposed_Interior -> Symptomatic_Interior; (exposed_to_symptomatic) * (Exposed_Interior/V_Interior)
+Asymptomatic_to_Recovered : Asymptomatic_Interior -> Recovered_Interior; (gamma_a) * (Asymptomatic_Interior/V_Interior)
+Symptomatic_to_Recovered : Symptomatic_Interior -> Recovered_Interior; (symptomatic_to_recovered) * (Symptomatic_Interior/V_Interior)
+Symptomatic_to_Hospital : Symptomatic_Interior -> Hospital_Interior; (symptomatic_to_hospitalized) * (Symptomatic_Interior/V_Interior)
+Symptomatic_to_ICU : Symptomatic_Interior -> ICU_Interior; (symptomatic_to_icu) * (Symptomatic_Interior/V_Interior)
+Hospital_to_Recovered : Hospital_Interior -> Recovered_Interior; (hospitalized_to_recovered) * (Hospital_Interior/V_Interior)
+Hospital_to_ICU : Hospital_Interior -> ICU_Interior; (hospitalized_to_icu) * (Hospital_Interior/V_Interior)
+Hospital_to_Deaths : Hospital_Interior -> Deaths_Interior; (hospitalized_to_deaths) * (Hospital_Interior/V_Interior)
+ICU_to_Hospital : ICU_Interior -> Hospital_Interior; (gamma_u * ((1 - mu_u) + omega_u * mu_u)) * (ICU_Interior/V_Interior)
+ICU_to_Deaths : ICU_Interior -> Deaths_Interior; (icu_to_deaths) * (ICU_Interior/V_Interior)
+Symptomatic_cases : -> Cumulative_cases_Interior; exposed_to_symptomatic * (Exposed_Interior/V_Interior)

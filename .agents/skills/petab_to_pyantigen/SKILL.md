@@ -325,3 +325,16 @@ Expect agreement of ~1e-8 or better. `tests/test_zheng.py` is the template for a
 * **A joint (theta, sigma) objective can stall L-BFGS-B where the profiled one does not**: PEtab straight through AMICI stopped after two evaluations from two of five starts (`ABNORMAL: `), while PyAntiGen's profiled sigma converged from all five.
   `amici_direct.py` starts the noise parameter at its ML value for the starting parameters (0.2 to 0.45 here); why the line search then fails was not investigated.
 * **`plot_fits` footers wrap** (`wrap=True`): the long note about the published parameters ran off the figure.
+
+## 16. Pitfalls found on Oliveira_NatCommun2021 (a piecewise rule of time with a fitted switch, a condition that disables a switch)
+
+* **A condition parameter that is a constant 0 can disable a whole branch** (`beta_2_multiplier = 0`: `beta_2 * 0 + beta_1 * (1 - 0)`): the two parameters of that branch, `t_2` and `beta_2`, are estimated by PEtab and change nothing. Leave them out of the model, check the
+  fact in a test (the condition value, and that moving them moves nothing in the reference), and say so in the module. `compare_fits` and `amici_direct.py` still carry them as free coordinates of the direct route.
+* **A piecewise rule of time stays a piecewise rule**: `beta := piecewise(beta_0, time < t_1, beta_1)`. The engine finds it as a time discontinuity (`[events] ... resolved against: t_1`) and AMICI's gradient with respect to the fitted switch time is right (checked
+  against finite differences of the reference). No event is written by hand.
+* **A rate rule on a boundary species** (`Cumulative_cases' = rate`) is a species with a source reaction `-> Cumulative_cases` at that rate; its initial amount is an expression of fitted parameters like any other.
+* **RoadRunner's `getRatesOfChange()` need not be in the order of `model.getFloatingSpeciesIds()`** (it was not for this SBML, whose species are listed in another order than the stoichiometry's): read a rate by name, `r["Exposed'"]`, in a test that compares derivatives.
+* **Counts with a declared sigma make huge NLLs**: sigma 1 on cases in the thousands gives 1e7 at the published parameters and 6e10 at a perturbed start. The engine treats a value at or above 1e10 as a failed evaluation (the sentinel is the same number): L-BFGS-B starting there gets a zero gradient and "converges" at
+  iteration 0 (the engine now prints a warning; the benchmark uses the starts below the wall and says which). `verify` needs `--rel-tol` for such values (its default absolute 1e-6 fails at a relative 5e-9).
+* **`emit.write_wide_data_csv` and a measurement table without `preequilibrationConditionId`**: the column is optional in PEtab v1 (it was assumed).
+* **Levenberg-Marquardt is the route to use when every sigma is declared**: from five starts it reaches the same NLL (7794.673) where L-BFGS-B, direct or through PyAntiGen, stops on a plateau from two.

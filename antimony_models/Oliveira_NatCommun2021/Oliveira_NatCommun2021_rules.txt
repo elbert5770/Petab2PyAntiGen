@@ -1,0 +1,12 @@
+exposed_to_symptomatic := kappa * p_symp_rate
+exposed_to_asymptomatic := kappa * (1 - p_symp_rate)
+symptomatic_to_recovered := (1 - h_hosp_rate) * gamma_s
+symptomatic_to_hospitalized := h_hosp_rate * xi * gamma_s
+symptomatic_to_icu := h_hosp_rate * (1 - xi) * gamma_s
+hospitalized_to_recovered := (1 - omega_h) * (1 - mu_h) * gamma_h
+hospitalized_to_icu := omega_h * gamma_h
+hospitalized_to_deaths := (1 - omega_h) * mu_h * gamma_h
+icu_to_deaths := (1 - omega_u) * mu_u * gamma_u
+beta := piecewise(beta_0, time < t_1, beta_1)
+cumulative_deaths := Deaths_Interior
+cumulative_cases := Cumulative_cases_Interior

@@ -468,3 +468,29 @@ PEtab straight through AMICI does so from three starts and **stops after 2 evalu
 I did not establish why the line search fails there, only that the profiled sigma does not have the problem. A PyAntiGen AMICI evaluation is 0.1 to 0.17 s against 0.04 s direct: on a model this small the fixed cost per call dominates.
 `benchmarks/Perelson_Science1996/` holds the comparison, `fits.png` and the size comparison. **Compression: the definition is 1.5x smaller in bytes than SBML + conditions (4.1 kB against 6.0 kB), the same after gzip, and 7.5x larger than Tellurium's clean Antimony (a 5-reaction
 model has nothing to loop over); the estimation problem is 3.5x larger (8.7 kB against 2.5 kB).**
+
+## Oliveira_NatCommun2021
+
+COVID-19 in the interior of the State of Sao Paulo (Oliveira et al., Nat Commun 2021): **12 reactions among 9 species** (susceptible, exposed, asymptomatic, symptomatic, recovered, hospital, ICU, deaths, and the symptomatic cases counted),
+one condition, 60 daily cumulative cases and 60 deaths, **a declared sigma of 1 on both counts** (so Levenberg-Marquardt is a route), 12 estimated parameters of which 10 matter. The transmission rate is **a piecewise rule of time with a fitted switch time** (`beta := piecewise(beta_0, time < t_1, beta_1)`).
+
+* `antimony_modules/Epidemic/covid_seir_Oliveira_NatCommun2021.py`: the eleven transitions are one table and one loop; the rates PEtab states as rules (`exposed_to_symptomatic := kappa * p_symp_rate`, `hospitalized_to_deaths`, ...) stay rules. The SBML counts the symptomatic cases with a rate rule on a boundary species;
+  here it is a species with a source reaction, the same ODE. The initial exposed, asymptomatic and symptomatic are fitted fractions of the population: initial assignments (`_InitialConditions.csv` for AMICI, `Update_opt_parameters` for RoadRunner).
+* **`t_2` and `beta_2` are not in the model**: the only condition sets `beta_2_multiplier` to 0, which makes both branches of the SBML's second switch `beta_1`. PEtab estimates both and they change nothing (`test_what_the_conversion_relies_on_in_the_condition` checks the condition and that moving them moves nothing in the reference).
+* The AMICI gradient with respect to the switch time `t_1` equals finite differences of PEtab's independent objective to 4e-6 of the largest component at a perturbed start (ratios 1.000, except three small components at 0.99, where the reference solver's own accuracy limits the difference).
+
+```powershell
+cd problems\Oliveira_NatCommun2021
+python Model_run.py --simulate Oliveira               # figure in results/Oliveira_NatCommun2021/
+python Model_run.py --optimize Oliveira --no-fit      # the objective at PEtab's parameters: NLL 9.623e6 (these are the published values, not a fit)
+python Model_run.py --optimize OliveiraLM             # WSL: Levenberg-Marquardt on AMICI's exact Jacobian
+```
+
+Checked against PEtab: both counts to a relative 5e-9 at the nominal and at random parameters (the switch time and the initial fractions move), the engine's objective equal to the reference's. There is no `simulations.tsv` in this problem, so the independent check on the dynamics is the direct AMICI route below.
+
+**Results (five perturbed starts: seeds 2, 3, 5, 6 and 7; seeds 1 and 4 start above the engine's failure value).** The published parameters are not a fit (NLL 9.6e6). **Levenberg-Marquardt reaches NLL 7794.673 from all five starts** (45 to 190 evaluations, 4 to 10 s). L-BFGS-B, PyAntiGen's and PEtab straight through AMICI alike, reaches 7794.9 to 7802 from three
+starts and **stops at a plateau (4.58e6) from two**, the same two for both routes; Nelder-Mead on RoadRunner ends between 7810 and 16077 after 3,600 to 14,000 evaluations (0.004 s each). The best parameters are up to 4.8 decades from the published ones (the initial fractions are poorly determined by cumulative counts).
+A PyAntiGen AMICI evaluation is 0.05 to 0.08 s against 0.09 to 0.10 s direct: the first time it is faster. `benchmarks/Oliveira_NatCommun2021/` holds the comparison, `fits.png` and the size comparison.
+**Engine limit found here: an objective at or above 1e10 is scored as a failed evaluation.** With sigma declared 1 on counts in the thousands, the perturbed start of seeds 1 and 4 has NLL 5.9e10 and 1.4e10; L-BFGS-B was then given a zero gradient, stopped at iteration 0 and reported "converged". `Multistart.AnalyticObjective` now says so
+(`tests/engine/test_failure_wall.py`); the wall itself is a constant in many places and is the same number as the sentinel of a failed evaluation, so it was not changed.
+**Compression: the definition is 7.8x smaller in bytes than SBML + conditions (7.8 kB against 60.7 kB; 2.4x after gzip) and 1.9x larger than Tellurium's clean Antimony; the estimation problem is 1.06x of PEtab's tables, the measurements a tenth of PEtab's (0.8 kB against 7.5 kB).**

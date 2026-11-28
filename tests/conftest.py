@@ -65,6 +65,14 @@ def salazar_petab():
 
 
 @pytest.fixture(scope="session")
+def oliveira_petab():
+    d = BENCHMARK / "problems" / "Oliveira_NatCommun2021" / "v1"
+    if not (d / "problem.yaml").exists():
+        pytest.skip(f"PEtab Oliveira_NatCommun2021 not found at {d} (set PETAB_BENCHMARK_DIR)")
+    return d
+
+
+@pytest.fixture(scope="session")
 def perelson_petab():
     d = BENCHMARK / "problems" / "Perelson_Science1996" / "v1"
     if not (d / "problem.yaml").exists():

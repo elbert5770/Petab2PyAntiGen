@@ -124,7 +124,7 @@ def write_wide_data_csv(problem: PetabProblem, path: str | Path) -> pd.DataFrame
     simulation) condition pair and no replicate (time, observable) duplicates.
     """
     meas = problem.measurements
-    pairs = meas[["preequilibrationConditionId", "simulationConditionId"]].drop_duplicates()
+    pairs = meas[[c for c in ("preequilibrationConditionId", "simulationConditionId") if c in meas]].drop_duplicates()        # Oliveira: no pre-equilibration column
     if len(pairs) != 1:
         raise NotImplementedError("write_wide_data_csv needs exactly one condition pair")
     wide = meas.pivot(index="time", columns="observableId", values="measurement")
