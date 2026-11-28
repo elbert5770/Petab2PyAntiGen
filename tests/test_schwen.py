@@ -142,10 +142,10 @@ def test_objective_at_nominal_is_petabs_with_two_profiled_sigmas(schwen_petab):
     assert petab_nll == pytest.approx(sc["neg_log_l"] - sc["prior_nll"] - prior_terms(problem)[1], abs=0.02)
 
 
-def test_the_priors_are_petabs(schwen_petab):
+def test_the_priors_are_petabs(schwen_petab, project_modules):
     """Six parameterScaleNormal priors, mean in decades and sd 3, as the AMICI route's log-normal priors; the reference's term is 0.5 z^2."""
     problem = load_petab(schwen_petab)
-    sys.path.insert(0, str(PROJECT))
+    project_modules(PROJECT)
     import AntiGen_paths  # noqa: F401
     from Modules.Optimizer_settings import PRIORS
     table = problem.parameters

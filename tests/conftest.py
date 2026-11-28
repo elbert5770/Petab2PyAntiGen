@@ -62,3 +62,34 @@ def salazar_petab():
     if not (d / "problem.yaml").exists():
         pytest.skip(f"PEtab SalazarCavazos_MBoC2020 not found at {d} (set PETAB_BENCHMARK_DIR)")
     return d
+
+
+@pytest.fixture(scope="session")
+def raia_petab():
+    d = BENCHMARK / "problems" / "Raia_CancerResearch2011" / "v1"
+    if not (d / "problem.yaml").exists():
+        pytest.skip(f"PEtab Raia_CancerResearch2011 not found at {d} (set PETAB_BENCHMARK_DIR)")
+    return d
+
+
+@pytest.fixture(scope="session")
+def raimundez_petab():
+    d = BENCHMARK / "problems" / "Raimundez_PCB2020" / "v1"
+    if not (d / "problem.yaml").exists():
+        pytest.skip(f"PEtab Raimundez_PCB2020 not found at {d} (set PETAB_BENCHMARK_DIR)")
+    return d
+
+
+@pytest.fixture
+def project_modules():
+    """``project_modules(path)``: put a problem folder on ``sys.path`` as the only one, with its own ``AntiGen_paths`` and ``Modules`` package.
+    Every problem has packages of those names, and ``sys.modules`` would otherwise keep the first problem imported by any test."""
+    import sys
+
+    def use(project):
+        for name in [n for n in sys.modules if n == "AntiGen_paths" or n == "Modules" or n.startswith("Modules.")]:
+            del sys.modules[name]
+        sys.path[:] = [p for p in sys.path if Path(p).parent.name != "problems"]          # the other problems' folders
+        sys.path.insert(0, str(project))
+
+    return use

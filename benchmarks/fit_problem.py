@@ -92,9 +92,10 @@ def main(argv=None):
     elem = next(iter(spec.groups.values()))["loss_elements"][0]
     lc = elem["loss_config"](rep) if callable(elem["loss_config"]) else elem["loss_config"]
     n_known = sum(("sigma_method" in o or "noise_column" in o) for o in lc["observables"])           # declared sigmas: all, some (Weber) or none
+    n_model = sum("noise_variable" in o for o in lc["observables"])                                    # sigma a rule of the model, fitted with it (Raia)
     result = {
         "problem": args.problem, "label": args.label, "route": f"PyAntiGen / {backend} / {spec.method}" + (" / smoothed switch" if os.environ.get("SMITH_PIP3_SWITCH_EPS") else ""), "spec": args.spec,
-        "backend": backend, "method": spec.method, "sigma": ("declared" if n_known == len(lc["observables"]) else "profiled, some declared" if n_known else "profiled"),
+        "backend": backend, "method": spec.method, "sigma": ("fitted with the model" if n_model == len(lc["observables"]) else "declared" if n_known == len(lc["observables"]) else "profiled, some declared" if n_known else "profiled"),
         "exact_derivatives": not args.no_exact, "observables": args.observables,
         "derivatives": ("finite differences of the whole loss" if args.no_exact else
                         "chain rule, exact" if args.observables == "column" else "chain rule, observable differenced"),

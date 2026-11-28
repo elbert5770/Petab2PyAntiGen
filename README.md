@@ -315,10 +315,10 @@ and `ini_R2fold`); all nine time derivatives equal the SBML's at random states; 
 parameters (priors included) equals finite differences of the reference to ~1e-8. This `simulations.tsv` is a real simulation (9.7e-8).
 
 All routes reach PEtab's optimum. PEtab's published parameters score NLL -454.453 (they are a fit: the priors included, nothing is lower). From three starts PEtab straight
-through AMICI ends at -454.452 (+0.0006 to +0.0014) in 190 to 303 evaluations and 68 to 108 s; PyAntiGen's AMICI L-BFGS-B at -454.4465 to -454.4513 (+0.0016 to +0.0064) in 96 to 253 evaluations and 52 to 130 s (0.51 s per evaluation against 0.36 s; the paths differ from start to start, so the evaluation counts do). A gradient call is 0.43 s: AMICI 0.41 s (about 0.24 integrating, the rest turning its result vectors into numpy), the loss and chain rule 5 ms, and 18 ms to check that the fitted values are the model parameters. That check replaced re-deriving the map by central differences on RoadRunner (0.25 s: 57 replays of each of the 19 models per call): `ParameterReplay.jacobian` now replays once at a point moved by 10 % and, when every fitted name is a model parameter and no hook moves another one, uses the selection matrix; a hook that does, or a name only a hook understands, falls back to the differences (tests in PyAntiGen `tests/engine/test_parameter_replay.py`). Reading the data file once per call in the project's `Loss_config` had cost another 0.3 s until it was cached. Nelder-Mead on RoadRunner spends its 20,000
+through AMICI ends at -454.452 (+0.0006 to +0.0014) in 190 to 303 evaluations and 68 to 108 s; PyAntiGen's AMICI L-BFGS-B at -454.4519 to -454.4523 (+0.0006 to +0.0010: the same optimum) in 256 to 326 evaluations and 148 to 187 s (0.58 s per evaluation against 0.36 s, with the other fits of that benchmark running beside them; the first run of these fits stopped 0.001 to 0.006 short, see below; the paths differ from start to start, so the evaluation counts do). A gradient call is 0.43 s: AMICI 0.41 s (about 0.24 integrating, the rest turning its result vectors into numpy), the loss and chain rule 5 ms, and 18 ms to check that the fitted values are the model parameters. That check replaced re-deriving the map by central differences on RoadRunner (0.25 s: 57 replays of each of the 19 models per call): `ParameterReplay.jacobian` now replays once at a point moved by 10 % and, when every fitted name is a model parameter and no hook moves another one, uses the selection matrix; a hook that does, or a name only a hook understands, falls back to the differences (tests in PyAntiGen `tests/engine/test_parameter_replay.py`). Reading the data file once per call in the project's `Loss_config` had cost another 0.3 s until it was cached. Nelder-Mead on RoadRunner spends its 20,000
 evaluations (48 min) and stops 0.26 and 0.46 NLL short, with parameters up to 3.5 decades away: without a gradient and without the priors, 28 parameters are slow. No integration failures,
-no retries needed, no stalled line search: a smooth model. Both AMICI routes and PEtab's published point agree to 0.004 in the objective, which is the tolerance of L-BFGS-B.
-The fits ran against PyAntiGen at a9a9483 plus the initial-sensitivity fix.
+no retries needed, no stalled line search: a smooth model. Both AMICI routes and PEtab's published point agree to 0.001 in the objective.
+The fits ran against PyAntiGen at a87128b plus the uncommitted engine changes. **The three PyAntiGen AMICI fits were re-run after an engine fix**: with priors, L-BFGS-B was given a function value without them and a gradient with them (`Multistart.AnalyticObjective`; found on Raimundez_PCB2020, where it mattered a great deal), which stopped these fits 0.001 to 0.006 early; the numbers above are the re-run.
 
 `benchmarks/Schwen_PONE2014/` holds the comparison, `fits.png` and the size comparison. No Levenberg-Marquardt route: PEtab estimates two noise parameters and least squares needs every sigma declared.
 Compression: the definition is 2.2x smaller than SBML + conditions in bytes but 3.1x larger than the clean Tellurium Antimony (a 12-reaction model is too small for a loop to pay);
@@ -361,3 +361,32 @@ and `GRB2_total` at 3.7e5: PyAntiGen's LM in 27 to 32 evaluations and 17 to 18 s
 (the phosphorylation is faster than the 60 s of the first measurement, so the time courses are flat while the data rise; the dose response flattens where the data do not), which is PEtab's problem and not a conversion error.
 `benchmarks/SalazarCavazos_MBoC2020/` holds the comparison, `fits.png` and the size comparison. **Compression: the definition is 43x smaller in bytes than SBML + conditions (11 kB against 493 kB; 4.8x after gzip) and 6.2x smaller than the clean Tellurium Antimony (195 against 910 code lines)**,
 the largest saving of the problems so far; the estimation problem is tiny (6 parameters, 18 measurements) and 3.9x larger on PyAntiGen's side.
+
+## Raia_CancerResearch2011
+
+IL-13 signalling through JAK2 and STAT5 to SOCS3 and PD-L1 (CD274) in glioblastoma cells (Raia et al., Cancer Res 2011): **16 reactions, 14 species in two compartments (volumes 100 and 10)**,
+4 IL-13 doses, 205 measurements of 8 observables (five with a fitted scale), 39 estimated parameters, of which **16 are the noise: sigma = `sd_abs + sd_rel * y` for each observable, both estimated.**
+
+* `antimony_modules/Signaling/il13_jak2_stat5_Raia_CancerResearch2011.py`: the SBML's rate laws as written (`V_Cyt * k * Rec_Cyt`, `custom`; the engine reads a species in a rate law as its concentration), the observables as
+  rules in concentrations (`X_Cyt / V_Cyt`: in a rule a substance-only species is an amount, which volumes of 1 had hidden until now), and for each observable the rule of its sigma, `sigma_observable_X := sd_X_abs + sd_X_rel * observable_X`.
+  The constants 2.265 and 91 are parameters; the dose `il13_level` is set per condition; the recycling pool starts at the fitted `init_Rec_i` (an initial assignment). Reactions are named `v_...` (a reaction may not be named like a parameter).
+* **A new engine feature, `noise_variable`**: a loss_config key naming the simulation column that is each point's sigma. The two noise parameters are then ordinary fitted model parameters, the loss is the full per-point Gaussian
+  `0.5 sum w (r / sigma_i)^2 + sum w ln sigma_i` of the current evaluation, and AMICI's gradient carries the extra chain through the sigma column. It is not a sum of squares, so there is no Levenberg-Marquardt route.
+  PyAntiGen: `tests/engine/test_model_sigma.py`; here the gradient equals finite differences of PEtab's independent objective to 4e-8 at a perturbed start (39 parameters, the noise ones included).
+* The reference needs the signal inside the noise formula: `reference.noise_formula_of` evaluates `noiseParameter2 * (IL13_Rec + Rec + p_IL13_Rec)` with the simulated value, and `compare_fits.score` takes PEtab's full log-likelihood
+  for such a problem (no noise parameter is profiled).
+
+```powershell
+cd problems\Raia_CancerResearch2011
+python Model_run.py --simulate Raia               # figure in results/Raia_CancerResearch2011/
+python Model_run.py --optimize Raia --no-fit      # the objective at PEtab's parameters: NLL 157.707 (-log L 346.090)
+python Model_run.py --optimize RaiaAMICI          # WSL: L-BFGS-B on AMICI's gradient, the noise included
+```
+
+Checked against PEtab: observables to 3e-7 absolute (4e-9 relative) at the nominal and at random parameters, the engine's objective equal to the reference's (157.707), all 205 rows of the benchmark's own `simulations.tsv` to 1e-5.
+
+**Results (three perturbed starts for the AMICI routes, two for Nelder-Mead).** PEtab's published parameters are not the optimum: every AMICI route ends at NLL **156.927 to 156.933, 0.78 below the published 157.707**, PyAntiGen's L-BFGS-B in 259, 459 and 337 evaluations
+(0.6 to 1.0 s per evaluation) and PEtab straight through AMICI in 256, 238 and 266 (0.29 s per evaluation; the PyAntiGen route is again about twice as slow per evaluation, and these ran eight at a time). Nelder-Mead on RoadRunner (0.01 s per evaluation) is
+still 9.7 and 11.7 above the published NLL after 20,000 evaluations. `benchmarks/Raia_CancerResearch2011/` holds the comparison, `fits.png` and the size comparison. **Compression: the definition is 1.7x smaller in bytes than SBML + conditions (10.6 kB against 18.0 kB) but 0.8x after gzip and 3.4x
+as large as Tellurium's clean Antimony: a 16-reaction model has nothing to loop over; the estimation problem is 0.49x of PEtab's tables, almost all of it the measurements (4.7 kB against 24.7 kB).**
+

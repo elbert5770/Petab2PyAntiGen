@@ -250,3 +250,56 @@ Expect agreement of ~1e-8 or better. `tests/test_zheng.py` is the template for a
   `_InitialConditions.csv` (AMICI) and an `Update_opt_parameters` hook (RoadRunner), as in section 10.
 * **The published parameters need not be the optimum**: here all AMICI routes found 350.321 against the published 350.647, on a bound. Compare against the best fit, not only PEtab's number, and use several starts.
 * **`plot_fits.panel_keys`**: an observable that is a time course in one condition and a single time in others gets two panels (time course, dose response); a dose axis spanning two decades is logarithmic.
+
+## 12. Pitfalls found on Raimundez_PCB2020 (170 pre-equilibrated conditions, 79 scaled observables, Laplace priors)
+
+* **A condition parameter that is a constant 0 switches a whole sub-network off.** `METinh_level` is 0 in all 174 conditions, so the four species and ten
+  reactions that need the MET inhibitor are never populated; they are not in the model (18 species, 57 reactions instead of 22 and 67), and the two parameters
+  PEtab estimates for them (`KD_METinh`, `kdim_MMETinh`) change nothing and are not fitted. `test_what_the_conversion_relies_on_in_the_conditions` checks the
+  facts the deletion rests on (the level is 0 everywhere, the pre-equilibration has every input off, the flags agree with the simulation condition).
+* **Cell-line and medium effects stay as rules of condition flags**: `k := k__MKN1 * exp(HS746T * d_k__MKN1_2_HS746T)`. The flags (`HS746T`, `MKN1`,
+  `hunger_medium`) are plain parameters that `Update_parameters` sets per replicate; AMICI differentiates the rules, nothing is rewritten.
+* **Inputs after a pre-equilibration are events**: `EGF := 0.161 * EGF_level`, `at (time >= T_PREEQUIL): EGF_level = <level>` (PEtab's `piecewise(0, time < 0, 1)` is that
+  switch); the 22 conditions that switch nothing on have no event and say `no_inputs` for AMICI. Pre-equilibrate for 100+ time constants (1e5 min here) and
+  shift the data times by it.
+* **The reference's steady state needed three fixes** (`reference._steady_state`, `simulate_petab`): (1) Newton (`r.steadyState()`) fails on a Jacobian made singular by
+  species that only decay, so it integrates with a growing horizon until every rate is 1e-10 of its state; (2) a failed Newton solve leaves its last iterate in the amounts
+  (restore them); (3) a steady state carries amounts like 1e-95, and CVODE cannot take its first step once an input is on (zero anything below 1e-20 of the largest), and
+  continuing the integrator that found it can stall too: every condition starts from a freshly initialised model with the stored amounts. The steady states are computed once per
+  pre-equilibration condition (4 for 170 conditions: 52 s became 2 s). The benchmark's own `simulations.tsv` is ~1e-5 off the true steady state, so it matches to 3e-5, not 1e-8.
+* **79 observables with their own scale `s_<dataset>`** (one per blot): rules `<signal>_<dataset> := s_<signal>_<dataset> * signal_<signal>` in one loop, the scales ordinary parameters
+  fitted by name (the replay Jacobian is then a selection matrix: fast). Each replicate observes ALL 79 (`Observed_species`), because AMICI's compiled model is fixed by its outputs:
+  170 replicates then compile to 16 models, not 170 (`share_models`), and `prune_sensitivities` keeps AMICI to the parameters that can reach the replicate's own observables
+  (a gradient call 37 s -> 16 s; the pruned gradient equals the full one to 3e-8 and finite differences of the reference to 1e-7 to 1e-5).
+* **Priors the engine did not have**: 15 Laplace priors on linear parameters (location 0, scale 3: `|x| / 3`) and normal priors on log10 ones. `analytic_gradient["priors"]` takes
+  `"kind": "laplace" | "normal"` for linear parameters now (a Laplace prior is not a sum of squares: no residual form, so no Levenberg-Marquardt and no FIM; the engine says so).
+  `reference.prior_terms` and `amici_direct.py` have them too.
+* **A long data file**: a wide one (one column per observable and per sigma, 160 columns, mostly blank) was larger than PEtab's own table; `condition,time,observable,measurement,sigma`
+  with a pivot in the loader is half the size. Prefer it when each condition measures few of many observables.
+* **Engine bug found by scoring the fits (fixed in `Multistart.AnalyticObjective`)**: with priors, the AMICI route's L-BFGS-B took its function value from the engine's objective,
+  which has no priors, and its gradient from the AMICI gradient, which has them: scipy minimised a function that did not go with its gradient and stopped early ("converged" at NLL -4.86
+  where the direct route found -9.37). The recorded `objective` was the data term alone, and re-scoring every fit with PEtab's objective (`compare_fits`) is what showed it. The value
+  now includes `AmiciGradient.prior_value`. Check that a route's reported objective equals the reference score at its own parameters, priors included.
+
+## 13. Pitfalls found on Raia_CancerResearch2011 (compartments of 100 and 10, an estimated noise that depends on the signal)
+
+* **Compartment sizes other than 1 show up in three places.** (1) A rate law is the SBML's own: `V_Cyt * k * Rec_Cyt` as a `custom` rate; the engine reads every species in a rate law as
+  its concentration (`Rec_Cyt / V_Cyt`), so the SBML's `cyt * k * Rec` is copied as written. (2) A species named in a RULE is its amount (it is substance-only): an observable that PEtab
+  states in concentrations is `X_Cyt / V_Cyt` there; with volumes of 1 (every earlier problem) the difference is invisible. (3) Initial amounts are the SBML's concentrations times the volume
+  (`emit.write_initial_conditions_csv` does it); one that is a fitted parameter (`Rec_i = init_Rec_i`) is `init_Rec_i * V_Cyt` in `_InitialConditions.csv` for AMICI and set in
+  `Update_opt_parameters` for RoadRunner. The rate test compares d(amount)/dt, RoadRunner's `getRatesOfChange`, with the species set as concentrations on the SBML side.
+* **A reaction may not be named like a parameter** (`Rec_phosphorylation`): Antimony reads the rate's own name as a reference to itself. Prefix the reaction (`v_Rec_phosphorylation`).
+  And `Model_generate.py` must be run after a module change: `verify` reads the generated text.
+* **Constants in a rate law are parameters** (`2.265` converting the dose, `91` in both dephosphorylations): `IL13_conversion`, `dephosphorylation_factor` in the parameters file.
+  A condition that is a level held from t = 0 (`il13_level`, no event) is set in `Update_parameters`; AMICI treats it as a fixed parameter.
+* **PEtab's `simulations.tsv` need not use the problem's ids**: here `observableId` has no `observable_` prefix and the condition column is `simulationCondition`.
+* **A noise that depends on the signal and has estimated parameters** (`noiseFormula = sd_abs + sd_rel * (observable formula)`, both estimated, one pair per observable): the engine
+  had no such noise model (a sigma was profiled, declared, or known per point). It is now a loss_config key, ``"noise_variable": "<column>"``, naming a column of the simulation
+  whose value at the data times is the sigma of each point. Put the formula in the model as a rule (`sigma_observable_X := sd_X_abs + sd_X_rel * observable_X`), the two `sd_` parameters
+  are then ordinary fitted model parameters, AMICI differentiates the column, and the loss is `0.5 sum w (r / sigma_i)^2 + sum w ln sigma_i` with the sigma of the current
+  evaluation. `Observed_species` must list the sigma columns. Its gradient has the extra chain `w (1 / s - r^2 / s^3) d s / d theta` (`tests/engine/test_model_sigma.py` in PyAntiGen);
+  checked here against finite differences of PEtab's reference objective to 4e-8 at a perturbed start. It is not a sum of squares: no Levenberg-Marquardt.
+* **The reference needs the signal in the noise formula**: `reference.noise_formula_of` finds the observable's own formula (or its id) inside the `noiseFormula` and evaluates it with the
+  simulated value (`__y`), with a word boundary so that the observable `SOCS3` is not replaced inside `noiseParameter1_observable_SOCS3`. `compare_fits.score` then takes PEtab's full
+  log-likelihood (`signal_noise`, `_score_signal_noise`): no noise parameter is profiled, they are parameters like the others.
+

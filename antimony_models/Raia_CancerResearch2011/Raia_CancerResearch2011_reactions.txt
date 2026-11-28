@@ -1,0 +1,34 @@
+compartment Cyt := V_Cyt
+compartment Nuc := V_Nuc
+
+substanceOnly species CD274mRNA_Nuc in Nuc
+substanceOnly species DecoyR_Cyt in Cyt
+substanceOnly species IL13_DecoyR_Cyt in Cyt
+substanceOnly species IL13_Rec_Cyt in Cyt
+substanceOnly species JAK2_Cyt in Cyt
+substanceOnly species Rec_Cyt in Cyt
+substanceOnly species Rec_i_Cyt in Cyt
+substanceOnly species SOCS3_Cyt in Cyt
+substanceOnly species SOCS3mRNA_Nuc in Nuc
+substanceOnly species STAT5_Cyt in Cyt
+substanceOnly species pJAK2_Cyt in Cyt
+substanceOnly species pSTAT5_Cyt in Cyt
+substanceOnly species p_IL13_Rec_Cyt in Cyt
+substanceOnly species p_IL13_Rec_i_Cyt in Cyt
+
+v_IL13_binding_Rec : Rec_Cyt -> IL13_Rec_Cyt; V_Cyt * IL13_conversion * il13_level * Kon_IL13Rec * (Rec_Cyt/V_Cyt)
+v_IL13_binding_DecoyR : DecoyR_Cyt -> IL13_DecoyR_Cyt; V_Cyt * IL13_conversion * il13_level * DecoyR_binding * (DecoyR_Cyt/V_Cyt)
+v_Rec_internalisation : Rec_Cyt -> Rec_i_Cyt; V_Cyt * Rec_intern * (Rec_Cyt/V_Cyt)
+v_Rec_recycling : Rec_i_Cyt -> Rec_Cyt; V_Cyt * Rec_recycle * (Rec_i_Cyt/V_Cyt)
+v_Rec_phosphorylation : IL13_Rec_Cyt -> p_IL13_Rec_Cyt; V_Cyt * Rec_phosphorylation * (IL13_Rec_Cyt/V_Cyt) * (pJAK2_Cyt/V_Cyt)
+v_pRec_internalisation : p_IL13_Rec_Cyt -> p_IL13_Rec_i_Cyt; V_Cyt * pRec_intern * (p_IL13_Rec_Cyt/V_Cyt)
+v_pRec_degradation : p_IL13_Rec_i_Cyt ->; V_Cyt * pRec_degradation * (p_IL13_Rec_i_Cyt/V_Cyt)
+v_JAK2_phosphorylation_by_IL13_Rec : JAK2_Cyt -> pJAK2_Cyt; V_Cyt * (IL13_Rec_Cyt/V_Cyt) * (JAK2_Cyt/V_Cyt) * JAK2_phosphorylation / (JAK2_p_inhibition * (SOCS3_Cyt/V_Cyt) + 1)
+v_JAK2_phosphorylation_by_p_IL13_Rec : JAK2_Cyt -> pJAK2_Cyt; V_Cyt * (p_IL13_Rec_Cyt/V_Cyt) * (JAK2_Cyt/V_Cyt) * JAK2_phosphorylation / (JAK2_p_inhibition * (SOCS3_Cyt/V_Cyt) + 1)
+v_pJAK2_dephosphorylation : pJAK2_Cyt -> JAK2_Cyt; V_Cyt * dephosphorylation_factor * (pJAK2_Cyt/V_Cyt) * pJAK2_dephosphorylation
+v_STAT5_phosphorylation : STAT5_Cyt -> pSTAT5_Cyt; V_Cyt * (STAT5_Cyt/V_Cyt) * STAT5_phosphorylation * (pJAK2_Cyt/V_Cyt)
+v_pSTAT5_dephosphorylation : pSTAT5_Cyt -> STAT5_Cyt; V_Cyt * dephosphorylation_factor * (pSTAT5_Cyt/V_Cyt) * pSTAT5_dephosphorylation
+v_SOCS3mRNA_production : -> SOCS3mRNA_Nuc; V_Nuc * SOCS3mRNA_production * (pSTAT5_Cyt/V_Cyt)
+v_CD274mRNA_production : -> CD274mRNA_Nuc; V_Nuc * CD274mRNA_production * (pSTAT5_Cyt/V_Cyt)
+v_SOCS3_translation : -> SOCS3_Cyt; V_Cyt * ((SOCS3mRNA_Nuc/V_Nuc) * SOCS3_translation / ((SOCS3mRNA_Nuc/V_Nuc) + SOCS3_accumulation))
+v_SOCS3_degradation : SOCS3_Cyt ->; V_Cyt * (SOCS3_Cyt/V_Cyt) * SOCS3_degradation

@@ -97,23 +97,30 @@ lo = {p: to_x(p, float(pt.loc[p, "lowerBound"])) for p in free}
 hi = {p: to_x(p, float(pt.loc[p, "upperBound"])) for p in free}
 N = len(prob.measurement_df)
 
-# objective priors (Schwen: parameterScaleNormal on six rate constants): AMICI's likelihood does not include them, PEtab's objective does.
-# nll += 0.5 ((x - mean) / sd)^2 for x the parameter on its scale; d/d(log10 p) = (x - mean) / sd^2 for a log10 parameter.
+# objective priors (Schwen: parameterScaleNormal on six rate constants; Raimundez: parameterScaleNormal on 17 and laplace on 15 linear parameters):
+# AMICI's likelihood does not include them, PEtab's objective does.
+#   parameterScaleNormal(mean, sd):  nll += 0.5 ((x - mean) / sd)^2,  d/dx = (x - mean) / sd^2     x = the parameter on its scale (log10 for most)
+#   laplace / parameterScaleLaplace(location, scale):  nll += |x - location| / scale,  d/dx = sign(x - location) / scale
+#       (``laplace`` is a prior on the parameter itself: only implemented for a linear parameter, where it is the same thing)
 PRIORS = {}
 if "objectivePriorType" in pt:
     for p in free:
         kind = pt.loc[p, "objectivePriorType"]
         if isinstance(kind, str) and kind:
-            assert kind == "parameterScaleNormal", f"objective prior {kind} on {p} is not implemented"
-            PRIORS[p] = tuple(float(v) for v in str(pt.loc[p, "objectivePriorParameters"]).split(";"))
+            assert kind in ("parameterScaleNormal", "parameterScaleLaplace") or (kind == "laplace" and not is_log[p]),                 f"objective prior {kind} on {p} is not implemented"
+            PRIORS[p] = (kind, *(float(v) for v in str(pt.loc[p, "objectivePriorParameters"]).split(";")))
 
 
 def prior_value_and_gradient(x_of):
     """(nll, {parameter: d nll / d x}) of the priors at x_of[p] (the parameter on its scale)."""
     nll, grad = 0.0, {}
-    for p, (mean, sd) in PRIORS.items():
-        nll += 0.5 * ((x_of[p] - mean) / sd) ** 2
-        grad[p] = (x_of[p] - mean) / sd ** 2
+    for p, (kind, a, b) in PRIORS.items():
+        if kind == "parameterScaleNormal":
+            nll += 0.5 * ((x_of[p] - a) / b) ** 2
+            grad[p] = (x_of[p] - a) / b ** 2
+        else:
+            nll += abs(x_of[p] - a) / b
+            grad[p] = math.copysign(1.0, x_of[p] - a) / b if x_of[p] != a else 0.0
     return nll, grad
 
 
@@ -160,7 +167,10 @@ def evaluate(pars):
 # noise parameters start at their ML value: one per noiseParameters entry of the measurement table
 # (llh = -n/2 ln(2 pi sigma^2) - SSE/(2 sigma^2), so SSE follows from the llh at sigma = 1)
 start_pars = {**nominal, **start}
-noise = [p for p in free if p not in names]
+# the estimated parameters that are not in the PyAntiGen spec: noise parameters (named in the measurement table), or parameters the model does not use
+# (Raimundez: KD_METinh and kdim_MMETinh belong to the MET inhibitor, off in every condition), which stay at their nominal value as free coordinates
+_noise_col = prob.measurement_df["noiseParameters"] if "noiseParameters" in prob.measurement_df else None
+noise = [p for p in free if p not in names and _noise_col is not None and (_noise_col == p).any()]
 groups = {p: (prob.measurement_df["noiseParameters"] == p) for p in noise}
 for g in noise:
     start_pars[g] = 1.0

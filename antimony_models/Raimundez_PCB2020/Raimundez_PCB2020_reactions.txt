@@ -1,0 +1,78 @@
+compartment Cyt := V_Cyt
+
+substanceOnly species EGFR_CET_Cyt in Cyt
+substanceOnly species EGFR_Cyt in Cyt
+substanceOnly species EGFR_EGF_2_Cyt in Cyt
+substanceOnly species EGFR_EGF_Cyt in Cyt
+substanceOnly species MMET_2_Cyt in Cyt
+substanceOnly species MMET_Cyt in Cyt
+substanceOnly species MMET_EGFR_Cyt in Cyt
+substanceOnly species RAS_GTP_Cyt in Cyt
+substanceOnly species pAKT_Cyt in Cyt
+substanceOnly species pEGFR_EGF_2_Cyt in Cyt
+substanceOnly species pEGFR_EGF_2_i_Cyt in Cyt
+substanceOnly species pMAPK_Cyt in Cyt
+substanceOnly species pMMET_2_Cyt in Cyt
+substanceOnly species pMMET_2_i_Cyt in Cyt
+substanceOnly species pMMET_pEGFR_Cyt in Cyt
+substanceOnly species pMMET_pEGFR_i_Cyt in Cyt
+substanceOnly species pMPI3K_Cyt in Cyt
+substanceOnly species pPI3K_Cyt in Cyt
+
+EGFR_synthesis : -> EGFR_Cyt; ksyn_EGFR * V_Cyt
+CET_binding : EGFR_Cyt -> EGFR_CET_Cyt; CET * kbin_EGFR_CET * (EGFR_Cyt/V_Cyt) * V_Cyt
+CET_release : EGFR_CET_Cyt -> EGFR_Cyt; KD_EGFR_CET * kbin_EGFR_CET * (EGFR_CET_Cyt/V_Cyt) * V_Cyt
+EGF_binding : EGFR_Cyt -> EGFR_EGF_Cyt; EGF * kbin_EGFR_EGF * (EGFR_Cyt/V_Cyt) * V_Cyt
+EGF_release : EGFR_EGF_Cyt -> EGFR_Cyt; KD_EGFR_EGF * kbin_EGFR_EGF * (EGFR_EGF_Cyt/V_Cyt) * V_Cyt
+EGFR_EGF_dimerization : EGFR_EGF_Cyt + EGFR_EGF_Cyt -> EGFR_EGF_2_Cyt; kdim_EGFR_EGF * (EGFR_EGF_Cyt/V_Cyt) * (EGFR_EGF_Cyt/V_Cyt) * V_Cyt
+MET_synthesis : -> MMET_Cyt; ksyn_MMET * V_Cyt
+MET_dimerization : MMET_Cyt + MMET_Cyt -> MMET_2_Cyt; kdim_MMET * xi_kdim_MMET * (MMET_Cyt/V_Cyt) * (MMET_Cyt/V_Cyt) * V_Cyt
+MET_EGFR_dimerization : EGFR_Cyt + MMET_Cyt -> MMET_EGFR_Cyt; kdim_MMET_EGFR * xi_kdim_MMET_EGFR * (EGFR_Cyt/V_Cyt) * (MMET_Cyt/V_Cyt) * V_Cyt
+EGFR_degradation : EGFR_Cyt ->; kdeg_membran * (EGFR_Cyt/V_Cyt) * V_Cyt
+EGFR_CET_degradation : EGFR_CET_Cyt ->; kdeg_membran * (EGFR_CET_Cyt/V_Cyt) * V_Cyt
+EGFR_EGF_degradation : EGFR_EGF_Cyt ->; kdeg_membran * (EGFR_EGF_Cyt/V_Cyt) * V_Cyt
+EGFR_EGF_2_degradation : EGFR_EGF_2_Cyt ->; kdeg_membran * (EGFR_EGF_2_Cyt/V_Cyt) * V_Cyt
+MMET_degradation : MMET_Cyt ->; kdeg_membran * (MMET_Cyt/V_Cyt) * V_Cyt
+MMET_2_degradation : MMET_2_Cyt ->; kdeg_membran * (MMET_2_Cyt/V_Cyt) * V_Cyt
+MMET_EGFR_degradation : MMET_EGFR_Cyt ->; kdeg_membran * (MMET_EGFR_Cyt/V_Cyt) * V_Cyt
+EGFR_EGF_2_phosphorylation : EGFR_EGF_2_Cyt -> pEGFR_EGF_2_Cyt; kpho_EGFR_EGF * (EGFR_EGF_2_Cyt/V_Cyt) * V_Cyt
+pEGFR_EGF_2_internalisation : pEGFR_EGF_2_Cyt -> pEGFR_EGF_2_i_Cyt; kimp_pEGFR_EGF_2 * (pEGFR_EGF_2_Cyt/V_Cyt) * V_Cyt
+pEGFR_EGF_2_i_recycling : pEGFR_EGF_2_i_Cyt -> EGFR_Cyt + EGFR_Cyt; kexp_pEGFR_EGF_2_i * (pEGFR_EGF_2_i_Cyt/V_Cyt) * V_Cyt
+pEGFR_EGF_2_i_degradation : pEGFR_EGF_2_i_Cyt ->; kdeg_pEGFR_EGF_2_i * (pEGFR_EGF_2_i_Cyt/V_Cyt) * V_Cyt
+MMET_2_phosphorylation : MMET_2_Cyt -> pMMET_2_Cyt; kpho_MMET * xi_kpho_MMET * (MMET_2_Cyt/V_Cyt) * V_Cyt
+pMMET_2_internalisation : pMMET_2_Cyt -> pMMET_2_i_Cyt; kimp_pEGFR_EGF_2 * xi_kimp_pMMET_2 * (pMMET_2_Cyt/V_Cyt) * V_Cyt
+pMMET_2_i_recycling : pMMET_2_i_Cyt -> MMET_Cyt + MMET_Cyt; kexp_pEGFR_EGF_2_i * xi_kexp_pMMET_2_i * (pMMET_2_i_Cyt/V_Cyt) * V_Cyt
+pMMET_2_i_degradation : pMMET_2_i_Cyt ->; kdeg_pEGFR_EGF_2_i * xi_kdeg_pMMET_2_i * (pMMET_2_i_Cyt/V_Cyt) * V_Cyt
+MMET_EGFR_phosphorylation : MMET_EGFR_Cyt -> pMMET_pEGFR_Cyt; kpho_MMET_EGFR * xi_kpho_MMET_EGFR * (MMET_EGFR_Cyt/V_Cyt) * V_Cyt
+pMMET_pEGFR_internalisation : pMMET_pEGFR_Cyt -> pMMET_pEGFR_i_Cyt; kimp_pEGFR_EGF_2 * xi_kimp_pMMET_pEGFR * (pMMET_pEGFR_Cyt/V_Cyt) * V_Cyt
+pMMET_pEGFR_i_recycling : pMMET_pEGFR_i_Cyt -> EGFR_Cyt + MMET_Cyt; kexp_pEGFR_EGF_2_i * xi_kexp_pMMET_pEGFR_i * (pMMET_pEGFR_i_Cyt/V_Cyt) * V_Cyt
+pMMET_pEGFR_i_degradation : pMMET_pEGFR_i_Cyt ->; kdeg_pEGFR_EGF_2_i * xi_kdeg_pMMET_pEGFR_i * (pMMET_pEGFR_i_Cyt/V_Cyt) * V_Cyt
+RAS_activation_basal : -> RAS_GTP_Cyt; -ka_RAS__basal * ((RAS_GTP_Cyt/V_Cyt) - RAS_total)
+RAS_activation_by_pEGFR_EGF_2 : -> RAS_GTP_Cyt; -ka_RAS__pEGFR_EGF_2 * (pEGFR_EGF_2_Cyt/V_Cyt) * ((RAS_GTP_Cyt/V_Cyt) - RAS_total)
+RAS_activation_by_pEGFR_EGF_2_i : -> RAS_GTP_Cyt; -ka_RAS__pEGFR_EGF_2 * (pEGFR_EGF_2_i_Cyt/V_Cyt) * ((RAS_GTP_Cyt/V_Cyt) - RAS_total)
+RAS_activation_by_pMMET_pEGFR : -> RAS_GTP_Cyt; -ka_RAS__pEGFR_EGF_2 * (pMMET_pEGFR_Cyt/V_Cyt) * xi_ka_RAS_pMMET_pEGFR * ((RAS_GTP_Cyt/V_Cyt) - RAS_total)
+RAS_activation_by_pMMET_pEGFR_i : -> RAS_GTP_Cyt; -ka_RAS__pEGFR_EGF_2 * (pMMET_pEGFR_i_Cyt/V_Cyt) * xi_ka_RAS_pMMET_pEGFR * ((RAS_GTP_Cyt/V_Cyt) - RAS_total)
+RAS_activation_by_pMMET_2 : -> RAS_GTP_Cyt; -ka_RAS__pEGFR_EGF_2 * (pMMET_2_Cyt/V_Cyt) * xi_ka_RAS_pMMET_2 * ((RAS_GTP_Cyt/V_Cyt) - RAS_total)
+RAS_activation_by_pMMET_2_i : -> RAS_GTP_Cyt; -ka_RAS__pEGFR_EGF_2 * (pMMET_2_i_Cyt/V_Cyt) * xi_ka_RAS_pMMET_2 * ((RAS_GTP_Cyt/V_Cyt) - RAS_total)
+RAS_inactivation : RAS_GTP_Cyt ->; ki_RAS * (RAS_GTP_Cyt/V_Cyt) * V_Cyt
+MAPK_activation : -> pMAPK_Cyt; (RAS_GTP_Cyt/V_Cyt) * ka_MAPK * (MAPK_total - (pMAPK_Cyt/V_Cyt))
+MAPK_inactivation : pMAPK_Cyt ->; ki_MAPK * (pMAPK_Cyt/V_Cyt) * V_Cyt
+pPI3K_activation_basal : -> pPI3K_Cyt; ka_PI3K__basal * (PI3K_total - (pPI3K_Cyt/V_Cyt))
+pPI3K_activation_by_pEGFR_EGF_2 : -> pPI3K_Cyt; ka_PI3K__pEGFR_EGF_2 * (pEGFR_EGF_2_Cyt/V_Cyt) * (PI3K_total - (pPI3K_Cyt/V_Cyt))
+pPI3K_activation_by_pEGFR_EGF_2_i : -> pPI3K_Cyt; ka_PI3K__pEGFR_EGF_2 * (pEGFR_EGF_2_i_Cyt/V_Cyt) * (PI3K_total - (pPI3K_Cyt/V_Cyt))
+pPI3K_activation_by_pMMET_pEGFR : -> pPI3K_Cyt; ka_PI3K__pEGFR_EGF_2 * (pMMET_pEGFR_Cyt/V_Cyt) * xi_ka_PI3K_pMMET_pEGFR * (PI3K_total - (pPI3K_Cyt/V_Cyt))
+pPI3K_activation_by_pMMET_pEGFR_i : -> pPI3K_Cyt; ka_PI3K__pEGFR_EGF_2 * (pMMET_pEGFR_i_Cyt/V_Cyt) * xi_ka_PI3K_pMMET_pEGFR * (PI3K_total - (pPI3K_Cyt/V_Cyt))
+pPI3K_activation_by_pMMET_2 : -> pPI3K_Cyt; ka_PI3K__pEGFR_EGF_2 * (pMMET_2_Cyt/V_Cyt) * xi_ka_PI3K_pMMET_2 * (PI3K_total - (pPI3K_Cyt/V_Cyt))
+pPI3K_activation_by_pMMET_2_i : -> pPI3K_Cyt; ka_PI3K__pEGFR_EGF_2 * (pMMET_2_i_Cyt/V_Cyt) * xi_ka_PI3K_pMMET_2 * (PI3K_total - (pPI3K_Cyt/V_Cyt))
+pPI3K_inactivation : pPI3K_Cyt ->; ki_PI3K * (pPI3K_Cyt/V_Cyt) * V_Cyt
+pMPI3K_activation_basal : -> pMPI3K_Cyt; ka_PI3K__basal * (MPI3K_total - (pMPI3K_Cyt/V_Cyt))
+pMPI3K_activation_by_pEGFR_EGF_2 : -> pMPI3K_Cyt; ka_PI3K__pEGFR_EGF_2 * (pEGFR_EGF_2_Cyt/V_Cyt) * (MPI3K_total - (pMPI3K_Cyt/V_Cyt))
+pMPI3K_activation_by_pEGFR_EGF_2_i : -> pMPI3K_Cyt; ka_PI3K__pEGFR_EGF_2 * (pEGFR_EGF_2_i_Cyt/V_Cyt) * (MPI3K_total - (pMPI3K_Cyt/V_Cyt))
+pMPI3K_activation_by_pMMET_pEGFR : -> pMPI3K_Cyt; ka_PI3K__pEGFR_EGF_2 * (pMMET_pEGFR_Cyt/V_Cyt) * xi_ka_PI3K_pMMET_pEGFR * (MPI3K_total - (pMPI3K_Cyt/V_Cyt))
+pMPI3K_activation_by_pMMET_pEGFR_i : -> pMPI3K_Cyt; ka_PI3K__pEGFR_EGF_2 * (pMMET_pEGFR_i_Cyt/V_Cyt) * xi_ka_PI3K_pMMET_pEGFR * (MPI3K_total - (pMPI3K_Cyt/V_Cyt))
+pMPI3K_activation_by_pMMET_2 : -> pMPI3K_Cyt; ka_PI3K__pEGFR_EGF_2 * (pMMET_2_Cyt/V_Cyt) * xi_ka_PI3K_pMMET_2 * (MPI3K_total - (pMPI3K_Cyt/V_Cyt))
+pMPI3K_activation_by_pMMET_2_i : -> pMPI3K_Cyt; ka_PI3K__pEGFR_EGF_2 * (pMMET_2_i_Cyt/V_Cyt) * xi_ka_PI3K_pMMET_2 * (MPI3K_total - (pMPI3K_Cyt/V_Cyt))
+pMPI3K_inactivation : pMPI3K_Cyt ->; ki_PI3K * xi_ki_MPI3K * (pMPI3K_Cyt/V_Cyt) * V_Cyt
+AKT_activation_by_pPI3K : -> pAKT_Cyt; ka_AKT * (pPI3K_Cyt/V_Cyt) * (AKT_total - (pAKT_Cyt/V_Cyt))
+AKT_activation_by_pMPI3K : -> pAKT_Cyt; ka_AKT * (pMPI3K_Cyt/V_Cyt) * (AKT_total - (pAKT_Cyt/V_Cyt))
+AKT_inactivation : pAKT_Cyt ->; ki_AKT * (pAKT_Cyt/V_Cyt) * V_Cyt

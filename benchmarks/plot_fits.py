@@ -44,7 +44,7 @@ ROUTE_COLOR.update({"pyantigen_amici_lm_smooth": "#3b2a9e", "pyantigen_amici_lm_
 SPARE = ["#008300", "#52514e", "#8a5a2b"]
 
 
-def dense(problem, params: dict, per_unit: float):
+def _dense(problem, params: dict, per_unit: float):
     """Reference simulation on a grid finer than the measurements: one row per (condition, observable, time)."""
     m = problem.measurements.copy()
     if "preequilibrationConditionId" not in m:               # a problem without pre-equilibration (Smith)
@@ -123,6 +123,61 @@ def short(route: str) -> str:
     return s.replace(" / ", ", ")
 
 
+def scatter_figure(problem, sims_of, nll, labels, colors, order, failed, out, name):
+    """Model against measurement for every row, one panel per signal (the part of the observable id before the first underscore), log-log, with the
+    identity line: for a problem whose hundreds of (condition, observable) pairs cannot each have a panel (Raimundez: 79 scaled blots in 170 conditions)."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.ticker import FuncFormatter, LogLocator, NullFormatter
+
+    meas = problem.measurements
+    signals = list(dict.fromkeys(meas["observableId"].str.split("_").str[0]))
+    ncols = min(len(signals), 5)
+    nrows = math.ceil(len(signals) / ncols)
+    n_legend = math.ceil((len(order) + 1) / 2)                       # rows of the two-column legend
+    legend_in = 0.22 * n_legend + 0.15                               # inches kept free under the panels for it
+    height = 3.4 * nrows + 0.8 + legend_in
+    fig, axes = plt.subplots(nrows, ncols, figsize=(3.6 * ncols, height), facecolor=SURFACE, squeeze=False)
+    axes = axes.ravel()
+    for ax, sig in zip(axes, signals):
+        ax.set_facecolor(SURFACE)
+        sel = meas["observableId"].str.split("_").str[0] == sig
+        lo, hi = np.inf, 0.0
+        for key in ["published"] + order[::-1]:
+            sims = sims_of[key]
+            rows = sims[sims["observableId"].str.split("_").str[0] == sig]
+            col = "#8a8985" if key == "published" else colors[key]
+            ax.scatter(rows["measurement"].clip(lower=1e-6), rows["simulation"].clip(lower=1e-6), s=9, color=col, alpha=0.7, zorder=2 if key == "published" else 3,
+                       marker="x" if key == "published" else "o", linewidths=0.7)
+            lo, hi = min(lo, rows["measurement"].clip(lower=1e-6).min(), rows["simulation"].clip(lower=1e-6).min()), max(hi, rows["measurement"].max(), rows["simulation"].max())
+        ax.plot([lo, hi], [lo, hi], color=INK, lw=0.8, zorder=1)
+        ax.set_xscale("log")
+        ax.set_yscale("log")
+        if hi / lo < 30:                                             # a narrow range: label 1, 2, 5 so that the axis is readable
+            for axis in (ax.xaxis, ax.yaxis):
+                axis.set_major_locator(LogLocator(base=10, subs=(1.0, 2.0, 5.0)))
+                axis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+        for axis in (ax.xaxis, ax.yaxis):
+            axis.set_minor_formatter(NullFormatter())
+        ax.set_title(f"{sig} ({int(sel.sum())} points)", loc="left", fontsize=9.5, color=INK)
+        ax.set_xlabel("measurement", color=MUTED, fontsize=8)
+        ax.set_ylabel("model", color=MUTED, fontsize=8)
+        ax.grid(True, color=GRID, linewidth=0.7)
+        ax.tick_params(colors=MUTED, labelsize=8, length=0)
+        for sp in ax.spines.values():
+            sp.set_visible(False)
+    for ax in axes[len(signals):]:
+        ax.axis("off")
+    handles = [plt.Line2D([], [], marker="x", color="#8a8985", lw=0, label=f"{labels['published']}  (NLL {nll['published']:+.1f})")]
+    handles += [plt.Line2D([], [], marker="o", color=colors[k], lw=0, label=f"{labels[k]}  (NLL {nll[k]:+.1f})") for k in order]
+    fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, 0.2 / height), frameon=False, fontsize=8, ncol=2, labelcolor=INK)
+    fig.suptitle(f"{name}: model against measurement, re-simulated with PEtab's reference simulator (black line: identity)", x=0.01, ha="left", fontsize=12, color=INK)
+    fig.tight_layout(rect=[0, (legend_in + 0.2) / height, 1, 0.96])
+    fig.savefig(out / "fits.png", dpi=150, facecolor=SURFACE)
+    print("wrote", out / "fits.png")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--problem", default="Zheng_PNAS2012")
@@ -138,6 +193,10 @@ def main(argv=None):
 
     span = problem.measurements["time"].max() - problem.measurements["time"].min()
     per_unit = max(1.0, 100.0 / span)                     # about 100 points per curve, at least one per time unit
+    # hundreds of (condition, observable) pairs cannot each have a panel: the simulation at every measurement, against the measurement
+    many = len(set(zip(problem.measurements["simulationConditionId"], problem.measurements["observableId"]))) > 100
+    noise = noise_names(problem)
+    dense = (lambda pr, params, pu: simulate_petab(pr, {k: v for k, v in params.items() if k not in noise})) if many else _dense      # noqa: E731
     curves = {"published": dense(problem, nominal_values(problem), per_unit)}
     nll = {"published": score(problem, nominal_values(problem))["nll"]}
     for f in fits:
@@ -158,6 +217,13 @@ def main(argv=None):
     best = min(nll[k] for k in order)
     spare = iter(SPARE)
     colors = {k: ROUTE_COLOR.get(k) or ROUTE_COLOR.get(re.sub(r"_seed\d+$", "", k)) or next(spare) for k in order}      # a route keeps its colour at any start
+
+    if many:
+        scatter_figure(problem, {k: curves[k] for k in ["published"] + order}, nll, labels, colors, order, failed, out, args.problem)
+        for k in order:
+            print(f"  {nll[k]:+10.4f}  {labels[k]}")
+        print(f"  {nll['published']:+10.4f}  {labels['published']}")
+        return
 
     import matplotlib
     matplotlib.use("Agg")

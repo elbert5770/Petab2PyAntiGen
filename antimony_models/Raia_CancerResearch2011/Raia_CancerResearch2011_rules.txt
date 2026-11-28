@@ -1,0 +1,16 @@
+observable_CD274mRNA := scaling_CD274mRNA * (CD274mRNA_Nuc / V_Nuc)
+sigma_observable_CD274mRNA := sd_CD274mRNA_abs + sd_CD274mRNA_rel * observable_CD274mRNA
+observable_IL13_cell := scaling_IL13_cell * (IL13_Rec_Cyt / V_Cyt + IL13_DecoyR_Cyt / V_Cyt + p_IL13_Rec_Cyt / V_Cyt + p_IL13_Rec_i_Cyt / V_Cyt)
+sigma_observable_IL13_cell := sd_IL13_cell_abs + sd_IL13_cell_rel * observable_IL13_cell
+observable_RecSurf := IL13_Rec_Cyt / V_Cyt + Rec_Cyt / V_Cyt + p_IL13_Rec_Cyt / V_Cyt
+sigma_observable_RecSurf := sd_RecSurf_abs + sd_RecSurf_rel * observable_RecSurf
+observable_SOCS3 := SOCS3_Cyt / V_Cyt
+sigma_observable_SOCS3 := sd_SOCS3_abs + sd_SOCS3_rel * observable_SOCS3
+observable_SOCS3mRNA := scaling_SOCS3mRNA * (SOCS3mRNA_Nuc / V_Nuc)
+sigma_observable_SOCS3mRNA := sd_SOCS3mRNA_abs + sd_SOCS3mRNA_rel * observable_SOCS3mRNA
+observable_pIL4Ra := scaling_pIL4Ra * (p_IL13_Rec_Cyt / V_Cyt + p_IL13_Rec_i_Cyt / V_Cyt)
+sigma_observable_pIL4Ra := sd_pIL4Ra_abs + sd_pIL4Ra_rel * observable_pIL4Ra
+observable_pJAK2 := scaling_pJAK2 * (pJAK2_Cyt / V_Cyt)
+sigma_observable_pJAK2 := sd_pJAK2_abs + sd_pJAK2_rel * observable_pJAK2
+observable_pSTAT5 := pSTAT5_Cyt / V_Cyt
+sigma_observable_pSTAT5 := sd_pSTAT5_abs + sd_pSTAT5_rel * observable_pSTAT5
