@@ -1,0 +1,7 @@
+condition,EGF
+condition_step_00_1,0.1
+condition_step_00_3,0.3
+condition_step_01_0,1
+condition_step_03_0,3
+condition_step_10_0,10
+condition_step_30_0,30

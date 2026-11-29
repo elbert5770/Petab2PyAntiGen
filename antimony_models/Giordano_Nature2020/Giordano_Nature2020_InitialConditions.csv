@@ -1,0 +1,11 @@
+Species,InitialCondition,Units,Comment
+Susceptible_Italy,0.9999963,,
+Infected_Italy,3.33333333e-06,,
+Diagnosed_Italy,3.33333333e-07,,
+Ailing_Italy,1.66666666e-08,,
+Recognized_Italy,3.33333333e-08,,
+Threatened_Italy,0.0,,
+Healed_Italy,0.0,,
+Extinct_Italy,0.0,,
+CumulativeDiagnosed_Italy,3.666666663e-07,,
+DiagnosedHealed_Italy,0.0,,

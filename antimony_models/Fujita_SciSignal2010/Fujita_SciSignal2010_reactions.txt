@@ -1,0 +1,23 @@
+compartment Cell := V_Cell
+
+substanceOnly species Akt_Cell in Cell
+substanceOnly species EGFR_Cell in Cell
+substanceOnly species EGF_EGFR_Cell in Cell
+substanceOnly species S6_Cell in Cell
+substanceOnly species pAkt_Cell in Cell
+substanceOnly species pAkt_S6_Cell in Cell
+substanceOnly species pEGFR_Akt_Cell in Cell
+substanceOnly species pEGFR_Cell in Cell
+substanceOnly species pS6_Cell in Cell
+
+EGF_binding : EGFR_Cell -> EGF_EGFR_Cell; V_Cell * (EGF * (EGFR_Cell/V_Cell) * reaction_1_k1 - (EGF_EGFR_Cell/V_Cell) * reaction_1_k2)
+pEGFR_Akt_binding : pEGFR_Cell + Akt_Cell -> pEGFR_Akt_Cell; V_Cell * ((Akt_Cell/V_Cell) * (pEGFR_Cell/V_Cell) * reaction_2_k1 - (pEGFR_Akt_Cell/V_Cell) * reaction_2_k2)
+pAkt_release : pEGFR_Akt_Cell -> pEGFR_Cell + pAkt_Cell; V_Cell * (pEGFR_Akt_Cell/V_Cell) * reaction_3_k1
+pEGFR_degradation : pEGFR_Cell ->; V_Cell * (pEGFR_Cell/V_Cell) * reaction_4_k1
+pAkt_S6_binding : pAkt_Cell + S6_Cell -> pAkt_S6_Cell; V_Cell * ((S6_Cell/V_Cell) * (pAkt_Cell/V_Cell) * reaction_5_k1 - (pAkt_S6_Cell/V_Cell) * reaction_5_k2)
+pS6_release : pAkt_S6_Cell -> pAkt_Cell + pS6_Cell; V_Cell * (pAkt_S6_Cell/V_Cell) * reaction_6_k1
+pAkt_dephosphorylation : pAkt_Cell -> Akt_Cell; V_Cell * (pAkt_Cell/V_Cell) * reaction_7_k1
+pS6_dephosphorylation : pS6_Cell -> S6_Cell; V_Cell * (pS6_Cell/V_Cell) * reaction_8_k1
+EGFR_phosphorylation : EGF_EGFR_Cell -> pEGFR_Cell; V_Cell * (EGF_EGFR_Cell/V_Cell) * reaction_9_k1
+EGFR_degradation : EGFR_Cell ->; V_Cell * (EGFR_Cell/V_Cell) * EGFR_turnover
+EGFR_synthesis : -> EGFR_Cell; V_Cell * EGFR_basal * EGFR_turnover

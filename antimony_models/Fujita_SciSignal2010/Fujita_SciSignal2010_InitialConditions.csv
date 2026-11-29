@@ -1,0 +1,10 @@
+Species,InitialCondition,Units,Comment
+EGFR_Cell,init_EGFR,,
+pEGFR_Cell,0.0,,
+pEGFR_Akt_Cell,0.0,,
+Akt_Cell,init_AKT,,
+pAkt_Cell,0.0,,
+S6_Cell,init_S6,,
+pAkt_S6_Cell,0.0,,
+pS6_Cell,0.0,,
+EGF_EGFR_Cell,0.0,,

@@ -1,0 +1,26 @@
+compartment Italy := V_Italy
+
+substanceOnly species Ailing_Italy in Italy
+substanceOnly species CumulativeDiagnosed_Italy in Italy
+substanceOnly species DiagnosedHealed_Italy in Italy
+substanceOnly species Diagnosed_Italy in Italy
+substanceOnly species Extinct_Italy in Italy
+substanceOnly species Healed_Italy in Italy
+substanceOnly species Infected_Italy in Italy
+substanceOnly species Recognized_Italy in Italy
+substanceOnly species Susceptible_Italy in Italy
+substanceOnly species Threatened_Italy in Italy
+
+Susceptible_to_Infected : Susceptible_Italy -> Infected_Italy; V_Italy * (Susceptible_Italy/V_Italy) * (alpha * (Infected_Italy/V_Italy) + beta * (Diagnosed_Italy/V_Italy) + gamma_ * (Ailing_Italy/V_Italy) + delta * (Recognized_Italy/V_Italy))
+Infected_to_Diagnosed : Infected_Italy -> Diagnosed_Italy + CumulativeDiagnosed_Italy; V_Italy * epsilon * (Infected_Italy/V_Italy)
+Infected_to_Ailing : Infected_Italy -> Ailing_Italy; V_Italy * zeta * (Infected_Italy/V_Italy)
+Infected_to_Healed : Infected_Italy -> Healed_Italy; V_Italy * lam * (Infected_Italy/V_Italy)
+Diagnosed_to_Recognized : Diagnosed_Italy -> Recognized_Italy; V_Italy * eta * (Diagnosed_Italy/V_Italy)
+Diagnosed_to_Healed : Diagnosed_Italy -> Healed_Italy + DiagnosedHealed_Italy; V_Italy * rho * (Diagnosed_Italy/V_Italy)
+Ailing_to_Recognised : Ailing_Italy -> Recognized_Italy + CumulativeDiagnosed_Italy; V_Italy * theta * (Ailing_Italy/V_Italy)
+Ailing_to_Healed : Ailing_Italy -> Healed_Italy; V_Italy * kappa * (Ailing_Italy/V_Italy)
+Ailing_to_Threatened : Ailing_Italy -> Threatened_Italy + CumulativeDiagnosed_Italy; V_Italy * mu * (Ailing_Italy/V_Italy)
+Recognised_to_Threatened : Recognized_Italy -> Threatened_Italy; V_Italy * nu * (Recognized_Italy/V_Italy)
+Recognised_to_Healed : Recognized_Italy -> Healed_Italy + DiagnosedHealed_Italy; V_Italy * xi * (Recognized_Italy/V_Italy)
+Threatened_to_Extinct : Threatened_Italy -> Extinct_Italy; V_Italy * tau * (Threatened_Italy/V_Italy)
+Threatened_to_Healed : Threatened_Italy -> Healed_Italy + DiagnosedHealed_Italy; V_Italy * sigma * (Threatened_Italy/V_Italy)

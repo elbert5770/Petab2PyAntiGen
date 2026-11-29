@@ -1,0 +1,21 @@
+alpha := piecewise(alpha_0, time <= t_4, alpha_4, time <= t_22, alpha_22, time <= t_28, alpha_28)
+beta := piecewise(beta_0, time <= t_4, beta_4, time <= t_22, beta_22)
+gamma_ := piecewise(gamma_0, time <= t_4, gamma_4, time <= t_22, gamma_22, time <= t_28, gamma_28)
+delta := piecewise(delta_0, time <= t_4, delta_4, time <= t_22, delta_22)
+epsilon := piecewise(epsilon_0, time <= t_12, epsilon_12, time <= t_38, epsilon_38)
+zeta := piecewise(zeta_0, time <= t_22, zeta_22, time <= t_38, zeta_38)
+eta := piecewise(eta_0, time <= t_22, eta_22, time <= t_38, eta_38)
+mu := piecewise(mu_0, time <= t_22, mu_22)
+nu := piecewise(nu_0, time <= t_22, nu_22)
+kappa := piecewise(kappa_0, time <= t_22, kappa_22, time <= t_38, kappa_38)
+rho := piecewise(rho_0, time <= t_22, rho_22, time <= t_38, rho_38)
+sigma := piecewise(sigma_0, time <= t_22, sigma_22, time <= t_38, sigma_38)
+xi := piecewise(xi_0, time <= t_22, xi_22, time <= t_38, xi_38)
+lam := piecewise(lam_0, time <= t_22, lam_22)
+observable_TotalCases := CumulativeDiagnosed_Italy
+observable_Deaths := Extinct_Italy
+observable_Recovered := DiagnosedHealed_Italy
+observable_CurrentCases := Diagnosed_Italy + Recognized_Italy + Threatened_Italy
+observable_DiagHome := Diagnosed_Italy
+observable_Hospit := Recognized_Italy
+observable_ICU := Threatened_Italy

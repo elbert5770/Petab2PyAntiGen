@@ -73,6 +73,22 @@ def lang_petab():
 
 
 @pytest.fixture(scope="session")
+def fujita_petab():
+    d = BENCHMARK / "problems" / "Fujita_SciSignal2010" / "v1"
+    if not (d / "problem.yaml").exists():
+        pytest.skip(f"PEtab Fujita_SciSignal2010 not found at {d} (set PETAB_BENCHMARK_DIR)")
+    return d
+
+
+@pytest.fixture(scope="session")
+def giordano_petab():
+    d = BENCHMARK / "problems" / "Giordano_Nature2020" / "v1"
+    if not (d / "problem.yaml").exists():
+        pytest.skip(f"PEtab Giordano_Nature2020 not found at {d} (set PETAB_BENCHMARK_DIR)")
+    return d
+
+
+@pytest.fixture(scope="session")
 def isensee_petab():
     d = BENCHMARK / "problems" / "Isensee_JCB2018" / "v1"
     if not (d / "problem.yaml").exists():

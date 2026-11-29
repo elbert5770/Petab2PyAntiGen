@@ -1,0 +1,3 @@
+pAkt_tot := scaling_pAkt_tot * (pAkt_Cell + pAkt_S6_Cell)
+pEGFR_tot := scaling_pEGFR_tot * (pEGFR_Cell + pEGFR_Akt_Cell)
+pS6_tot := scaling_pS6_tot * pS6_Cell
