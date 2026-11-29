@@ -1,0 +1,13 @@
+signal_pRII_Microscopy := b_pRII_global + s_pRII_global * (2 * RIIp_2_Cyt + 2 * RIIp_cAMP_2_Cyt + 2 * RIIp_Sp8_Br_cAMPS_2_Cyt + 2 * rel_open * (RIIp_C_2_Cyt + RIIp_Rp_cAMPS_C_2_Cyt + RIIp_Rp8_Br_cAMPS_C_2_Cyt + RIIp_Rp8_pCPT_cAMPS_C_2_Cyt) + 2 * (RIIp_cAMP_C_2_Cyt + RIIp_Sp8_Br_cAMPS_C_2_Cyt) * (rel_open - xi_rel_open * (rel_open - 1)))
+pRII_Microscopy_JI09_150302_Drg345_343_CycNuc := s_pRII_JI09_150302_Drg345_343_CycNuc * signal_pRII_Microscopy
+noise_pRII_Microscopy_JI09_150302_Drg345_343_CycNuc := s_pRII_JI09_150302_Drg345_343_CycNuc * s_pRII_global * rho_pRII_Microscopy
+pRII_Microscopy_JI09_150330_Drg350_348_CycNuc := s_pRII_JI09_150330_Drg350_348_CycNuc * signal_pRII_Microscopy
+noise_pRII_Microscopy_JI09_150330_Drg350_348_CycNuc := s_pRII_JI09_150330_Drg350_348_CycNuc * s_pRII_global * rho_pRII_Microscopy
+pRII_Microscopy_JI09_150330_Drg353_351_CycNuc := s_pRII_JI09_150330_Drg353_351_CycNuc * signal_pRII_Microscopy
+noise_pRII_Microscopy_JI09_150330_Drg353_351_CycNuc := s_pRII_JI09_150330_Drg353_351_CycNuc * s_pRII_global * rho_pRII_Microscopy
+pRII_Microscopy_JI09_151102_Drg421_418_Age := s_pRII_JI09_151102_Drg421_418_Age * signal_pRII_Microscopy
+noise_pRII_Microscopy_JI09_151102_Drg421_418_Age := s_pRII_JI09_151102_Drg421_418_Age * s_pRII_global * rho_pRII_Microscopy
+pRII_Western := s_pRII_Western * 2 * (RIIp_2_Cyt + RIIp_C_2_Cyt + RIIp_cAMP_2_Cyt + RIIp_cAMP_C_2_Cyt + RIIp_Rp_cAMPS_C_2_Cyt + RIIp_Sp8_Br_cAMPS_2_Cyt + RIIp_Rp8_Br_cAMPS_C_2_Cyt + RIIp_Sp8_Br_cAMPS_C_2_Cyt + RIIp_Rp8_pCPT_cAMPS_C_2_Cyt)
+noise_pRII_Western := s_pRII_Western * rho_pRII_Western
+Calpha_Microscopy_JI09_160201_Drg453_452_CycNuc := s_Calpha_JI09_160201_Drg453_452_CycNuc * (b_Calpha_global + s_Calpha_global * (2 * Csub_Cyt + 2 * Csub_H89_Cyt + 2 * rel_open * (RIIp_C_2_Cyt + RIIp_Rp_cAMPS_C_2_Cyt + RIIp_Rp8_Br_cAMPS_C_2_Cyt + RIIp_Rp8_pCPT_cAMPS_C_2_Cyt) + 2 * (RIIp_cAMP_C_2_Cyt + RIIp_Sp8_Br_cAMPS_C_2_Cyt) * (rel_open - xi_rel_open * (rel_open - 1))))
+noise_Calpha_Microscopy_JI09_160201_Drg453_452_CycNuc := s_Calpha_global * rho_Calpha_Microscopy

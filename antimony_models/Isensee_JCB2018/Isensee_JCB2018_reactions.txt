@@ -1,0 +1,59 @@
+compartment Cyt := V_Cyt
+
+substanceOnly species AC_Cyt in Cyt
+substanceOnly species AC_Fsk_Cyt in Cyt
+substanceOnly species Csub_Cyt in Cyt
+substanceOnly species Csub_H89_Cyt in Cyt
+substanceOnly species IBMX_Cyt in Cyt
+substanceOnly species RII_2_Cyt in Cyt
+substanceOnly species RII_C_2_Cyt in Cyt
+substanceOnly species RIIp_2_Cyt in Cyt
+substanceOnly species RIIp_C_2_Cyt in Cyt
+substanceOnly species RIIp_Rp8_Br_cAMPS_C_2_Cyt in Cyt
+substanceOnly species RIIp_Rp8_pCPT_cAMPS_C_2_Cyt in Cyt
+substanceOnly species RIIp_Rp_cAMPS_C_2_Cyt in Cyt
+substanceOnly species RIIp_Sp8_Br_cAMPS_2_Cyt in Cyt
+substanceOnly species RIIp_Sp8_Br_cAMPS_C_2_Cyt in Cyt
+substanceOnly species RIIp_cAMP_2_Cyt in Cyt
+substanceOnly species RIIp_cAMP_C_2_Cyt in Cyt
+substanceOnly species Rp8_Br_cAMPS_Cyt in Cyt
+substanceOnly species Rp8_pCPT_cAMPS_Cyt in Cyt
+substanceOnly species Rp_cAMPS_Cyt in Cyt
+substanceOnly species Sp8_Br_cAMPS_Cyt in Cyt
+substanceOnly species cAMP_Cyt in Cyt
+
+relax_Sp8_Br_cAMPS : -> Sp8_Br_cAMPS_Cyt; V_Cyt * -ki_Sp8_Br_cAMPS_AM * ((Sp8_Br_cAMPS_Cyt/V_Cyt) - Sp8_Br_cAMPS_AM * xi_i_Sp8_Br_cAMPS_AM)
+relax_Rp8_Br_cAMPS : -> Rp8_Br_cAMPS_Cyt; V_Cyt * -ki_Rp8_Br_cAMPS_pAB * ((Rp8_Br_cAMPS_Cyt/V_Cyt) - Rp8_Br_cAMPS_pAB * xi_i_Rp8_Br_cAMPS_pAB)
+relax_Rp8_pCPT_cAMPS : -> Rp8_pCPT_cAMPS_Cyt; V_Cyt * -ki_Rp8_pCPT_cAMPS_pAB * ((Rp8_pCPT_cAMPS_Cyt/V_Cyt) - Rp8_pCPT_cAMPS_pAB * xi_i_Rp8_pCPT_cAMPS_pAB)
+relax_Rp_cAMPS : -> Rp_cAMPS_Cyt; V_Cyt * -ki_Rp_cAMPS_pAB * ((Rp_cAMPS_Cyt/V_Cyt) - Rp_cAMPS_pAB * xi_i_Rp_cAMPS_pAB)
+relax_IBMX : -> IBMX_Cyt; V_Cyt * -ki_IBMX * ((IBMX_Cyt/V_Cyt) - IBMXex)
+AC_Fsk_on : AC_Cyt -> AC_Fsk_Cyt; V_Cyt * (AC_Cyt/V_Cyt) * Fsk * kf_Fsk
+AC_Fsk_off : AC_Fsk_Cyt -> AC_Cyt; V_Cyt * (AC_Fsk_Cyt/V_Cyt) * KD_Fsk * kf_Fsk
+cAMP_synthesis : -> cAMP_Cyt; V_Cyt * ks_AC_cAMP * (AC_Cyt/V_Cyt)
+cAMP_synthesis_Fsk : -> cAMP_Cyt; V_Cyt * ks_AC_cAMP * xi_AC_cAMP_Fsk * (AC_Fsk_Cyt/V_Cyt)
+cAMP_degradation : cAMP_Cyt ->; V_Cyt * (cAMP_Cyt/V_Cyt) * kdeg_cAMP_free * KD_IBMX * PDE / ((IBMX_Cyt/V_Cyt) + KD_IBMX)
+RII_C_2_dissociation : RII_C_2_Cyt -> Csub_Cyt + RII_2_Cyt; V_Cyt * (RII_C_2_Cyt/V_Cyt) * kf_RII_C_2__RII_2
+RII_C_2_association : Csub_Cyt + RII_2_Cyt -> RII_C_2_Cyt; V_Cyt * (Csub_Cyt/V_Cyt) * (RII_2_Cyt/V_Cyt) * kf_RII_2__RII_C_2
+RIIp_C_2_dissociation : RIIp_C_2_Cyt -> Csub_Cyt + RIIp_2_Cyt; V_Cyt * (RIIp_C_2_Cyt/V_Cyt) * kf_RII_C_2__RII_2 * xi_kf_RII_C_2__RII_2
+RIIp_C_2_association : Csub_Cyt + RIIp_2_Cyt -> RIIp_C_2_Cyt; V_Cyt * (Csub_Cyt/V_Cyt) * (RIIp_2_Cyt/V_Cyt) * kf_RII_2__RII_C_2 * xi_kf_RII_2__RII_C_2
+RIIp_2_dephosphorylation : RIIp_2_Cyt -> RII_2_Cyt; V_Cyt * (RIIp_2_Cyt/V_Cyt) * kf_RIIp_2__RII_2
+RII_C_2_phosphorylation : RII_C_2_Cyt -> RIIp_C_2_Cyt; V_Cyt * (RII_C_2_Cyt/V_Cyt) * kf_RII_C_2__RIIp_C_2
+RIIp_C_2_dephosphorylation : RIIp_C_2_Cyt -> RII_C_2_Cyt; V_Cyt * (RIIp_C_2_Cyt/V_Cyt) * kf_RIIp_C_2__RII_C_2
+RIIp_C_2_cAMP_on : RIIp_C_2_Cyt -> RIIp_cAMP_C_2_Cyt; V_Cyt * (RIIp_C_2_Cyt/V_Cyt) * (cAMP_Cyt/V_Cyt) * kf_cAMP
+RIIp_C_2_cAMP_off : RIIp_cAMP_C_2_Cyt -> RIIp_C_2_Cyt; V_Cyt * KD_cAMP * (RIIp_cAMP_C_2_Cyt/V_Cyt) * kf_cAMP
+RIIp_C_2_cAMP_degradation : RIIp_cAMP_C_2_Cyt -> RIIp_C_2_Cyt; V_Cyt * (RIIp_cAMP_C_2_Cyt/V_Cyt) * kdeg_cAMP * KD_IBMX * PDE / ((IBMX_Cyt/V_Cyt) + KD_IBMX)
+RIIp_cAMP_C_2_dissociation : RIIp_cAMP_C_2_Cyt -> Csub_Cyt + RIIp_cAMP_2_Cyt; V_Cyt * (RIIp_cAMP_C_2_Cyt/V_Cyt) * kf_RIIp_cAMP_C_2__RIIp_2
+RIIp_cAMP_2_off : RIIp_cAMP_2_Cyt -> RIIp_2_Cyt; V_Cyt * KD_cAMP * (RIIp_cAMP_2_Cyt/V_Cyt) * kf_cAMP
+RIIp_cAMP_2_degradation : RIIp_cAMP_2_Cyt -> RIIp_2_Cyt; V_Cyt * (RIIp_cAMP_2_Cyt/V_Cyt) * kdeg_cAMP * KD_IBMX * PDE / ((IBMX_Cyt/V_Cyt) + KD_IBMX)
+RIIp_C_2_Rp8_Br_cAMPS_on : RIIp_C_2_Cyt -> RIIp_Rp8_Br_cAMPS_C_2_Cyt; V_Cyt * (RIIp_C_2_Cyt/V_Cyt) * (Rp8_Br_cAMPS_Cyt/V_Cyt) * kf_cAMP * xi_b_Rp8_Br_cAMPS
+RIIp_C_2_Rp8_Br_cAMPS_off : RIIp_Rp8_Br_cAMPS_C_2_Cyt -> RIIp_C_2_Cyt; V_Cyt * KD_cAMP * (RIIp_Rp8_Br_cAMPS_C_2_Cyt/V_Cyt) * kf_cAMP * xi_b_Rp8_Br_cAMPS * xi_KD_Rp8_Br_cAMPS
+RIIp_C_2_Rp8_pCPT_cAMPS_on : RIIp_C_2_Cyt -> RIIp_Rp8_pCPT_cAMPS_C_2_Cyt; V_Cyt * (RIIp_C_2_Cyt/V_Cyt) * (Rp8_pCPT_cAMPS_Cyt/V_Cyt) * kf_cAMP * xi_b_Rp8_pCPT_cAMPS
+RIIp_C_2_Rp8_pCPT_cAMPS_off : RIIp_Rp8_pCPT_cAMPS_C_2_Cyt -> RIIp_C_2_Cyt; V_Cyt * KD_cAMP * (RIIp_Rp8_pCPT_cAMPS_C_2_Cyt/V_Cyt) * kf_cAMP * xi_b_Rp8_pCPT_cAMPS * xi_KD_Rp8_pCPT_cAMPS
+RIIp_C_2_Rp_cAMPS_on : RIIp_C_2_Cyt -> RIIp_Rp_cAMPS_C_2_Cyt; V_Cyt * (RIIp_C_2_Cyt/V_Cyt) * (Rp_cAMPS_Cyt/V_Cyt) * kf_cAMP * xi_b_Rp_cAMPS
+RIIp_C_2_Rp_cAMPS_off : RIIp_Rp_cAMPS_C_2_Cyt -> RIIp_C_2_Cyt; V_Cyt * KD_cAMP * (RIIp_Rp_cAMPS_C_2_Cyt/V_Cyt) * kf_cAMP * xi_b_Rp_cAMPS * xi_KD_Rp_cAMPS
+RIIp_C_2_Sp8_Br_cAMPS_on : RIIp_C_2_Cyt -> RIIp_Sp8_Br_cAMPS_C_2_Cyt; V_Cyt * (RIIp_C_2_Cyt/V_Cyt) * (Sp8_Br_cAMPS_Cyt/V_Cyt) * kf_cAMP * xi_b_Sp8_Br_cAMPS
+RIIp_C_2_Sp8_Br_cAMPS_off : RIIp_Sp8_Br_cAMPS_C_2_Cyt -> RIIp_C_2_Cyt; V_Cyt * KD_cAMP * (RIIp_Sp8_Br_cAMPS_C_2_Cyt/V_Cyt) * kf_cAMP * xi_b_Sp8_Br_cAMPS * xi_KD_Sp8_Br_cAMPS
+RIIp_Sp8_Br_cAMPS_C_2_dissociation : RIIp_Sp8_Br_cAMPS_C_2_Cyt -> Csub_Cyt + RIIp_Sp8_Br_cAMPS_2_Cyt; V_Cyt * (RIIp_Sp8_Br_cAMPS_C_2_Cyt/V_Cyt) * kf_RIIp_cAMP_C_2__RIIp_2
+RIIp_Sp8_Br_cAMPS_2_off : RIIp_Sp8_Br_cAMPS_2_Cyt -> RIIp_2_Cyt; V_Cyt * KD_cAMP * (RIIp_Sp8_Br_cAMPS_2_Cyt/V_Cyt) * kf_cAMP * xi_b_Sp8_Br_cAMPS * xi_KD_Sp8_Br_cAMPS
+Csub_H89_on : Csub_Cyt -> Csub_H89_Cyt; V_Cyt * (Csub_Cyt/V_Cyt) * H89 * kf_H89
+Csub_H89_off : Csub_H89_Cyt -> Csub_Cyt; V_Cyt * (Csub_H89_Cyt/V_Cyt) * KD_H89 * kf_H89

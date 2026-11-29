@@ -13,6 +13,7 @@ Writes benchmarks/<problem>/COMPARISON.md and comparison.png.
 import argparse
 import json
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -61,9 +62,21 @@ def known_sigmas(problem) -> dict:
     return out
 
 
+def _noise_uses_parameters(problem, obs) -> bool:
+    """Whether an observable's noiseFormula is a formula of estimated parameters of the table (Isensee: ``noiseParameter1_pRII_Microscopy * s_pRII_global * rho_pRII_Microscopy``),
+    not a single parameter (Lucarelli: ``sd_Bmp4_nExpID100``, which the score profiles out) and not just the placeholders (Laske: ``13.03 * noiseParameter1_IntNucOffset``)."""
+    formula = str(obs["noiseFormula"]).strip()
+    if formula in problem.parameters.index:
+        return False
+    ids = {i for i in re.findall(r"[A-Za-z_][A-Za-z_0-9]*", formula) if not i.startswith("noiseParameter")}
+    estimated = set(problem.parameters.index[problem.parameters["estimate"] == 1])
+    return bool(ids & estimated)
+
+
 def signal_noise(problem) -> bool:
-    """Whether a noiseFormula contains the signal (Raia: ``sd_abs + sd_rel * y``). Its noise parameters are then fitted with the rest, not profiled out."""
-    return any("__y" in noise_formula_of(o) for _, o in problem.observables.iterrows())
+    """Whether a noiseFormula contains the signal (Raia: ``sd_abs + sd_rel * y``) or estimated parameters other than as the whole formula (Isensee: a product of three). Its
+    noise parameters are then fitted with the rest, not profiled out."""
+    return any("__y" in noise_formula_of(o) or _noise_uses_parameters(problem, o) for _, o in problem.observables.iterrows())
 
 
 def noise_names(problem) -> set:
@@ -243,7 +256,7 @@ def main(argv=None):
         "same footing.",
         "",
         f"PEtab's published parameters score NLL = {base['nll']:.4f} (-log L = {base['neg_log_l']:.4f}; "
-        + ("the noise depends on the signal (an absolute and a relative part, say) with its parameters among the fitted ones, so the NLL is the full per-point Gaussian one: "
+        + ("the noise is a formula of parameters among the fitted ones (and, in some problems, of the signal), so the NLL is the full per-point Gaussian one: "
            f"{base['n_sigmas']} sigmas, median {base['sigma_ml']:.4g}" if base.get("noise_model") == "signal" else
            f"every sigma declared: {base['n_sigmas']} of them, median {base['sigma_ml']:.6g}" if base["n_estimated"] == 0 else
            f"{base['n_estimated']} noise parameter{'s' if base['n_estimated'] > 1 else ''} at ML, "

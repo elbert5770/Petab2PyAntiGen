@@ -73,6 +73,14 @@ def lang_petab():
 
 
 @pytest.fixture(scope="session")
+def isensee_petab():
+    d = BENCHMARK / "problems" / "Isensee_JCB2018" / "v1"
+    if not (d / "problem.yaml").exists():
+        pytest.skip(f"PEtab Isensee_JCB2018 not found at {d} (set PETAB_BENCHMARK_DIR)")
+    return d
+
+
+@pytest.fixture(scope="session")
 def laske_petab():
     d = BENCHMARK / "problems" / "Laske_PLOSComputBiol2019" / "v1"
     if not (d / "problem.yaml").exists():

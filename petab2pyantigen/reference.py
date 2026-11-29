@@ -79,8 +79,9 @@ def _eval(formula: str, ns: dict):
     return eval(formula.replace("^", "**"), {"__builtins__": {}}, {**_MATH_NS, **ns})
 
 
-def _steady_state(r, rtol: float = 1e-10, horizon: float = 1e12) -> float:
-    """Bring the model to its steady state and return the clock's reading there (0 when Newton did it).
+def _steady_state(r, rtol: float = 1e-10, horizon: float = 1e12, newton: bool = True) -> float:
+    """Bring the model to its steady state and return the clock's reading there (0 when Newton did it; None when Newton failed and left RoadRunner's conserved-moiety
+    analysis on, which the caller has to switch off before integrating).
 
     Newton (``r.steadyState()``); where its Jacobian is singular (Raimundez: species that only decay), integration with a growing horizon until
     every rate of change is below ``rtol`` of its state. The integration is NOT restarted at time 0: re-initialising the integrator (reset
@@ -88,9 +89,13 @@ def _steady_state(r, rtol: float = 1e-10, horizon: float = 1e12) -> float:
     simulates from the returned time and subtracts it from the output times."""
     start = np.asarray(r.model.getFloatingSpeciesAmounts(), dtype=float)
     try:
+        if not newton:
+            raise RuntimeError("Newton not tried")
         r.steadyState()
         return 0.0
     except RuntimeError:
+        if r.conservedMoietyAnalysis:                  # Newton left the conserved-moiety analysis on: the caller has to switch it off (see simulate_petab)
+            return None
         r.model.setFloatingSpeciesAmounts(start)       # a failed Newton solve leaves its last iterate in the amounts, which stalls CVODE later
     t_end = 1e3
     while t_end <= horizon:
@@ -191,7 +196,14 @@ def simulate_petab(problem: PetabProblem, parameters: dict[str, float] | None = 
     # amounts set: continuing the integrator that found the steady state can stall CVODE at the step where an input switches on.
     for pre in [c for c in dict.fromkeys(meas["preequilibrationConditionId"]) if isinstance(c, str) and c]:
         start(pre)
-        _steady_state(r)
+        if _steady_state(r) is None:
+            # A failed Newton solve (Isensee: conserved totals make the Jacobian singular) leaves RoadRunner's conserved-moiety analysis on, and then the amounts' order
+            # is not the species ids' (pAC read as PDE) and the rates are those of the independent species only: switch it off (the model is reloaded) and
+            # integrate from the initial state instead.
+            r.conservedMoietyAnalysis = False
+            r.integrator.absolute_tolerance, r.integrator.relative_tolerance, r.integrator.maximum_num_steps = abs_tol, rel_tol, 200000
+            start(pre)
+            _steady_state(r, newton=False)
         amounts = np.asarray(r.model.getFloatingSpeciesAmounts(), dtype=float)
         # a steady state has species at 1e-95 (Newton's solution of a decaying one) and CVODE then cannot take its first step once an input is
         # on: an amount below 1e-20 of the largest is 0
@@ -215,7 +227,23 @@ def simulate_petab(problem: PetabProblem, parameters: dict[str, float] | None = 
         # a variable with a RATE rule (Liu: the whole model is rate rules on parameters, no species) moves with time too
         ruled = [v for v in r.getAssignmentRuleIds() if v not in species]
         ruled += [v for v in r.getRateRuleIds() if v not in species and v not in ruled]
-        res = r.simulate(times=times + offset, selections=["time"] + [s if s in substance_only else f"[{s}]" for s in species] + ruled)
+        selections = ["time"] + [s if s in substance_only else f"[{s}]" for s in species] + ruled
+        # An input that switches at a time of the condition (Isensee: ``Fsk := Fsk_level * piecewise(0, time - Fsk_time < 0, 1)``) is a jump of the rate laws that
+        # CVODE cannot step onto at tight tolerances (CV_TOO_MUCH_WORK a hair before the switch, in 70 of 123 conditions): stop every positive time-valued
+        # condition parameter's time short of it (by 1e-9 of it: the state moves by less than that times its rate) and restart the integrator at it.
+        cond_row = _condition_values(problem, sim, pars)
+        breaks = sorted({float(v) for k, v in cond_row.items() if "time" in str(k).lower() and times[0] + offset < float(v) < times[-1] + offset})
+        edges = [times[0] + offset] + breaks + [times[-1] + offset]
+        pieces = []
+        for j, (lo, hi) in enumerate(zip(edges[:-1], edges[1:])):
+            last = j == len(edges) - 2
+            stop = hi if last else hi - 1e-9 * max(1.0, hi)
+            chunk = np.array([lo] + [float(t) + offset for t in times if lo < t + offset < stop] + [stop])
+            if j:
+                r.model.setTime(lo)
+            piece = r.simulate(times=chunk, selections=selections)
+            pieces.append(piece if last else piece[:-1])                       # the row at ``stop`` is the next chunk's first, at ``hi``
+        res = np.vstack(pieces)
         sim_df = pd.DataFrame(res, columns=["time"] + species + ruled)
         sim_df["time"] -= offset                 # the clock ran on through the pre-equilibration: back to the condition's own time
         glob = {p: r[p] for p in r.model.getGlobalParameterIds()}
