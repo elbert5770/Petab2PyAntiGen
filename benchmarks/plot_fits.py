@@ -50,8 +50,11 @@ def _dense(problem, params: dict, per_unit: float):
     if "preequilibrationConditionId" not in m:               # a problem without pre-equilibration (Smith)
         m["preequilibrationConditionId"] = np.nan
     extra = []
-    for (pre, sim, obs), g in m.groupby(["preequilibrationConditionId", "simulationConditionId", "observableId"],
-                                        dropna=False, sort=False):
+    # a (condition, observable) measured in several series with their own observable parameters (Fiedler: a gel each, with its own scale) is simulated once per series
+    keys = ["preequilibrationConditionId", "simulationConditionId", "observableId"]
+    if "observableParameters" in m and (m.groupby(["simulationConditionId", "observableId"])["observableParameters"].nunique() > 1).any():
+        keys.append("observableParameters")
+    for _key, g in m.groupby(keys, dropna=False, sort=False):
         lo, hi = g["time"].min(), g["time"].max()
         n = int(round((hi - lo) * per_unit)) + 1
         for t in np.linspace(lo, hi, n):
@@ -80,8 +83,15 @@ def panel_keys(problem):
     per_cond = m.groupby(["observableId", "simulationConditionId"])["time"].nunique()
     mixed = any(len({v > 1 for v in g.values}) > 1 for _o, g in per_cond.groupby(level=0))
     if len(pairs) <= 20 and not mixed:
-        return [{"conds": [c], "obs": o, "xmap": None,
-                 "title": o.replace("observable_", "") if len(conds) == 1 else f"{c.replace('model1_', '')}: {o}"} for c, o in pairs]
+        panels = []
+        for c, o in pairs:
+            title = o.replace("observable_", "") if len(conds) == 1 else f"{c.replace('model1_', '')}: {o}"
+            series = list(dict.fromkeys(m[(m["simulationConditionId"] == c) & (m["observableId"] == o)].get("observableParameters", pd.Series(dtype=object)).dropna()))
+            if len(series) > 1:                                  # Fiedler: four gels, each with its own scale, in one condition and readout: a panel each
+                panels += [{"conds": [c], "obs": o, "xmap": None, "series": s_, "title": f"{title} ({str(s_).split('_', 2)[-1]})"} for s_ in series]
+            else:
+                panels.append({"conds": [c], "obs": o, "xmap": None, "title": title})
+        return panels
     out = []
     # one observable measured in several series that differ in their observable parameters (Schwen's four ELISA series, each with its own
     # offset, scale and saturation constant): one panel per series

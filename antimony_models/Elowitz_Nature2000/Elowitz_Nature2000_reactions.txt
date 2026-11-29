@@ -1,0 +1,27 @@
+compartment Cell := V_Cell
+
+substanceOnly species GFP_Cell in Cell
+substanceOnly species GFP_mRNA_Cell in Cell
+substanceOnly species X_mRNA_Cell in Cell
+substanceOnly species X_protein_Cell in Cell
+substanceOnly species Y_mRNA_Cell in Cell
+substanceOnly species Y_protein_Cell in Cell
+substanceOnly species Z_mRNA_Cell in Cell
+substanceOnly species Z_protein_Cell in Cell
+
+X_mRNA_decay : X_mRNA_Cell ->; V_Cell * (X_mRNA_Cell/V_Cell) * ln(2) / tau_mRNA
+Y_mRNA_decay : Y_mRNA_Cell ->; V_Cell * (Y_mRNA_Cell/V_Cell) * ln(2) / tau_mRNA
+Z_mRNA_decay : Z_mRNA_Cell ->; V_Cell * (Z_mRNA_Cell/V_Cell) * ln(2) / tau_mRNA
+GFP_mRNA_decay : GFP_mRNA_Cell ->; V_Cell * (GFP_mRNA_Cell/V_Cell) * ln(2) / tau_mRNA_GFP
+X_translation : -> X_protein_Cell; V_Cell * (X_mRNA_Cell/V_Cell) * eff / tau_mRNA
+Y_translation : -> Y_protein_Cell; V_Cell * (Y_mRNA_Cell/V_Cell) * eff / tau_mRNA
+Z_translation : -> Z_protein_Cell; V_Cell * (Z_mRNA_Cell/V_Cell) * eff / tau_mRNA
+GFP_translation : -> GFP_Cell; V_Cell * (GFP_mRNA_Cell/V_Cell) * eff_GFP / tau_mRNA_GFP
+X_protein_decay : X_protein_Cell ->; V_Cell * (X_protein_Cell/V_Cell) * ln(2) / tau_prot
+Y_protein_decay : Y_protein_Cell ->; V_Cell * (Y_protein_Cell/V_Cell) * ln(2) / tau_prot
+Z_protein_decay : Z_protein_Cell ->; V_Cell * (Z_protein_Cell/V_Cell) * ln(2) / tau_prot
+GFP_decay : GFP_Cell ->; V_Cell * (GFP_Cell/V_Cell) * ln(2) / tau_prot_GFP
+X_transcription : -> X_mRNA_Cell; V_Cell * t_unit * tps_repr - KM^n_Hill * (t_unit * tps_repr - t_unit * tps_active) / (KM^n_Hill + (Z_protein_Cell/V_Cell)^n_Hill)
+Y_transcription : -> Y_mRNA_Cell; V_Cell * t_unit * tps_repr - KM^n_Hill * (t_unit * tps_repr - t_unit * tps_active) / (KM^n_Hill + (X_protein_Cell/V_Cell)^n_Hill)
+Z_transcription : -> Z_mRNA_Cell; V_Cell * t_unit * tps_repr - KM^n_Hill * (t_unit * tps_repr - t_unit * tps_active) / (KM^n_Hill + (Y_protein_Cell/V_Cell)^n_Hill)
+GFP_transcription : -> GFP_Cell; V_Cell * t_unit * tps_repr - KM^n_Hill * (t_unit * tps_repr - t_unit * tps_active) / (KM^n_Hill + (X_protein_Cell/V_Cell)^n_Hill)

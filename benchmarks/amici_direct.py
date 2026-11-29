@@ -82,6 +82,8 @@ ap.add_argument("--seed", type=int, default=1)
 ap.add_argument("--yaml", default=None, help="a variant of the PEtab problem (problem.yaml) to fit instead of the benchmark's")
 ap.add_argument("--out", default=None, help="folder for the result (default benchmarks/<problem>/fits)")
 ap.add_argument("--max-evals", type=int, default=6000, help="evaluation budget (L-BFGS-B maxfun)")
+ap.add_argument("--fail-value", type=float, default=1e10, help="objective given to a point AMICI cannot integrate at any tolerance of --retry (a zero gradient: the line search backs off, as in "
+                "PyAntiGen's engine); 0: raise instead")
 ap.add_argument("--rtol", type=float, default=None, help="solver relative tolerance (default: AMICI's)")
 ap.add_argument("--atol", type=float, default=None, help="solver absolute tolerance (default: AMICI's, 1e-16)")
 ap.add_argument("--fsa-rtol", type=float, default=None, help="relative tolerance of the sensitivities (default: AMICI's; Lang needs it looser than the states')")
@@ -106,6 +108,9 @@ start = jittered_start(spec.x0, spec.bounds if isinstance(spec.bounds, dict) els
 bench = Path(os.environ.get("PETAB_BENCHMARK_DIR", ROOT.parent / "petab-benchmark-problems"))
 YAML = Path(args.yaml) if args.yaml else bench / "problems" / args.problem / "v1" / "problem.yaml"
 prob = petab.Problem.from_yaml(str(YAML))
+# AMICI does not import an observable that has different observable or noise parameters at different time points of one condition (Fiedler: a different gel at each time, so a
+# different scale): PEtab's flattening gives each override its own observable (a no-op for a problem without such rows).
+petab.flatten_timepoint_specific_output_overrides(prob)
 t = time.time()
 model = import_petab_problem(prob, output_dir=os.environ.get("AMICI_OUT", os.path.expanduser(f"~/amici_direct/{args.problem}")),
                              model_name=re.sub(r"\W", "_", args.problem) + "_direct")
@@ -263,10 +268,16 @@ def fun(x):
     r = evaluate(pars)
     calls["t"] += time.time() - t
     calls["n"] += 1
-    if r[SLLH] is None:                      # an integration failed: say which condition (the likelihood is nan then)
+    if r[SLLH] is None:                      # an integration failed (at every tolerance of the retry ladder): say which condition (the likelihood is nan then)
         from amici.sim.sundials.petab.v1 import RDATAS
         bad = [(rd.id, rd.status) for rd in r[RDATAS] if rd.status != 0][:3]
-        raise RuntimeError(f"AMICI could not integrate (status per condition: {bad}); try --rtol/--atol, a looser pair")
+        if not args.fail_value:
+            raise RuntimeError(f"AMICI could not integrate (status per condition: {bad}); try --rtol/--atol, a looser pair")
+        # As PyAntiGen's engine does: a point that cannot be integrated (Elowitz: CVODE cannot take its first step at some trial points of the line search) is a failed evaluation, scored
+        # ``--fail-value`` with a zero gradient, so that L-BFGS-B backs off instead of the whole fit dying.
+        calls["failed"] = calls.get("failed", 0) + 1
+        print(f"RESULT call {calls['n']}: AMICI could not integrate {bad}: scored {args.fail_value:g}", flush=True)
+        return args.fail_value, np.zeros(len(free))
     g = np.array([-r[SLLH][n] * (pars[n] * math.log(10) if is_log[n] else 1.0) for n in free])     # d(-llh)/d x, x = the fitted scale
     nll = -r[LLH]
     if PRIORS:
@@ -284,7 +295,7 @@ res = minimize(fun, x0, jac=True, method="L-BFGS-B", bounds=[(lo[p], hi[p]) for 
                options={"maxiter": 2000, "maxfun": args.max_evals})
 wall = time.time() - t0
 print(f"RESULT success={res.success} msg={res.message}")
-print(f"RESULT integration failures retried at a looser tolerance: {calls['retried']} of {calls['n']} calls")
+print(f"RESULT integration failures retried at a looser tolerance: {calls['retried']} of {calls['n']} calls; scored as failed evaluations: {calls.get('failed', 0)}")
 print(f"RESULT nit={res.nit} nfev={res.nfev} wall={wall:.1f}s  in simulate_petab={calls['t']:.1f}s ({1000 * calls['t'] / calls['n']:.0f} ms/call)")
 print(f"RESULT -llh={res.fun:.4f}  NLL without constant={res.fun - CONST:.4f}")
 

@@ -1,0 +1,1 @@
+fluorescence := log10(background + GFP_Cell * scale)

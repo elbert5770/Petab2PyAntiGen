@@ -1,0 +1,15 @@
+compartment Cyt := V_Cyt
+
+substanceOnly species ERK_Cyt in Cyt
+substanceOnly species MEK_Cyt in Cyt
+substanceOnly species RAF_Cyt in Cyt
+substanceOnly species pERK_Cyt in Cyt
+substanceOnly species pMEK_Cyt in Cyt
+substanceOnly species pRAF_Cyt in Cyt
+
+RAF_activation : RAF_Cyt -> pRAF_Cyt; V_Cyt * K_1 * (RAF_Cyt/V_Cyt) * k1max / (K_1 + (pERK_Cyt/V_Cyt))
+pRAF_deactivation : pRAF_Cyt -> RAF_Cyt; V_Cyt * k2 * (pRAF_Cyt/V_Cyt)
+MEK_activation : MEK_Cyt -> pMEK_Cyt; V_Cyt * K_2 * (MEK_Cyt/V_Cyt) * k3 * (pRAF_Cyt/V_Cyt) / (K_2 + Sorafenib)
+pMEK_deactivation : pMEK_Cyt -> MEK_Cyt; V_Cyt * k4 * (pMEK_Cyt/V_Cyt)
+ERK_activation : ERK_Cyt -> pERK_Cyt; V_Cyt * (ERK_Cyt/V_Cyt) * K_3 * k5 * (pMEK_Cyt/V_Cyt) / (K_3 + UO126)
+pERK_deactivation : pERK_Cyt -> ERK_Cyt; V_Cyt * k6 * (pERK_Cyt/V_Cyt)

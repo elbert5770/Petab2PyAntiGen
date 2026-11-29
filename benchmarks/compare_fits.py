@@ -64,10 +64,13 @@ def known_sigmas(problem) -> dict:
 
 def _noise_uses_parameters(problem, obs) -> bool:
     """Whether an observable's noiseFormula is a formula of estimated parameters of the table (Isensee: ``noiseParameter1_pRII_Microscopy * s_pRII_global * rho_pRII_Microscopy``),
-    not a single parameter (Lucarelli: ``sd_Bmp4_nExpID100``, which the score profiles out) and not just the placeholders (Laske: ``13.03 * noiseParameter1_IntNucOffset``)."""
+    not a single parameter (Lucarelli: ``sd_Bmp4_nExpID100``, which the score profiles out) and not one placeholder (Laske: ``13.03 * noiseParameter1_IntNucOffset``); two or more placeholders
+    (Fiedler: ``noiseParameter1 * noiseParameter2``) are parameters multiplied, estimated together."""
     formula = str(obs["noiseFormula"]).strip()
     if formula in problem.parameters.index:
         return False
+    if len(set(re.findall(r"noiseParameter\d+", formula))) >= 2:          # Fiedler: noiseParameter1 * noiseParameter2, a gel's scale and a sigma, both estimated
+        return True
     ids = {i for i in re.findall(r"[A-Za-z_][A-Za-z_0-9]*", formula) if not i.startswith("noiseParameter")}
     estimated = set(problem.parameters.index[problem.parameters["estimate"] == 1])
     return bool(ids & estimated)

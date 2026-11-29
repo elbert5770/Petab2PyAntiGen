@@ -1,0 +1,7 @@
+Species,InitialCondition,Units,Comment
+RAF_Cyt,RAF_total,,
+pRAF_Cyt,0.0,,
+MEK_Cyt,MEK_total,,
+pMEK_Cyt,0.0,,
+ERK_Cyt,ERK_total,,
+pERK_Cyt,0.0,,

@@ -73,6 +73,22 @@ def lang_petab():
 
 
 @pytest.fixture(scope="session")
+def elowitz_petab():
+    d = BENCHMARK / "problems" / "Elowitz_Nature2000" / "v1"
+    if not (d / "problem.yaml").exists():
+        pytest.skip(f"PEtab Elowitz_Nature2000 not found at {d} (set PETAB_BENCHMARK_DIR)")
+    return d
+
+
+@pytest.fixture(scope="session")
+def fiedler_petab():
+    d = BENCHMARK / "problems" / "Fiedler_BMCSystBiol2016" / "v1"
+    if not (d / "problem.yaml").exists():
+        pytest.skip(f"PEtab Fiedler_BMCSystBiol2016 not found at {d} (set PETAB_BENCHMARK_DIR)")
+    return d
+
+
+@pytest.fixture(scope="session")
 def fujita_petab():
     d = BENCHMARK / "problems" / "Fujita_SciSignal2010" / "v1"
     if not (d / "problem.yaml").exists():

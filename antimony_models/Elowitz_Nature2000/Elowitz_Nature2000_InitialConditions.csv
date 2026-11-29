@@ -1,0 +1,9 @@
+Species,InitialCondition,Units,Comment
+X_protein_Cell,init_X_protein,,
+Y_protein_Cell,init_Y_protein,,
+Z_protein_Cell,init_Z_protein,,
+GFP_Cell,init_GFP,,
+X_mRNA_Cell,init_X_mRNA,,
+Y_mRNA_Cell,init_Y_mRNA,,
+Z_mRNA_Cell,init_Z_mRNA,,
+GFP_mRNA_Cell,init_GFP_mRNA,,
