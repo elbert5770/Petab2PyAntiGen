@@ -1,0 +1,30 @@
+{
+ "problem": "Liu_IFACPapersOnLine2025",
+ "label": "direct_amici_lbfgsb_seed5",
+ "route": "PEtab -> AMICI directly / L-BFGS-B",
+ "backend": "amici",
+ "method": "L-BFGS-B",
+ "sigma": "estimated jointly (PEtab parameters)",
+ "exact_derivatives": true,
+ "seed": 5,
+ "params": {
+  "rho": 1.322756099012102,
+  "kappa": 1124.1485945296258,
+  "psi": 2.818960490631422e-07,
+  "phi": 2414.682747361319,
+  "beta": 1.000000386361704,
+  "alpha": 19.77595633296143,
+  "delta": 0.11857118313693137,
+  "sigma_a": 557.1585291252114,
+  "sigma_b": 0.0004083213523148069
+ },
+ "objective": 632.2846294385579,
+ "success": true,
+ "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+ "nfev": 38,
+ "nit": 33,
+ "wall_s": 1.7,
+ "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+ "python": "3.12.3",
+ "note": "objective = -llh + priors - N/2 ln(2 pi) - N_est/2 (N_est: points of estimated noise parameters); solver rtol 1e-08, atol 1e-10, retry [(1e-06, 1e-08), (1e-05, 1e-07), (0.0001, 1e-06)]"
+}

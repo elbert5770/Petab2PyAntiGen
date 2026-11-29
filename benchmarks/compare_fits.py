@@ -27,12 +27,23 @@ from petab2pyantigen.petab_reader import load_petab                          # n
 from petab2pyantigen.reference import (_eval, _is_number, _transform, log_likelihood, nominal_values, noise_formula_of,   # noqa: E402
                                         placeholders, prior_terms, simulate_petab)
 
+def _model_parameter_ids(problem) -> set:
+    """The parameter ids of the SBML model."""
+    import libsbml
+    doc = libsbml.readSBMLFromFile(str(problem.sbml_path))
+    model = doc.getModel()
+    return {model.getParameter(i).getId() for i in range(model.getNumParameters())}
+
+
 def _noise_ids(problem) -> set:
-    """Every parameter id the measurement table names in ``noiseParameters``."""
+    """Every parameter id the measurement table names in ``noiseParameters``, and ``sigma``: a noise parameter of that name that the table does not list (Zheng:
+    ``noiseFormula = sigma``). Not when the model has a parameter called ``sigma`` of its own (Okuonghae: the rate at which the exposed become infectious), which
+    is then an ordinary parameter: treating it as noise would simulate with its nominal value whatever the fit says."""
     col = problem.measurements.get("noiseParameters")
-    if col is None:
-        return {"sigma"}
-    return {p.strip() for v in col.dropna().unique() for p in str(v).split(";") if p.strip() and not _is_number(p.strip())} | {"sigma"}
+    listed = set() if col is None else {p.strip() for v in col.dropna().unique() for p in str(v).split(";") if p.strip() and not _is_number(p.strip())}
+    # a noiseFormula that is one parameter of the PEtab table (Lucarelli: sd_Bmp4_nExpID100, one per observable)
+    in_formula = {str(f).strip() for f in problem.observables["noiseFormula"] if str(f).strip() in problem.parameters.index} - _model_parameter_ids(problem)
+    return listed | in_formula | ({"sigma"} - _model_parameter_ids(problem))
 
 
 def known_sigmas(problem) -> dict:
@@ -63,7 +74,27 @@ def noise_names(problem) -> set:
     return _noise_ids(problem) - set(known_sigmas(problem)) | ({"sigma"} if "sigma" in _noise_ids(problem) else set())
 
 
-def score(problem, params: dict, bounded: bool = True) -> dict:
+def _noise_multipliers(problem, sims) -> list:
+    """The constant a noiseFormula multiplies its noise parameter by (Laske: ``13.03 * noiseParameter1_IntNucOffset``): the formula with every noise parameter at 1.
+    1 where the formula is the parameter alone or has none."""
+    pars = nominal_values(problem)
+    out = []
+    for _, row in sims.iterrows():
+        obs = problem.observables.loc[row["observableId"]]
+        if "noiseParameter" not in str(obs["noiseFormula"]):
+            out.append(1.0)
+            continue
+        ns = {**pars, **{k: 1.0 for k in placeholders(row, pars, "noise", "noiseParameters")}, "__y": float(row["simulation"])}
+        out.append(float(_eval(noise_formula_of(obs), ns)))
+    return out
+
+
+def carries_noise(problem, params: dict) -> bool:
+    """Whether a fit's parameters include estimated noise parameters (Laske: fitted jointly with the rest): its objective is then PEtab's full likelihood."""
+    return bool((noise_names(problem) - {"sigma"}) & set(params))
+
+
+def score(problem, params: dict, bounded: bool = True, joint: bool = False) -> dict:
     """PEtab reference objective at ``params``: SSE, ML sigma, NLL in the engine's convention and as -log L.
 
     Measurements that share a noise parameter share a sigma, taken at its maximum-likelihood value (Zheng: one for all 60
@@ -77,10 +108,14 @@ def score(problem, params: dict, bounded: bool = True) -> dict:
     """
     if signal_noise(problem):
         return _score_signal_noise(problem, params)
+    if joint:                                   # the fit carries its noise parameters (see carries_noise): PEtab's full likelihood, estimated jointly
+        return _score_signal_noise(problem, params, noise_kind="joint")
     noise = noise_names(problem)
     known = known_sigmas(problem)
     sims = simulate_petab(problem, {k: v for k, v in params.items() if k not in noise})
-    key = sims["noiseParameters"].astype(str) if "noiseParameters" in sims else pd.Series("sigma", index=sims.index)
+    # a measurement table without noiseParameters: the noise is in the observable's noiseFormula, a parameter (shared by the observable's rows) or a number
+    key = (sims["noiseParameters"].astype(str) if "noiseParameters" in sims
+           else sims["observableId"].map(lambda o: str(problem.observables.loc[o, "noiseFormula"]).strip()))
     # a number in the noiseParameters column (SalazarCavazos: 0.67, 0.69, ...) is a sigma declared for that measurement alone
     for idx, v in key.items():
         if v != "nan" and _is_number(v):
@@ -93,7 +128,9 @@ def score(problem, params: dict, bounded: bool = True) -> dict:
             known[f"constant={float(formula)}"] = float(formula)
     # observables measured on a log scale (Schwen: log10) are compared there: residuals of the transformed values
     kind = sims["observableId"].map(lambda o: str(problem.observables.loc[o].get("observableTransformation", "lin")))
-    sims = sims.assign(res=[_transform(m, k) - _transform(y, k) for m, y, k in zip(sims["measurement"], sims["simulation"], kind)],
+    mult = np.array(_noise_multipliers(problem, sims))                          # sigma_i = mult_i * (the noise parameter): residuals in units of mult_i
+    sims = sims.assign(res=[(_transform(m, k) - _transform(y, k)) / c for m, y, k, c in zip(sims["measurement"], sims["simulation"], kind, mult)],
+                       ln_mult=np.log(mult),
                        jac=[(math.log(m) if k == "log" else math.log(m * math.log(10)) if k == "log10" else 0.0)
                             for m, k in zip(sims["measurement"], kind)])
     table = problem.parameters
@@ -103,7 +140,7 @@ def score(problem, params: dict, bounded: bool = True) -> dict:
         n = len(rows)
         if g in known:                          # declared sigma: the plain Gaussian term, n ln(sigma) + SSE / (2 sigma^2)
             sg = known[g]
-            nll += n * math.log(sg) + sse / (2 * sg * sg)
+            nll += n * math.log(sg) + sse / (2 * sg * sg) + float(rows["ln_mult"].sum())
             sigmas.append(sg)
         else:                                   # estimated: profiled out, (n/2) ln(SSE/n), unless PEtab's bounds on it bind
             sg = math.sqrt(sse / n)
@@ -111,9 +148,9 @@ def score(problem, params: dict, bounded: bool = True) -> dict:
             if bounded and not lo <= sg <= hi:  # the optimum is outside the box PEtab allows: sigma sits on the bound
                 sg = min(max(sg, lo), hi)
                 clipped.append(g)
-                nll += n * math.log(sg) + sse / (2 * sg * sg) - 0.5 * n
+                nll += n * math.log(sg) + sse / (2 * sg * sg) - 0.5 * n + float(rows["ln_mult"].sum())
             else:
-                nll += 0.5 * n * math.log(sse / n)
+                nll += 0.5 * n * math.log(sse / n) + float(rows["ln_mult"].sum())
             sigmas.append(sg)
         sse_total += sse
     prior_nll, prior_const = prior_terms(problem, params)
@@ -122,10 +159,12 @@ def score(problem, params: dict, bounded: bool = True) -> dict:
     return {"sse": sse_total, "sigma_ml": sigmas[0] if len(sigmas) == 1 else float(np.median(sigmas)), "n_sigmas": len(sigmas),
             "nll": nll, "sigma_at_bound": clipped, "prior_nll": prior_nll, "n_estimated": sum(g not in known for g in sims.groupby(key).groups),
             "neg_log_l": nll + 0.5 * n_all * math.log(2 * math.pi) + float(sims["jac"].sum()) + prior_const
-            + 0.5 * sum(len(r) for g, r in sims.groupby(key) if g not in known and g not in clipped)}
+            + 0.5 * sum(len(r) for g, r in sims.groupby(key) if g not in known and g not in clipped),
+            # what profiling a sigma leaves out of the NLL: a fit that carries its sigmas (noise_model "joint") has the full likelihood, n_g/2 more per estimated group
+            "profile_const": 0.5 * sum(len(r) for g, r in sims.groupby(key) if g not in known and g not in clipped)}
 
 
-def _score_signal_noise(problem, params: dict) -> dict:
+def _score_signal_noise(problem, params: dict, noise_kind: str = "signal") -> dict:
     """The score when the noise is a formula of the signal and of estimated parameters: PEtab's own log-likelihood at ``params`` (noise parameters
     included), no profiling. ``nll`` is -log L less the Gaussian constant ``N/2 ln 2 pi`` and the log-transform Jacobian, as for the other problems."""
     sims = simulate_petab(problem, params)
@@ -139,7 +178,7 @@ def _score_signal_noise(problem, params: dict) -> dict:
                        for _, row in sims.iterrows()])
     n = len(sims)
     return {"sse": float(((sims["measurement"] - sims["simulation"]) ** 2).sum()), "sigma_ml": float(np.median(sigmas)), "n_sigmas": n,
-            "nll": -llh - 0.5 * n * math.log(2 * math.pi) - jac + prior_nll, "sigma_at_bound": [], "prior_nll": prior_nll, "n_estimated": 0, "noise_model": "signal",
+            "nll": -llh - 0.5 * n * math.log(2 * math.pi) - jac + prior_nll, "sigma_at_bound": [], "prior_nll": prior_nll, "n_estimated": 0, "noise_model": noise_kind, "profile_const": 0.0,
             "neg_log_l": -llh + prior_nll + prior_const}
 
 
@@ -156,8 +195,8 @@ def deriv_note(r: dict) -> str:
 
 def parameter_agreement(fit: dict, nominal: dict, noise: set, linear: frozenset = frozenset()) -> dict:
     """How far, in decades, the fitted parameters are from PEtab's published values (noise parameters excluded; so are those PEtab keeps on a
-    linear scale, which can be zero or negative and have no decades)."""
-    names = [k for k in fit["params"] if k not in noise and k not in linear and k in nominal]
+    linear scale, which can be zero or negative and have no decades, and any parameter that is zero on either side)."""
+    names = [k for k in fit["params"] if k not in noise and k not in linear and k in nominal and fit["params"][k] > 0 and nominal[k] > 0]
     d = np.array([abs(math.log10(fit["params"][k]) - math.log10(nominal[k])) for k in names])
     return {"median": float(np.median(d)), "max": float(d.max()), "n_over_0p1": int((d > 0.1).sum()), "n": len(names)}
 
@@ -183,11 +222,13 @@ def main(argv=None):
     rows = []
     for f in fits:
         try:
-            sc = score(problem, f["params"])
+            sc = score(problem, f["params"], joint=carries_noise(problem, f["params"]))
         except RuntimeError:                      # the reference solver cannot integrate this parameter vector (stiff corner of the box)
             sc = {"sse": math.nan, "sigma_ml": math.nan, "n_sigmas": base["n_sigmas"], "nll": math.nan, "neg_log_l": math.nan}
         ag = parameter_agreement(f, nominal, noise, linear)
-        rows.append({**f, **sc, "d_nll": sc["nll"] - base["nll"], **{f"ag_{k}": v for k, v in ag.items()},
+        # a fit that carries its noise parameters has the full likelihood: the published point is put on that footing (its sigmas at their ML values)
+        reference_nll = base["nll"] + (base.get("profile_const", 0.0) if sc.get("noise_model") == "joint" else 0.0)
+        rows.append({**f, **sc, "d_nll": sc["nll"] - reference_nll, **{f"ag_{k}": v for k, v in ag.items()},
                      "s_per_eval": f["wall_s"] / max(f["nfev"] or 1, 1)})
     rows.sort(key=lambda r: (r.get("seed", 1), r["wall_s"]))
 
@@ -202,7 +243,7 @@ def main(argv=None):
         "same footing.",
         "",
         f"PEtab's published parameters score NLL = {base['nll']:.4f} (-log L = {base['neg_log_l']:.4f}; "
-        + ("the noise is sd_abs + sd_rel * y with its parameters among the fitted ones, so the NLL is the full per-point Gaussian one: "
+        + ("the noise depends on the signal (an absolute and a relative part, say) with its parameters among the fitted ones, so the NLL is the full per-point Gaussian one: "
            f"{base['n_sigmas']} sigmas, median {base['sigma_ml']:.4g}" if base.get("noise_model") == "signal" else
            f"every sigma declared: {base['n_sigmas']} of them, median {base['sigma_ml']:.6g}" if base["n_estimated"] == 0 else
            f"{base['n_estimated']} noise parameter{'s' if base['n_estimated'] > 1 else ''} at ML, "

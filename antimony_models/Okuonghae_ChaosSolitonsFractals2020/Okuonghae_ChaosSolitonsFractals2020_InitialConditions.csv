@@ -1,0 +1,9 @@
+Species,InitialCondition,Units,Comment
+susceptible_Lagos,14367982.0,,
+exposed_Lagos,exposed_start,,
+asymptomatic_Lagos,asymptomatic_start,,
+symptomatic_Lagos,symptomatic_start,,
+detected_Lagos,1.0,,
+recovered_Lagos,0.0,,
+deceased_Lagos,0.0,,
+detected_cumulative_Lagos,1.0,,

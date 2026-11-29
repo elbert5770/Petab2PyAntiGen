@@ -1,0 +1,8 @@
+Species,InitialCondition,Units,Comment
+U_Tumor,kappa / (1 + (kappa / U_ref - 1) * exp(-rho)),,
+Virus_Tumor,u_2,,
+I_1_Tumor,0.0,,
+I_2_Tumor,0.0,,
+I_3_Tumor,0.0,,
+I_4_Tumor,0.0,,
+I_5_Tumor,0.0,,

@@ -1,0 +1,16 @@
+Parameter,Value,Units,Comment
+V_Lagos,1.0,,volume of compartment Lagos
+transmission_rate_effective,0.4236,,
+gamma_a,0.13978,,
+gamma_0,0.13978,,
+gamma_i,0.06666667,,
+psi,0.0135,,
+theta,2e-12,,
+d_0,0.015,,
+d_D,0.015,,
+sigma,0.1923077,,
+nu,0.5,,
+alpha,0.5,,
+exposed_start,441.0,,
+asymptomatic_start,188.0,,
+symptomatic_start,212.0,,

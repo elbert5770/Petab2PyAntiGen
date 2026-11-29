@@ -1,0 +1,2 @@
+tumor_num := U_Tumor + I_1_Tumor + I_2_Tumor + I_3_Tumor + I_4_Tumor + I_5_Tumor
+sigma_tumor_num := sqrt(sigma_a^2 + (sigma_b * tumor_num)^2)

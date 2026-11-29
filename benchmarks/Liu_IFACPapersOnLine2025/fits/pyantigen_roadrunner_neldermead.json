@@ -1,0 +1,33 @@
+{
+ "problem": "Liu_IFACPapersOnLine2025",
+ "label": "pyantigen_roadrunner_neldermead",
+ "route": "PyAntiGen / roadrunner / Nelder-Mead",
+ "spec": "OPTIMIZATION_Liu",
+ "backend": "roadrunner",
+ "method": "Nelder-Mead",
+ "sigma": "fitted with the model",
+ "exact_derivatives": true,
+ "observables": "column",
+ "derivatives": "chain rule, exact",
+ "seed": 1,
+ "note": "",
+ "params": {
+  "rho": 1.3702840919320425,
+  "kappa": 1138.824913374005,
+  "psi": 3.6460737729211024e-09,
+  "phi": 2.823843579275584,
+  "beta": 1.0000892282073335,
+  "alpha": 2.835002206925413,
+  "delta": 0.5276423421519482,
+  "sigma_a": 166.30859572991153,
+  "sigma_b": 0.3594740847784277
+ },
+ "objective": 631.4655706453227,
+ "success": true,
+ "message": "Optimization terminated successfully.",
+ "nfev": 1012,
+ "nit": 691,
+ "wall_s": 7.9,
+ "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+ "python": "3.12.3"
+}

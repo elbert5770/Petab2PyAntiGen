@@ -1,0 +1,4 @@
+condition,V_ex,k_syn_P
+virus_infection,50,64800
+virus_infection_2,1,64800
+virus_infection_3,50,0

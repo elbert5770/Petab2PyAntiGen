@@ -2,7 +2,7 @@
 
 Every route starts from the same perturbed point (seed 1: each parameter x 10**U(-0.3, 0.3), inside its bounds; a route listed with another seed starts from that seed's point, the same for every route with that seed) and fits the problem's parameters on a log10 scale. Each fitted parameter vector is then **re-scored with one objective, PEtab's own** (SBML + tables, RoadRunner, each noise parameter at its ML value), so the routes are compared on the same footing.
 
-PEtab's published parameters score NLL = 157.7074 (-log L = 346.0898; the noise is sd_abs + sd_rel * y with its parameters among the fitted ones, so the NLL is the full per-point Gaussian one: 205 sigmas, median 0.62). NLL is in the engine's convention, `(n/2) ln(SSE/n)` for each estimated noise group and `n ln(sigma) + SSE/(2 sigma^2)` for a declared sigma; -log L adds N/2 ln 2 pi, and N_est/2 for the points of the estimated groups.
+PEtab's published parameters score NLL = 157.7074 (-log L = 346.0898; the noise depends on the signal (an absolute and a relative part, say) with its parameters among the fitted ones, so the NLL is the full per-point Gaussian one: 205 sigmas, median 0.62). NLL is in the engine's convention, `(n/2) ln(SSE/n)` for each estimated noise group and `n ln(sigma) + SSE/(2 sigma^2)` for a declared sigma; -log L adds N/2 ln 2 pi, and N_est/2 for the points of the estimated groups.
 
 | route | start | sigma | converged | evals | wall s | s/eval | NLL (PEtab reference) | vs PEtab's | median / max shift in decades | > 0.1 decade |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- | ---: |

@@ -1,0 +1,89 @@
+compartment Cell := V_Cell
+
+substanceOnly species B_att_Hi_Cell in Cell
+substanceOnly species B_att_Lo_Cell in Cell
+substanceOnly species Cp_Cell in Cell
+substanceOnly species P_B1_Cell in Cell
+substanceOnly species P_B2_Cell in Cell
+substanceOnly species P_HA_Cell in Cell
+substanceOnly species P_M1_Cell in Cell
+substanceOnly species P_M2_Cell in Cell
+substanceOnly species P_NA_Cell in Cell
+substanceOnly species P_NEP_Cell in Cell
+substanceOnly species P_NP_Cell in Cell
+substanceOnly species P_PA_Cell in Cell
+substanceOnly species P_RdRp_Cell in Cell
+substanceOnly species R_C_Cell in Cell
+substanceOnly species R_C_RdRp_Cell in Cell
+substanceOnly species R_M1_Cell in Cell
+substanceOnly species R_M2_Cell in Cell
+substanceOnly species R_M3_Cell in Cell
+substanceOnly species R_M4_Cell in Cell
+substanceOnly species R_M5_Cell in Cell
+substanceOnly species R_M6_Cell in Cell
+substanceOnly species R_M7_Cell in Cell
+substanceOnly species R_M8_Cell in Cell
+substanceOnly species R_V_Cell in Cell
+substanceOnly species R_V_RdRp_Cell in Cell
+substanceOnly species V_att_Hi_Cell in Cell
+substanceOnly species V_att_Lo_Cell in Cell
+substanceOnly species V_end_Cell in Cell
+substanceOnly species V_ex_Cell in Cell
+substanceOnly species V_rel_Cell in Cell
+substanceOnly species Vp_cyt_Cell in Cell
+substanceOnly species Vp_cyt_M1_Cell in Cell
+substanceOnly species Vp_nuc_Cell in Cell
+substanceOnly species Vp_nuc_M1_Cell in Cell
+
+V_ex_attachment_Hi : V_ex_Cell + B_att_Hi_Cell -> V_att_Hi_Cell; k_att_Hi * (V_ex_Cell/V_Cell) * (B_att_Hi_Cell/V_Cell)
+V_att_Hi_dissociation : V_att_Hi_Cell -> V_ex_Cell + B_att_Hi_Cell; k_dis_Hi * (V_att_Hi_Cell/V_Cell)
+V_att_Hi_endocytosis : V_att_Hi_Cell -> V_end_Cell + B_att_Hi_Cell; k_end * (V_att_Hi_Cell/V_Cell)
+V_ex_attachment_Lo : V_ex_Cell + B_att_Lo_Cell -> V_att_Lo_Cell; k_att_Lo * (V_ex_Cell/V_Cell) * (B_att_Lo_Cell/V_Cell)
+V_att_Lo_dissociation : V_att_Lo_Cell -> V_ex_Cell + B_att_Lo_Cell; k_dis_Lo * (V_att_Lo_Cell/V_Cell)
+V_att_Lo_endocytosis : V_att_Lo_Cell -> V_end_Cell + B_att_Lo_Cell; k_end * (V_att_Lo_Cell/V_Cell)
+V_end_degradation : V_end_Cell ->; k_deg_end * (V_end_Cell/V_Cell)
+V_end_fusion : V_end_Cell -> 8 Vp_cyt_Cell; k_fus * (V_end_Cell/V_Cell)
+Vp_cyt_import : Vp_cyt_Cell -> Vp_nuc_Cell; k_imp * (Vp_cyt_Cell/V_Cell)
+R_C_synthesis : Vp_nuc_Cell -> Vp_nuc_Cell + R_C_Cell; k_syn_R_C * (Vp_nuc_Cell/V_Cell)
+R_C_degradation : R_C_Cell ->; k_deg_R * (R_C_Cell/V_Cell)
+R_C_binding_of_RdRp : R_C_Cell + P_RdRp_Cell -> R_C_RdRp_Cell; k_bind_RdRp * (R_C_Cell/V_Cell) * (P_RdRp_Cell/V_Cell)
+R_C_RdRp_degradation : R_C_RdRp_Cell ->; k_deg_R_RdRp * (R_C_RdRp_Cell/V_Cell)
+Cp_synthesis_from_R_C : R_C_RdRp_Cell + 71 P_NP_Cell -> Cp_Cell; k_bind_NP * (R_C_RdRp_Cell/V_Cell) * (P_NP_Cell/V_Cell)
+Cp_degradation_after_R_C : Cp_Cell ->; k_deg_Rnp * (Cp_Cell/V_Cell)
+R_V_synthesis : Cp_Cell -> Cp_Cell + R_V_Cell; k_syn_R_V * (Cp_Cell/V_Cell)
+R_V_degradation : R_V_Cell ->; k_deg_R * (R_V_Cell/V_Cell)
+R_V_binding_of_RdRp : R_V_Cell + P_RdRp_Cell -> R_V_RdRp_Cell; k_bind_RdRp * (R_V_Cell/V_Cell) * (P_RdRp_Cell/V_Cell)
+R_V_RdRp_degradation : R_V_RdRp_Cell ->; k_deg_R_RdRp * (R_V_RdRp_Cell/V_Cell)
+Vp_nuc_synthesis_from_R_V : R_V_RdRp_Cell + 71 P_NP_Cell -> Vp_nuc_Cell; k_bind_NP * (R_V_RdRp_Cell/V_Cell) * (P_NP_Cell/V_Cell)
+Vp_nuc_degradation_after_R_V : Vp_nuc_Cell ->; k_deg_Rnp * (Vp_nuc_Cell/V_Cell)
+R_M1_synthesis : Vp_nuc_Cell -> Vp_nuc_Cell + R_M1_Cell; k_syn_R_M1_rel * (Vp_nuc_Cell/V_Cell)
+R_M1_degradation : R_M1_Cell ->; k_deg_R_M * (R_M1_Cell/V_Cell)
+R_M2_synthesis : Vp_nuc_Cell -> Vp_nuc_Cell + R_M2_Cell; k_syn_R_M2_rel * (Vp_nuc_Cell/V_Cell)
+R_M2_degradation : R_M2_Cell ->; k_deg_R_M * (R_M2_Cell/V_Cell)
+R_M3_synthesis : Vp_nuc_Cell -> Vp_nuc_Cell + R_M3_Cell; k_syn_R_M3_rel * (Vp_nuc_Cell/V_Cell)
+R_M3_degradation : R_M3_Cell ->; k_deg_R_M * (R_M3_Cell/V_Cell)
+R_M4_synthesis : Vp_nuc_Cell -> Vp_nuc_Cell + R_M4_Cell; k_syn_R_M4_rel * (Vp_nuc_Cell/V_Cell)
+R_M4_degradation : R_M4_Cell ->; k_deg_R_M * (R_M4_Cell/V_Cell)
+R_M5_synthesis : Vp_nuc_Cell -> Vp_nuc_Cell + R_M5_Cell; k_syn_R_M5_rel * (Vp_nuc_Cell/V_Cell)
+R_M5_degradation : R_M5_Cell ->; k_deg_R_M * (R_M5_Cell/V_Cell)
+R_M6_synthesis : Vp_nuc_Cell -> Vp_nuc_Cell + R_M6_Cell; k_syn_R_M6_rel * (Vp_nuc_Cell/V_Cell)
+R_M6_degradation : R_M6_Cell ->; k_deg_R_M * (R_M6_Cell/V_Cell)
+R_M7_synthesis : Vp_nuc_Cell -> Vp_nuc_Cell + R_M7_Cell; k_syn_R_M7_rel * (Vp_nuc_Cell/V_Cell)
+R_M7_degradation : R_M7_Cell ->; k_deg_R_M * (R_M7_Cell/V_Cell)
+R_M8_synthesis : Vp_nuc_Cell -> Vp_nuc_Cell + R_M8_Cell; k_syn_R_M8_rel * (Vp_nuc_Cell/V_Cell)
+R_M8_degradation : R_M8_Cell ->; k_deg_R_M * (R_M8_Cell/V_Cell)
+P_B1_synthesis : R_M2_Cell -> R_M2_Cell + P_B1_Cell; k_syn_P_rel * (R_M2_Cell/V_Cell)
+P_B2_synthesis : R_M1_Cell -> R_M1_Cell + P_B2_Cell; k_syn_P_rel * (R_M1_Cell/V_Cell)
+P_PA_synthesis : R_M3_Cell -> R_M3_Cell + P_PA_Cell; k_syn_P_rel * (R_M3_Cell/V_Cell)
+P_HA_synthesis : R_M4_Cell -> R_M4_Cell + P_HA_Cell; k_syn_P_rel * (R_M4_Cell/V_Cell)
+P_NP_synthesis : R_M5_Cell -> R_M5_Cell + P_NP_Cell; k_syn_P_rel * (R_M5_Cell/V_Cell)
+P_NA_synthesis : R_M6_Cell -> R_M6_Cell + P_NA_Cell; k_syn_P_rel * (R_M6_Cell/V_Cell)
+P_M1_synthesis : R_M7_Cell -> R_M7_Cell + P_M1_Cell; k_syn_P_rel * (1 - F_Spl7) * (R_M7_Cell/V_Cell)
+P_M2_synthesis : R_M7_Cell -> R_M7_Cell + P_M2_Cell; k_syn_P_rel * F_Spl7 * (R_M7_Cell/V_Cell)
+P_NEP_synthesis : R_M8_Cell -> R_M8_Cell + P_NEP_Cell; k_syn_P_rel * F_Spl8 * (R_M8_Cell/V_Cell)
+P_RdRp_complex_formation : P_B1_Cell + P_B2_Cell + P_PA_Cell -> P_RdRp_Cell; k_RdRp * (P_B1_Cell/V_Cell) * (P_B2_Cell/V_Cell) * (P_PA_Cell/V_Cell)
+Vp_nuc_binding_of_P_M1 : Vp_nuc_Cell + 8.5 P_M1_Cell -> Vp_nuc_M1_Cell; k_bind_M1 * (Vp_nuc_Cell/V_Cell) * (P_M1_Cell/V_Cell)
+Vp_nuc_M1_export : Vp_nuc_M1_Cell + P_NEP_Cell -> Vp_cyt_M1_Cell; k_exp_Vp_nuc_M1 * (Vp_nuc_M1_Cell/V_Cell) * (P_NEP_Cell/V_Cell)
+Vp_nuc_M1_degradation : Vp_nuc_M1_Cell ->; k_deg_Rnp * (Vp_nuc_M1_Cell/V_Cell)
+Vp_cyt_M1_degradation : Vp_cyt_M1_Cell ->; k_deg_Rnp * (Vp_cyt_M1_Cell/V_Cell)
+Vp_cyt_M1_virion_release : 8 Vp_cyt_M1_Cell + 37 P_RdRp_Cell + 500 P_HA_Cell + 433 P_NP_Cell + 100 P_NA_Cell + 2932 P_M1_Cell + 40 P_M2_Cell + 157 P_NEP_Cell -> V_rel_Cell; k_rel * (Vp_cyt_M1_Cell/V_Cell) * (P_RdRp_Cell/V_Cell) * (P_HA_Cell/V_Cell) * (P_NP_Cell/V_Cell) * (P_NA_Cell/V_Cell) * (P_M1_Cell/V_Cell) * (P_M2_Cell/V_Cell) * (P_NEP_Cell/V_Cell) / (((P_RdRp_Cell/V_Cell) + KmB) * ((P_HA_Cell/V_Cell) + KmC) * ((P_NP_Cell/V_Cell) + KmD) * ((P_NA_Cell/V_Cell) + KmE) * ((P_M1_Cell/V_Cell) + KmF) * ((P_M2_Cell/V_Cell) + KmG) * ((P_NEP_Cell/V_Cell) + KmH))

@@ -1,0 +1,792 @@
+compartment Cyt := V_Cyt
+compartment Nuc := V_Nuc
+compartment Num := V_Num
+
+substanceOnly species APCp_Cdc20_Cyt in Cyt
+substanceOnly species APCp_Cdc20_Nuc in Nuc
+substanceOnly species APCp_Cdh1_Cyt in Cyt
+substanceOnly species APCp_Cdh1_Nuc in Nuc
+substanceOnly species APCp_Cyt in Cyt
+substanceOnly species APCp_Emi1_Cdh1_Cyt in Cyt
+substanceOnly species APCp_Emi1_Cdh1_Nuc in Nuc
+substanceOnly species APCp_Nuc in Nuc
+substanceOnly species APCu_Cdh1_Cyt in Cyt
+substanceOnly species APCu_Cdh1_Nuc in Nuc
+substanceOnly species APCu_Cyt in Cyt
+substanceOnly species APCu_Emi1_Cdh1_Cyt in Cyt
+substanceOnly species APCu_Emi1_Cdh1_Nuc in Nuc
+substanceOnly species APCu_Nuc in Nuc
+substanceOnly species B55_Cyt in Cyt
+substanceOnly species B55_Nuc in Nuc
+substanceOnly species Cdc20_Cyt in Cyt
+substanceOnly species Cdc20_Nuc in Nuc
+substanceOnly species Cdc25p_Cyt in Cyt
+substanceOnly species Cdc25p_Nuc in Nuc
+substanceOnly species Cdc25u_Cyt in Cyt
+substanceOnly species Cdc25u_Nuc in Nuc
+substanceOnly species Cdh1p_Cyt in Cyt
+substanceOnly species Cdh1p_Nuc in Nuc
+substanceOnly species Cdh1u_Cyt in Cyt
+substanceOnly species Cdh1u_Nuc in Nuc
+substanceOnly species CycA_Cyt in Cyt
+substanceOnly species CycA_Nuc in Nuc
+substanceOnly species CycA_p21u_Cyt in Cyt
+substanceOnly species CycA_p21u_Nuc in Nuc
+substanceOnly species CycA_p27p_Cyt in Cyt
+substanceOnly species CycA_p27p_Nuc in Nuc
+substanceOnly species CycA_p27u_Cyt in Cyt
+substanceOnly species CycA_p27u_Nuc in Nuc
+substanceOnly species CycBp_Cyt in Cyt
+substanceOnly species CycBp_Nuc in Nuc
+substanceOnly species CycBp_p21u_Cyt in Cyt
+substanceOnly species CycBp_p21u_Nuc in Nuc
+substanceOnly species CycBu_Cyt in Cyt
+substanceOnly species CycBu_Nuc in Nuc
+substanceOnly species CycBu_p21u_Cyt in Cyt
+substanceOnly species CycBu_p21u_Nuc in Nuc
+substanceOnly species CycD_Cyt in Cyt
+substanceOnly species CycD_Nuc in Nuc
+substanceOnly species CycE_Cyt in Cyt
+substanceOnly species CycE_Nuc in Nuc
+substanceOnly species CycE_p21u_Cyt in Cyt
+substanceOnly species CycE_p21u_Nuc in Nuc
+substanceOnly species CycE_p27p_Cyt in Cyt
+substanceOnly species CycE_p27p_Nuc in Nuc
+substanceOnly species CycE_p27u_Cyt in Cyt
+substanceOnly species CycE_p27u_Nuc in Nuc
+substanceOnly species E2Fp_Cyt in Cyt
+substanceOnly species E2Fp_Nuc in Nuc
+substanceOnly species E2Fp_Rbu_Cyt in Cyt
+substanceOnly species E2Fp_Rbu_Nuc in Nuc
+substanceOnly species E2Fu_Cyt in Cyt
+substanceOnly species E2Fu_Nuc in Nuc
+substanceOnly species E2Fu_Rbu_Cyt in Cyt
+substanceOnly species E2Fu_Rbu_Nuc in Nuc
+substanceOnly species Emi1p_Cyt in Cyt
+substanceOnly species Emi1p_Nuc in Nuc
+substanceOnly species Emi1u_Cyt in Cyt
+substanceOnly species Emi1u_Nuc in Nuc
+substanceOnly species Ensap_B55_Cyt in Cyt
+substanceOnly species Ensap_B55_Nuc in Nuc
+substanceOnly species Ensap_Cyt in Cyt
+substanceOnly species Ensap_Nuc in Nuc
+substanceOnly species Ensau_Cyt in Cyt
+substanceOnly species Ensau_Nuc in Nuc
+substanceOnly species FoxM1p_Cyt in Cyt
+substanceOnly species FoxM1p_Nuc in Nuc
+substanceOnly species FoxM1u_Cyt in Cyt
+substanceOnly species FoxM1u_Nuc in Nuc
+substanceOnly species FoxO_Cyt in Cyt
+substanceOnly species FoxO_Nuc in Nuc
+substanceOnly species Gwlp_Cyt in Cyt
+substanceOnly species Gwlp_Nuc in Nuc
+substanceOnly species Gwlu_Cyt in Cyt
+substanceOnly species Gwlu_Nuc in Nuc
+substanceOnly species NUP_Num in Num
+substanceOnly species PromA_E2Fp_Nuc in Nuc
+substanceOnly species PromA_E2Fu_Nuc in Nuc
+substanceOnly species PromA_Nuc in Nuc
+substanceOnly species PromB_FoxM1p_Nuc in Nuc
+substanceOnly species PromB_Nuc in Nuc
+substanceOnly species PromC20_FoxM1p_Nuc in Nuc
+substanceOnly species PromC20_Nuc in Nuc
+substanceOnly species PromE2F_E2Fp_Nuc in Nuc
+substanceOnly species PromE2F_E2Fu_Nuc in Nuc
+substanceOnly species PromE2F_Nuc in Nuc
+substanceOnly species PromE_E2Fp_Nuc in Nuc
+substanceOnly species PromE_E2Fu_Nuc in Nuc
+substanceOnly species PromE_Nuc in Nuc
+substanceOnly species PromEmi1_E2Fp_Nuc in Nuc
+substanceOnly species PromEmi1_E2Fu_Nuc in Nuc
+substanceOnly species PromEmi1_Nuc in Nuc
+substanceOnly species PromFoxM1_E2Fp_Nuc in Nuc
+substanceOnly species PromFoxM1_E2Fu_Nuc in Nuc
+substanceOnly species PromFoxM1_Nuc in Nuc
+substanceOnly species Promp21_Nuc in Nuc
+substanceOnly species Promp21_p53_Nuc in Nuc
+substanceOnly species Promp27_FoxO_Nuc in Nuc
+substanceOnly species Promp27_Nuc in Nuc
+substanceOnly species Rbp_Cyt in Cyt
+substanceOnly species Rbp_Nuc in Nuc
+substanceOnly species Rbu_Cyt in Cyt
+substanceOnly species Rbu_Nuc in Nuc
+substanceOnly species Skp2_Cyt in Cyt
+substanceOnly species Skp2_Nuc in Nuc
+substanceOnly species Wee1p_Cyt in Cyt
+substanceOnly species Wee1p_Nuc in Nuc
+substanceOnly species Wee1u_Cyt in Cyt
+substanceOnly species Wee1u_Nuc in Nuc
+substanceOnly species p21p_Cyt in Cyt
+substanceOnly species p21p_Nuc in Nuc
+substanceOnly species p21u_Cyt in Cyt
+substanceOnly species p21u_Nuc in Nuc
+substanceOnly species p27p_Cyt in Cyt
+substanceOnly species p27p_Nuc in Nuc
+substanceOnly species p27u_Cyt in Cyt
+substanceOnly species p27u_Nuc in Nuc
+substanceOnly species p53_Cyt in Cyt
+substanceOnly species p53_Nuc in Nuc
+
+kDeE2f1_0_Cyt : E2Fu_Cyt ->; kDeE2f1 * (E2Fu_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDeE2f1_1_Cyt : E2Fp_Cyt ->; kDeE2f1 * (E2Fp_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDeE2f1_2_Cyt : E2Fu_Rbu_Cyt -> Rbu_Cyt; kDeE2f1 * (E2Fu_Rbu_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDeE2f1_3_Cyt : E2Fp_Rbu_Cyt -> Rbu_Cyt; kDeE2f1 * (E2Fp_Rbu_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kPhRbD_0_Cyt : CycD_Cyt + E2Fu_Rbu_Cyt -> CycD_Cyt + E2Fu_Cyt + Rbp_Cyt; kPhRbD * (CycD_Cyt/V_Cyt) * (E2Fu_Rbu_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhRbD_1_Cyt : CycD_Cyt + E2Fp_Rbu_Cyt -> CycD_Cyt + E2Fp_Cyt + Rbp_Cyt; kPhRbD * (CycD_Cyt/V_Cyt) * (E2Fp_Rbu_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhRbD_2_Cyt : CycD_Cyt + Rbu_Cyt -> CycD_Cyt + Rbp_Cyt; kPhRbD * (CycD_Cyt/V_Cyt) * (Rbu_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhRbE_0_Cyt : CycE_Cyt + E2Fu_Rbu_Cyt -> CycE_Cyt + E2Fu_Cyt + Rbp_Cyt; kPhRbE * (CycE_Cyt/V_Cyt) * (E2Fu_Rbu_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhRbE_1_Cyt : CycE_Cyt + E2Fp_Rbu_Cyt -> CycE_Cyt + E2Fp_Cyt + Rbp_Cyt; kPhRbE * (CycE_Cyt/V_Cyt) * (E2Fp_Rbu_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhRbE_2_Cyt : CycE_Cyt + Rbu_Cyt -> CycE_Cyt + Rbp_Cyt; kPhRbE * (CycE_Cyt/V_Cyt) * (Rbu_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhRb_0_Cyt : CycA_Cyt + E2Fu_Rbu_Cyt -> E2Fu_Cyt + CycA_Cyt + Rbp_Cyt; kPhRb * (CycA_Cyt/V_Cyt) * (E2Fu_Rbu_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhRb_1_Cyt : CycA_Cyt + E2Fp_Rbu_Cyt -> E2Fp_Cyt + CycA_Cyt + Rbp_Cyt; kPhRb * (CycA_Cyt/V_Cyt) * (E2Fp_Rbu_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhRb_2_Cyt : CycBu_Cyt + E2Fu_Rbu_Cyt -> E2Fu_Cyt + CycBu_Cyt + Rbp_Cyt; kPhRb * (CycBu_Cyt/V_Cyt) * (E2Fu_Rbu_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhRb_3_Cyt : CycBu_Cyt + E2Fp_Rbu_Cyt -> E2Fp_Cyt + CycBu_Cyt + Rbp_Cyt; kPhRb * (CycBu_Cyt/V_Cyt) * (E2Fp_Rbu_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhRb_4_Cyt : CycA_Cyt + Rbu_Cyt -> CycA_Cyt + Rbp_Cyt; kPhRb * (CycA_Cyt/V_Cyt) * (Rbu_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhRb_5_Cyt : CycBu_Cyt + Rbu_Cyt -> CycBu_Cyt + Rbp_Cyt; kPhRb * (CycBu_Cyt/V_Cyt) * (Rbu_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhE2f_0_Cyt : E2Fu_Cyt + CycA_Cyt -> E2Fp_Cyt + CycA_Cyt; kPhE2f * (E2Fu_Cyt/V_Cyt) * (CycA_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhE2f_1_Cyt : CycA_Cyt + E2Fu_Rbu_Cyt -> CycA_Cyt + E2Fp_Rbu_Cyt; kPhE2f * (CycA_Cyt/V_Cyt) * (E2Fu_Rbu_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhE2f_2_Cyt : E2Fu_Cyt + CycBu_Cyt -> E2Fp_Cyt + CycBu_Cyt; kPhE2f * (E2Fu_Cyt/V_Cyt) * (CycBu_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhE2f_3_Cyt : CycBu_Cyt + E2Fu_Rbu_Cyt -> CycBu_Cyt + E2Fp_Rbu_Cyt; kPhE2f * (CycBu_Cyt/V_Cyt) * (E2Fu_Rbu_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDpE2f1_0_Cyt : E2Fp_Cyt -> E2Fu_Cyt; kDpE2f1 * (E2Fp_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDpE2f1_1_Cyt : E2Fp_Rbu_Cyt -> E2Fu_Rbu_Cyt; kDpE2f1 * (E2Fp_Rbu_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDpE2f2_0_Cyt : E2Fp_Cyt + B55_Cyt -> E2Fu_Cyt + B55_Cyt; kDpE2f2 * (E2Fp_Cyt/V_Cyt) * (B55_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDpE2f2_1_Cyt : E2Fp_Rbu_Cyt + B55_Cyt -> E2Fu_Rbu_Cyt + B55_Cyt; kDpE2f2 * (E2Fp_Rbu_Cyt/V_Cyt) * (B55_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDeE2f2_0_Cyt : E2Fp_Cyt + Skp2_Cyt -> Skp2_Cyt; kDeE2f2 * (E2Fp_Cyt/V_Cyt) * (Skp2_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDeE2f2_1_Cyt : E2Fp_Rbu_Cyt + Skp2_Cyt -> Rbu_Cyt + Skp2_Cyt; kDeE2f2 * (E2Fp_Rbu_Cyt/V_Cyt) * (Skp2_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDeCe_0_Cyt : CycE_Cyt ->; kDeCe * (CycE_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDeCe_1_Cyt : CycE_p21u_Cyt -> p21u_Cyt; kDeCe * (CycE_p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDeCe_2_Cyt : CycE_p27u_Cyt -> p27u_Cyt; kDeCe * (CycE_p27u_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDeCe_3_Cyt : CycE_p27p_Cyt -> p27p_Cyt; kDeCe * (CycE_p27p_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kPhCeE_0_Cyt : 2 CycE_Cyt -> CycE_Cyt; kPhCeE * (CycE_Cyt/V_Cyt) * (CycE_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhCeE_1_Cyt : CycE_Cyt + CycE_p21u_Cyt -> CycE_Cyt + p21u_Cyt; kPhCeE * (CycE_Cyt/V_Cyt) * (CycE_p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhCeE_2_Cyt : CycE_Cyt + CycE_p27u_Cyt -> CycE_Cyt + p27u_Cyt; kPhCeE * (CycE_Cyt/V_Cyt) * (CycE_p27u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhCeE_3_Cyt : CycE_Cyt + CycE_p27p_Cyt -> CycE_Cyt + p27p_Cyt; kPhCeE * (CycE_Cyt/V_Cyt) * (CycE_p27p_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDpRb_0_Cyt : Rbp_Cyt -> Rbu_Cyt; kDpRb * (Rbp_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDpApc_1_0_Cyt : APCp_Cdc20_Cyt -> APCu_Cyt + Cdc20_Cyt; kDpApc_1 * (APCp_Cdc20_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDpApc_1_1_Cyt : APCp_Cyt -> APCu_Cyt; kDpApc_1 * (APCp_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDpApc_1_2_Cyt : APCp_Emi1_Cdh1_Cyt -> APCu_Emi1_Cdh1_Cyt; kDpApc_1 * (APCp_Emi1_Cdh1_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDpApc_1_3_Cyt : APCp_Cdh1_Cyt -> APCu_Cdh1_Cyt; kDpApc_1 * (APCp_Cdh1_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDpApc_2_0_Cyt : B55_Cyt + APCp_Cdc20_Cyt -> B55_Cyt + APCu_Cyt + Cdc20_Cyt; kDpApc_2 * (B55_Cyt/V_Cyt) * (APCp_Cdc20_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDpApc_2_1_Cyt : B55_Cyt + APCp_Cyt -> B55_Cyt + APCu_Cyt; kDpApc_2 * (B55_Cyt/V_Cyt) * (APCp_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDpApc_2_2_Cyt : B55_Cyt + APCp_Emi1_Cdh1_Cyt -> B55_Cyt + APCu_Emi1_Cdh1_Cyt; kDpApc_2 * (B55_Cyt/V_Cyt) * (APCp_Emi1_Cdh1_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDpApc_2_3_Cyt : B55_Cyt + APCp_Cdh1_Cyt -> B55_Cyt + APCu_Cdh1_Cyt; kDpApc_2 * (B55_Cyt/V_Cyt) * (APCp_Cdh1_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhApcA_0_Cyt : CycA_Cyt + APCu_Cyt -> CycA_Cyt + APCp_Cyt; kPhApcA * (CycA_Cyt/V_Cyt) * (APCu_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhApcA_1_Cyt : CycA_Cyt + APCu_Cdh1_Cyt -> CycA_Cyt + APCp_Cdh1_Cyt; kPhApcA * (CycA_Cyt/V_Cyt) * (APCu_Cdh1_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhApcA_2_Cyt : CycA_Cyt + APCu_Emi1_Cdh1_Cyt -> CycA_Cyt + APCp_Emi1_Cdh1_Cyt; kPhApcA * (CycA_Cyt/V_Cyt) * (APCu_Emi1_Cdh1_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhApcA_3_Cyt : CycBu_Cyt + APCu_Cyt -> CycBu_Cyt + APCp_Cyt; kPhApcA * (CycBu_Cyt/V_Cyt) * (APCu_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhApcA_4_Cyt : CycBu_Cyt + APCu_Cdh1_Cyt -> CycBu_Cyt + APCp_Cdh1_Cyt; kPhApcA * (CycBu_Cyt/V_Cyt) * (APCu_Cdh1_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhApcA_5_Cyt : CycBu_Cyt + APCu_Emi1_Cdh1_Cyt -> CycBu_Cyt + APCp_Emi1_Cdh1_Cyt; kPhApcA * (CycBu_Cyt/V_Cyt) * (APCu_Emi1_Cdh1_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhCdhA_0_Cyt : CycA_Cyt + APCu_Cdh1_Cyt -> CycA_Cyt + APCu_Cyt + Cdh1p_Cyt; kPhCdhA * (CycA_Cyt/V_Cyt) * (APCu_Cdh1_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhCdhA_1_Cyt : CycA_Cyt + APCp_Cdh1_Cyt -> CycA_Cyt + APCp_Cyt + Cdh1p_Cyt; kPhCdhA * (CycA_Cyt/V_Cyt) * (APCp_Cdh1_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhCdhA_2_Cyt : CycA_Cyt + Cdh1u_Cyt -> CycA_Cyt + Cdh1p_Cyt; kPhCdhA * (CycA_Cyt/V_Cyt) * (Cdh1u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhCAEE_0_Cyt : CycE_Cyt + APCu_Emi1_Cdh1_Cyt -> CycE_Cyt + APCu_Cyt + Cdh1p_Cyt + Emi1u_Cyt; kPhCAEE * (CycE_Cyt/V_Cyt) * (APCu_Emi1_Cdh1_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhCAEE_1_Cyt : CycE_Cyt + APCp_Emi1_Cdh1_Cyt -> CycE_Cyt + APCp_Cyt + Cdh1p_Cyt + Emi1u_Cyt; kPhCAEE * (CycE_Cyt/V_Cyt) * (APCp_Emi1_Cdh1_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhCAEA_0_Cyt : CycA_Cyt + APCu_Emi1_Cdh1_Cyt -> CycA_Cyt + APCu_Cyt + Cdh1p_Cyt + Emi1u_Cyt; kPhCAEA * (CycA_Cyt/V_Cyt) * (APCu_Emi1_Cdh1_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhCAEA_1_Cyt : CycA_Cyt + APCp_Emi1_Cdh1_Cyt -> CycA_Cyt + APCp_Cyt + Cdh1p_Cyt + Emi1u_Cyt; kPhCAEA * (CycA_Cyt/V_Cyt) * (APCp_Emi1_Cdh1_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhCAEB_0_Cyt : CycBu_Cyt + APCu_Emi1_Cdh1_Cyt -> CycBu_Cyt + APCu_Cyt + Cdh1p_Cyt + Emi1u_Cyt; kPhCAEB * (CycBu_Cyt/V_Cyt) * (APCu_Emi1_Cdh1_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhCAEB_1_Cyt : CycBu_Cyt + APCp_Emi1_Cdh1_Cyt -> CycBu_Cyt + APCp_Cyt + Cdh1p_Cyt + Emi1u_Cyt; kPhCAEB * (CycBu_Cyt/V_Cyt) * (APCp_Emi1_Cdh1_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhCdhE_0_Cyt : CycE_Cyt + APCu_Cdh1_Cyt -> CycE_Cyt + APCu_Cyt + Cdh1p_Cyt; kPhCdhE * (CycE_Cyt/V_Cyt) * (APCu_Cdh1_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhCdhE_1_Cyt : CycE_Cyt + APCp_Cdh1_Cyt -> CycE_Cyt + APCp_Cyt + Cdh1p_Cyt; kPhCdhE * (CycE_Cyt/V_Cyt) * (APCp_Cdh1_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhCdhE_2_Cyt : CycE_Cyt + Cdh1u_Cyt -> CycE_Cyt + Cdh1p_Cyt; kPhCdhE * (CycE_Cyt/V_Cyt) * (Cdh1u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDeEmi1_0_Cyt : APCu_Emi1_Cdh1_Cyt -> APCu_Cdh1_Cyt; kDeEmi1 * (APCu_Emi1_Cdh1_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDeEmi1_1_Cyt : Emi1u_Cyt ->; kDeEmi1 * (Emi1u_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDeEmi1_2_Cyt : APCp_Emi1_Cdh1_Cyt -> APCp_Cdh1_Cyt; kDeEmi1 * (APCp_Emi1_Cdh1_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDeEmi1_3_Cyt : Emi1p_Cyt ->; kDeEmi1 * (Emi1p_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDeEmi2_0_Cyt : APCu_Emi1_Cdh1_Cyt -> APCu_Cdh1_Cyt; kDeEmi2 * (APCu_Emi1_Cdh1_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDeEmi2_1_Cyt : APCp_Emi1_Cdh1_Cyt -> APCp_Cdh1_Cyt; kDeEmi2 * (APCp_Emi1_Cdh1_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kPhEmiA_0_Cyt : CycA_Cyt + APCu_Emi1_Cdh1_Cyt -> CycA_Cyt + APCu_Cdh1_Cyt + Emi1p_Cyt; kPhEmiA * (CycA_Cyt/V_Cyt) * (APCu_Emi1_Cdh1_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhEmiA_1_Cyt : CycA_Cyt + APCp_Emi1_Cdh1_Cyt -> CycA_Cyt + APCp_Cdh1_Cyt + Emi1p_Cyt; kPhEmiA * (CycA_Cyt/V_Cyt) * (APCp_Emi1_Cdh1_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhEmiA_2_Cyt : CycA_Cyt + Emi1u_Cyt -> CycA_Cyt + Emi1p_Cyt; kPhEmiA * (CycA_Cyt/V_Cyt) * (Emi1u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhEmiB_0_Cyt : CycBu_Cyt + APCu_Emi1_Cdh1_Cyt -> CycBu_Cyt + APCu_Cdh1_Cyt + Emi1p_Cyt; kPhEmiB * (CycBu_Cyt/V_Cyt) * (APCu_Emi1_Cdh1_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhEmiB_1_Cyt : CycBu_Cyt + APCp_Emi1_Cdh1_Cyt -> CycBu_Cyt + APCp_Cdh1_Cyt + Emi1p_Cyt; kPhEmiB * (CycBu_Cyt/V_Cyt) * (APCp_Emi1_Cdh1_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhEmiB_2_Cyt : CycBu_Cyt + Emi1u_Cyt -> CycBu_Cyt + Emi1p_Cyt; kPhEmiB * (CycBu_Cyt/V_Cyt) * (Emi1u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDpEmi_0_Cyt : Emi1p_Cyt -> Emi1u_Cyt; kDpEmi * (Emi1p_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDeEmi3_0_Cyt : Emi1p_Cyt ->; kDeEmi3 * (Emi1p_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kPhCdhB_0_Cyt : CycBu_Cyt + Cdh1u_Cyt -> CycBu_Cyt + Cdh1p_Cyt; kPhCdhB * (CycBu_Cyt/V_Cyt) * (Cdh1u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhCdhB_1_Cyt : CycBu_Cyt + APCu_Cdh1_Cyt -> CycBu_Cyt + APCu_Cyt + Cdh1p_Cyt; kPhCdhB * (CycBu_Cyt/V_Cyt) * (APCu_Cdh1_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhCdhB_2_Cyt : CycBu_Cyt + APCp_Cdh1_Cyt -> CycBu_Cyt + APCp_Cyt + Cdh1p_Cyt; kPhCdhB * (CycBu_Cyt/V_Cyt) * (APCp_Cdh1_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDpCdh_0_Cyt : Cdh1p_Cyt -> Cdh1u_Cyt; kDpCdh * (Cdh1p_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDeCa1_0_Cyt : CycA_Cyt ->; kDeCa1 * (CycA_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDeCa1_1_Cyt : CycA_p21u_Cyt -> p21u_Cyt; kDeCa1 * (CycA_p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDeCa1_2_Cyt : CycA_p27u_Cyt -> p27u_Cyt; kDeCa1 * (CycA_p27u_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDeCa1_3_Cyt : CycA_p27p_Cyt -> p27p_Cyt; kDeCa1 * (CycA_p27p_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kPhCeA_0_Cyt : CycE_Cyt + CycA_Cyt -> CycA_Cyt; kPhCeA * (CycE_Cyt/V_Cyt) * (CycA_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhCeA_1_Cyt : CycA_Cyt + CycE_p21u_Cyt -> CycA_Cyt + p21u_Cyt; kPhCeA * (CycA_Cyt/V_Cyt) * (CycE_p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhCeA_2_Cyt : CycA_Cyt + CycE_p27u_Cyt -> CycA_Cyt + p27u_Cyt; kPhCeA * (CycA_Cyt/V_Cyt) * (CycE_p27u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhCeA_3_Cyt : CycA_Cyt + CycE_p27p_Cyt -> CycA_Cyt + p27p_Cyt; kPhCeA * (CycA_Cyt/V_Cyt) * (CycE_p27p_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDeCa2_0_Cyt : CycA_Cyt + APCu_Cdh1_Cyt -> APCu_Cdh1_Cyt; kDeCa2 * (CycA_Cyt/V_Cyt) * (APCu_Cdh1_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDeCa2_1_Cyt : CycA_Cyt + APCp_Cdh1_Cyt -> APCp_Cdh1_Cyt; kDeCa2 * (CycA_Cyt/V_Cyt) * (APCp_Cdh1_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDeCa2_2_Cyt : APCu_Cdh1_Cyt + CycA_p21u_Cyt -> APCu_Cdh1_Cyt + p21u_Cyt; kDeCa2 * (APCu_Cdh1_Cyt/V_Cyt) * (CycA_p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDeCa2_3_Cyt : APCp_Cdh1_Cyt + CycA_p21u_Cyt -> APCp_Cdh1_Cyt + p21u_Cyt; kDeCa2 * (APCp_Cdh1_Cyt/V_Cyt) * (CycA_p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDeCa2_4_Cyt : APCu_Cdh1_Cyt + CycA_p27u_Cyt -> APCu_Cdh1_Cyt + p27u_Cyt; kDeCa2 * (APCu_Cdh1_Cyt/V_Cyt) * (CycA_p27u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDeCa2_5_Cyt : APCp_Cdh1_Cyt + CycA_p27u_Cyt -> APCp_Cdh1_Cyt + p27u_Cyt; kDeCa2 * (APCp_Cdh1_Cyt/V_Cyt) * (CycA_p27u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDeCa2_6_Cyt : APCu_Cdh1_Cyt + CycA_p27p_Cyt -> APCu_Cdh1_Cyt + p27p_Cyt; kDeCa2 * (APCu_Cdh1_Cyt/V_Cyt) * (CycA_p27p_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDeCa2_7_Cyt : APCp_Cdh1_Cyt + CycA_p27p_Cyt -> APCp_Cdh1_Cyt + p27p_Cyt; kDeCa2 * (APCp_Cdh1_Cyt/V_Cyt) * (CycA_p27p_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDeCa3_0_Cyt : CycA_Cyt + APCp_Cdc20_Cyt -> APCp_Cdc20_Cyt; kDeCa3 * (CycA_Cyt/V_Cyt) * (APCp_Cdc20_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDeCa3_1_Cyt : APCp_Cdc20_Cyt + CycA_p21u_Cyt -> APCp_Cdc20_Cyt + p21u_Cyt; kDeCa3 * (APCp_Cdc20_Cyt/V_Cyt) * (CycA_p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDeCa3_2_Cyt : APCp_Cdc20_Cyt + CycA_p27u_Cyt -> APCp_Cdc20_Cyt + p27u_Cyt; kDeCa3 * (APCp_Cdc20_Cyt/V_Cyt) * (CycA_p27u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDeCa3_3_Cyt : APCp_Cdc20_Cyt + CycA_p27p_Cyt -> APCp_Cdc20_Cyt + p27p_Cyt; kDeCa3 * (APCp_Cdc20_Cyt/V_Cyt) * (CycA_p27p_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDeFox1_0_Cyt : FoxM1u_Cyt ->; kDeFox1 * (FoxM1u_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDeFox1_1_Cyt : FoxM1p_Cyt ->; kDeFox1 * (FoxM1p_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDeFox2_0_Cyt : APCu_Cdh1_Cyt + FoxM1u_Cyt -> APCu_Cdh1_Cyt; kDeFox2 * (APCu_Cdh1_Cyt/V_Cyt) * (FoxM1u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDeFox2_1_Cyt : APCp_Cdh1_Cyt + FoxM1u_Cyt -> APCp_Cdh1_Cyt; kDeFox2 * (APCp_Cdh1_Cyt/V_Cyt) * (FoxM1u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDeFox2_2_Cyt : APCu_Cdh1_Cyt + FoxM1p_Cyt -> APCu_Cdh1_Cyt; kDeFox2 * (APCu_Cdh1_Cyt/V_Cyt) * (FoxM1p_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDeFox2_3_Cyt : APCp_Cdh1_Cyt + FoxM1p_Cyt -> APCp_Cdh1_Cyt; kDeFox2 * (APCp_Cdh1_Cyt/V_Cyt) * (FoxM1p_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhFoxE_0_Cyt : CycE_Cyt + FoxM1u_Cyt -> CycE_Cyt + FoxM1p_Cyt; kPhFoxE * (CycE_Cyt/V_Cyt) * (FoxM1u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhFoxA_0_Cyt : CycA_Cyt + FoxM1u_Cyt -> CycA_Cyt + FoxM1p_Cyt; kPhFoxA * (CycA_Cyt/V_Cyt) * (FoxM1u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhFoxB_0_Cyt : CycBu_Cyt + FoxM1u_Cyt -> CycBu_Cyt + FoxM1p_Cyt; kPhFoxB * (CycBu_Cyt/V_Cyt) * (FoxM1u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDpFox_0_Cyt : FoxM1p_Cyt -> FoxM1u_Cyt; kDpFox * (FoxM1p_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDeCb1_0_Cyt : CycBu_Cyt ->; kDeCb1 * (CycBu_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDeCb1_1_Cyt : CycBp_Cyt ->; kDeCb1 * (CycBp_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDeCb1_2_Cyt : CycBu_p21u_Cyt -> p21u_Cyt; kDeCb1 * (CycBu_p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDeCb1_3_Cyt : CycBp_p21u_Cyt -> p21u_Cyt; kDeCb1 * (CycBp_p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDeCb2_0_Cyt : CycBu_Cyt + APCu_Cdh1_Cyt -> APCu_Cdh1_Cyt; kDeCb2 * (CycBu_Cyt/V_Cyt) * (APCu_Cdh1_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDeCb2_1_Cyt : CycBu_Cyt + APCp_Cdh1_Cyt -> APCp_Cdh1_Cyt; kDeCb2 * (CycBu_Cyt/V_Cyt) * (APCp_Cdh1_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDeCb2_2_Cyt : APCu_Cdh1_Cyt + CycBp_Cyt -> APCu_Cdh1_Cyt; kDeCb2 * (APCu_Cdh1_Cyt/V_Cyt) * (CycBp_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDeCb2_3_Cyt : APCp_Cdh1_Cyt + CycBp_Cyt -> APCp_Cdh1_Cyt; kDeCb2 * (APCp_Cdh1_Cyt/V_Cyt) * (CycBp_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDeCb2_4_Cyt : APCu_Cdh1_Cyt + CycBu_p21u_Cyt -> APCu_Cdh1_Cyt + p21u_Cyt; kDeCb2 * (APCu_Cdh1_Cyt/V_Cyt) * (CycBu_p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDeCb2_5_Cyt : APCp_Cdh1_Cyt + CycBu_p21u_Cyt -> APCp_Cdh1_Cyt + p21u_Cyt; kDeCb2 * (APCp_Cdh1_Cyt/V_Cyt) * (CycBu_p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDeCb2_6_Cyt : APCu_Cdh1_Cyt + CycBp_p21u_Cyt -> APCu_Cdh1_Cyt + p21u_Cyt; kDeCb2 * (APCu_Cdh1_Cyt/V_Cyt) * (CycBp_p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDeCb2_7_Cyt : APCp_Cdh1_Cyt + CycBp_p21u_Cyt -> APCp_Cdh1_Cyt + p21u_Cyt; kDeCb2 * (APCp_Cdh1_Cyt/V_Cyt) * (CycBp_p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDeCb3_0_Cyt : CycBu_Cyt + APCp_Cdc20_Cyt -> APCp_Cdc20_Cyt; kDeCb3 * (CycBu_Cyt/V_Cyt) * (APCp_Cdc20_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDeCb3_1_Cyt : APCp_Cdc20_Cyt + CycBp_Cyt -> APCp_Cdc20_Cyt; kDeCb3 * (APCp_Cdc20_Cyt/V_Cyt) * (CycBp_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDeCb3_2_Cyt : APCp_Cdc20_Cyt + CycBu_p21u_Cyt -> APCp_Cdc20_Cyt + p21u_Cyt; kDeCb3 * (APCp_Cdc20_Cyt/V_Cyt) * (CycBu_p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDeCb3_3_Cyt : APCp_Cdc20_Cyt + CycBp_p21u_Cyt -> APCp_Cdc20_Cyt + p21u_Cyt; kDeCb3 * (APCp_Cdc20_Cyt/V_Cyt) * (CycBp_p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDeCdc_1_0_Cyt : Cdc20_Cyt ->; kDeCdc_1 * (Cdc20_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDeCdc_1_1_Cyt : APCp_Cdc20_Cyt -> APCp_Cyt; kDeCdc_1 * (APCp_Cdc20_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDeCdc_2_0_Cyt : Cdc20_Cyt + APCu_Cdh1_Cyt -> APCu_Cdh1_Cyt; kDeCdc_2 * (Cdc20_Cyt/V_Cyt) * (APCu_Cdh1_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDeCdc_2_1_Cyt : Cdc20_Cyt + APCp_Cdh1_Cyt -> APCp_Cdh1_Cyt; kDeCdc_2 * (Cdc20_Cyt/V_Cyt) * (APCp_Cdh1_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDeCdc_2_2_Cyt : APCp_Cdc20_Cyt + APCu_Cdh1_Cyt -> APCp_Cyt + APCu_Cdh1_Cyt; kDeCdc_2 * (APCp_Cdc20_Cyt/V_Cyt) * (APCu_Cdh1_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDeCdc_2_3_Cyt : APCp_Cdc20_Cyt + APCp_Cdh1_Cyt -> APCp_Cyt + APCp_Cdh1_Cyt; kDeCdc_2 * (APCp_Cdc20_Cyt/V_Cyt) * (APCp_Cdh1_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kWee2_0_Cyt : CycBu_Cyt + Wee1u_Cyt -> Wee1u_Cyt + CycBp_Cyt; kWee2 * (CycBu_Cyt/V_Cyt) * (Wee1u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kWee2_1_Cyt : Wee1u_Cyt + CycBu_p21u_Cyt -> Wee1u_Cyt + CycBp_p21u_Cyt; kWee2 * (Wee1u_Cyt/V_Cyt) * (CycBu_p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kWee1_0_Cyt : CycBu_Cyt + Wee1p_Cyt -> CycBp_Cyt + Wee1p_Cyt; kWee1 * (CycBu_Cyt/V_Cyt) * (Wee1p_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kWee1_1_Cyt : Wee1p_Cyt + CycBu_p21u_Cyt -> Wee1p_Cyt + CycBp_p21u_Cyt; kWee1 * (Wee1p_Cyt/V_Cyt) * (CycBu_p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kCdc25_2_0_Cyt : CycBp_Cyt + Cdc25p_Cyt -> CycBu_Cyt + Cdc25p_Cyt; kCdc25_2 * (CycBp_Cyt/V_Cyt) * (Cdc25p_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kCdc25_2_1_Cyt : Cdc25p_Cyt + CycBp_p21u_Cyt -> Cdc25p_Cyt + CycBu_p21u_Cyt; kCdc25_2 * (Cdc25p_Cyt/V_Cyt) * (CycBp_p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kCdc25_1_0_Cyt : CycBp_Cyt + Cdc25u_Cyt -> CycBu_Cyt + Cdc25u_Cyt; kCdc25_1 * (CycBp_Cyt/V_Cyt) * (Cdc25u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kCdc25_1_1_Cyt : Cdc25u_Cyt + CycBp_p21u_Cyt -> Cdc25u_Cyt + CycBu_p21u_Cyt; kCdc25_1 * (Cdc25u_Cyt/V_Cyt) * (CycBp_p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhC25B_0_Cyt : CycBu_Cyt + Cdc25u_Cyt -> CycBu_Cyt + Cdc25p_Cyt; kPhC25B * (CycBu_Cyt/V_Cyt) * (Cdc25u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhC25A_0_Cyt : CycA_Cyt + Cdc25u_Cyt -> CycA_Cyt + Cdc25p_Cyt; kPhC25A * (CycA_Cyt/V_Cyt) * (Cdc25u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDpCdc25_0_Cyt : B55_Cyt + Cdc25p_Cyt -> B55_Cyt + Cdc25u_Cyt; kDpCdc25 * (B55_Cyt/V_Cyt) * (Cdc25p_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDpWee_0_Cyt : B55_Cyt + Wee1p_Cyt -> B55_Cyt + Wee1u_Cyt; kDpWee * (B55_Cyt/V_Cyt) * (Wee1p_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhWeeA_0_Cyt : CycA_Cyt + Wee1u_Cyt -> CycA_Cyt + Wee1p_Cyt; kPhWeeA * (CycA_Cyt/V_Cyt) * (Wee1u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhWeeB_0_Cyt : CycBu_Cyt + Wee1u_Cyt -> CycBu_Cyt + Wee1p_Cyt; kPhWeeB * (CycBu_Cyt/V_Cyt) * (Wee1u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhGw_0_Cyt : CycBu_Cyt + Gwlu_Cyt -> CycBu_Cyt + Gwlp_Cyt; kPhGw * (CycBu_Cyt/V_Cyt) * (Gwlu_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDpGw1_0_Cyt : Gwlp_Cyt -> Gwlu_Cyt; kDpGw1 * (Gwlp_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDpGw2_0_Cyt : B55_Cyt + Gwlp_Cyt -> B55_Cyt + Gwlu_Cyt; kDpGw2 * (B55_Cyt/V_Cyt) * (Gwlp_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhEnsa_0_Cyt : Gwlp_Cyt + Ensau_Cyt -> Gwlp_Cyt + Ensap_Cyt; kPhEnsa * (Gwlp_Cyt/V_Cyt) * (Ensau_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDpEnsa_0_Cyt : Ensap_B55_Cyt -> B55_Cyt + Ensau_Cyt; kDpEnsa * (Ensap_B55_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kAsE2fRb_0_Cyt : E2Fu_Cyt + Rbu_Cyt -> E2Fu_Rbu_Cyt; kAsE2fRb * (E2Fu_Cyt/V_Cyt) * (Rbu_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kAsE2fRb_1_Cyt : E2Fp_Cyt + Rbu_Cyt -> E2Fp_Rbu_Cyt; kAsE2fRb * (E2Fp_Cyt/V_Cyt) * (Rbu_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDiE2fRb_0_Cyt : E2Fu_Rbu_Cyt -> E2Fu_Cyt + Rbu_Cyt; kDiE2fRb * (E2Fu_Rbu_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDiE2fRb_1_Cyt : E2Fp_Rbu_Cyt -> E2Fp_Cyt + Rbu_Cyt; kDiE2fRb * (E2Fp_Rbu_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kAsACdh_0_Cyt : APCu_Cyt + Cdh1u_Cyt -> APCu_Cdh1_Cyt; kAsACdh * (APCu_Cyt/V_Cyt) * (Cdh1u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kAsACdh_1_Cyt : APCp_Cyt + Cdh1u_Cyt -> APCp_Cdh1_Cyt; kAsACdh * (APCp_Cyt/V_Cyt) * (Cdh1u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDiACdh_0_Cyt : APCu_Cdh1_Cyt -> APCu_Cyt + Cdh1u_Cyt; kDiACdh * (APCu_Cdh1_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDiACdh_1_Cyt : APCp_Cdh1_Cyt -> APCp_Cyt + Cdh1u_Cyt; kDiACdh * (APCp_Cdh1_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kAsACE_0_Cyt : APCu_Cdh1_Cyt + Emi1u_Cyt -> APCu_Emi1_Cdh1_Cyt; kAsACE * (APCu_Cdh1_Cyt/V_Cyt) * (Emi1u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kAsACE_1_Cyt : Emi1u_Cyt + APCp_Cdh1_Cyt -> APCp_Emi1_Cdh1_Cyt; kAsACE * (Emi1u_Cyt/V_Cyt) * (APCp_Cdh1_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDiACE_0_Cyt : APCu_Emi1_Cdh1_Cyt -> APCu_Cdh1_Cyt + Emi1u_Cyt; kDiACE * (APCu_Emi1_Cdh1_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDiACE_1_Cyt : APCp_Emi1_Cdh1_Cyt -> Emi1u_Cyt + APCp_Cdh1_Cyt; kDiACE * (APCp_Emi1_Cdh1_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kAspACdc_0_Cyt : Cdc20_Cyt + APCp_Cyt -> APCp_Cdc20_Cyt; kAspACdc * (Cdc20_Cyt/V_Cyt) * (APCp_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDipACdc_0_Cyt : APCp_Cdc20_Cyt -> Cdc20_Cyt + APCp_Cyt; kDipACdc * (APCp_Cdc20_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kAspEB55_0_Cyt : B55_Cyt + Ensap_Cyt -> Ensap_B55_Cyt; kAspEB55 * (B55_Cyt/V_Cyt) * (Ensap_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDipEB55_0_Cyt : Ensap_B55_Cyt -> B55_Cyt + Ensap_Cyt; kDipEB55 * (Ensap_B55_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDeSkp2_1_0_Cyt : Skp2_Cyt ->; kDeSkp2_1 * (Skp2_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDeSkp2_2_0_Cyt : APCu_Cdh1_Cyt + Skp2_Cyt -> APCu_Cdh1_Cyt; kDeSkp2_2 * (APCu_Cdh1_Cyt/V_Cyt) * (Skp2_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDeSkp2_2_1_Cyt : APCp_Cdh1_Cyt + Skp2_Cyt -> APCp_Cdh1_Cyt; kDeSkp2_2 * (APCp_Cdh1_Cyt/V_Cyt) * (Skp2_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDeCDKN1A_1_0_Cyt : p21u_Cyt ->; kDeCDKN1A_1 * (p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDeCDKN1A_1_1_Cyt : CycA_p21u_Cyt -> CycA_Cyt; kDeCDKN1A_1 * (CycA_p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDeCDKN1A_1_2_Cyt : CycE_p21u_Cyt -> CycE_Cyt; kDeCDKN1A_1 * (CycE_p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDeCDKN1A_1_3_Cyt : CycBu_p21u_Cyt -> CycBu_Cyt; kDeCDKN1A_1 * (CycBu_p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDeCDKN1A_1_4_Cyt : CycBp_p21u_Cyt -> CycBp_Cyt; kDeCDKN1A_1 * (CycBp_p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDeCDKN1A_1_5_Cyt : p21p_Cyt ->; kDeCDKN1A_1 * (p21p_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDeCDKN1A_2_0_Cyt : Skp2_Cyt + p21u_Cyt -> Skp2_Cyt; kDeCDKN1A_2 * (Skp2_Cyt/V_Cyt) * (p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDeCDKN1A_2_1_Cyt : Skp2_Cyt + p21p_Cyt -> Skp2_Cyt; kDeCDKN1A_2 * (Skp2_Cyt/V_Cyt) * (p21p_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDeCDKN1A_2_2_Cyt : Skp2_Cyt + CycA_p21u_Cyt -> CycA_Cyt + Skp2_Cyt; kDeCDKN1A_2 * (Skp2_Cyt/V_Cyt) * (CycA_p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDeCDKN1A_2_3_Cyt : Skp2_Cyt + CycE_p21u_Cyt -> CycE_Cyt + Skp2_Cyt; kDeCDKN1A_2 * (Skp2_Cyt/V_Cyt) * (CycE_p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDeCDKN1A_2_4_Cyt : Skp2_Cyt + CycBu_p21u_Cyt -> CycBu_Cyt + Skp2_Cyt; kDeCDKN1A_2 * (Skp2_Cyt/V_Cyt) * (CycBu_p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDeCDKN1A_2_5_Cyt : Skp2_Cyt + CycBp_p21u_Cyt -> CycBp_Cyt + Skp2_Cyt; kDeCDKN1A_2 * (Skp2_Cyt/V_Cyt) * (CycBp_p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kAsCdkn1aC_0_Cyt : CycA_Cyt + p21u_Cyt -> CycA_p21u_Cyt; kAsCdkn1aC * (CycA_Cyt/V_Cyt) * (p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kAsCdkn1aC_1_Cyt : CycE_Cyt + p21u_Cyt -> CycE_p21u_Cyt; kAsCdkn1aC * (CycE_Cyt/V_Cyt) * (p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kAsCdkn1aC_2_Cyt : CycBu_Cyt + p21u_Cyt -> CycBu_p21u_Cyt; kAsCdkn1aC * (CycBu_Cyt/V_Cyt) * (p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kAsCdkn1aC_3_Cyt : CycBp_Cyt + p21u_Cyt -> CycBp_p21u_Cyt; kAsCdkn1aC * (CycBp_Cyt/V_Cyt) * (p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhCDKN1AByCe_0_Cyt : CycE_Cyt + p21u_Cyt -> CycE_Cyt + p21p_Cyt; kPhCDKN1AByCe * (CycE_Cyt/V_Cyt) * (p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhCDKN1AByCe_1_Cyt : CycE_Cyt + CycA_p21u_Cyt -> CycE_Cyt + CycA_Cyt + p21p_Cyt; kPhCDKN1AByCe * (CycE_Cyt/V_Cyt) * (CycA_p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhCDKN1AByCe_2_Cyt : CycE_Cyt + CycE_p21u_Cyt -> 2 CycE_Cyt + p21p_Cyt; kPhCDKN1AByCe * (CycE_Cyt/V_Cyt) * (CycE_p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhCDKN1AByCe_3_Cyt : CycE_Cyt + CycBu_p21u_Cyt -> CycE_Cyt + CycBu_Cyt + p21p_Cyt; kPhCDKN1AByCe * (CycE_Cyt/V_Cyt) * (CycBu_p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhCDKN1AByCe_4_Cyt : CycE_Cyt + CycBp_p21u_Cyt -> CycE_Cyt + CycBp_Cyt + p21p_Cyt; kPhCDKN1AByCe * (CycE_Cyt/V_Cyt) * (CycBp_p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhCDKN1AByCa_0_Cyt : CycA_Cyt + p21u_Cyt -> CycA_Cyt + p21p_Cyt; kPhCDKN1AByCa * (CycA_Cyt/V_Cyt) * (p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhCDKN1AByCa_1_Cyt : CycA_Cyt + CycA_p21u_Cyt -> 2 CycA_Cyt + p21p_Cyt; kPhCDKN1AByCa * (CycA_Cyt/V_Cyt) * (CycA_p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhCDKN1AByCa_2_Cyt : CycA_Cyt + CycE_p21u_Cyt -> CycE_Cyt + CycA_Cyt + p21p_Cyt; kPhCDKN1AByCa * (CycA_Cyt/V_Cyt) * (CycE_p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhCDKN1AByCa_3_Cyt : CycA_Cyt + CycBu_p21u_Cyt -> CycA_Cyt + CycBu_Cyt + p21p_Cyt; kPhCDKN1AByCa * (CycA_Cyt/V_Cyt) * (CycBu_p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhCDKN1AByCa_4_Cyt : CycA_Cyt + CycBp_p21u_Cyt -> CycA_Cyt + CycBp_Cyt + p21p_Cyt; kPhCDKN1AByCa * (CycA_Cyt/V_Cyt) * (CycBp_p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhCDKN1AByCb_0_Cyt : CycBu_Cyt + p21u_Cyt -> CycBu_Cyt + p21p_Cyt; kPhCDKN1AByCb * (CycBu_Cyt/V_Cyt) * (p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhCDKN1AByCb_1_Cyt : CycBu_Cyt + CycA_p21u_Cyt -> CycA_Cyt + CycBu_Cyt + p21p_Cyt; kPhCDKN1AByCb * (CycBu_Cyt/V_Cyt) * (CycA_p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhCDKN1AByCb_2_Cyt : CycBu_Cyt + CycE_p21u_Cyt -> CycE_Cyt + CycBu_Cyt + p21p_Cyt; kPhCDKN1AByCb * (CycBu_Cyt/V_Cyt) * (CycE_p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhCDKN1AByCb_3_Cyt : CycBu_Cyt + CycBu_p21u_Cyt -> 2 CycBu_Cyt + p21p_Cyt; kPhCDKN1AByCb * (CycBu_Cyt/V_Cyt) * (CycBu_p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhCDKN1AByCb_4_Cyt : CycBu_Cyt + CycBp_p21u_Cyt -> CycBu_Cyt + CycBp_Cyt + p21p_Cyt; kPhCDKN1AByCb * (CycBu_Cyt/V_Cyt) * (CycBp_p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDeCDKN1B_1_0_Cyt : p27u_Cyt ->; kDeCDKN1B_1 * (p27u_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDeCDKN1B_1_1_Cyt : CycA_p27u_Cyt -> CycA_Cyt; kDeCDKN1B_1 * (CycA_p27u_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDeCDKN1B_1_2_Cyt : CycE_p27u_Cyt -> CycE_Cyt; kDeCDKN1B_1 * (CycE_p27u_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDeCDKN1B_1_3_Cyt : p27p_Cyt ->; kDeCDKN1B_1 * (p27p_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDeCDKN1B_1_4_Cyt : CycA_p27p_Cyt -> CycA_Cyt; kDeCDKN1B_1 * (CycA_p27p_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDeCDKN1B_1_5_Cyt : CycE_p27p_Cyt -> CycE_Cyt; kDeCDKN1B_1 * (CycE_p27p_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kAsCdkn1bC_0_Cyt : CycA_Cyt + p27u_Cyt -> CycA_p27u_Cyt; kAsCdkn1bC * (CycA_Cyt/V_Cyt) * (p27u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kAsCdkn1bC_1_Cyt : CycE_Cyt + p27u_Cyt -> CycE_p27u_Cyt; kAsCdkn1bC * (CycE_Cyt/V_Cyt) * (p27u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kAsCdkn1bC_2_Cyt : CycA_Cyt + p27p_Cyt -> CycA_p27p_Cyt; kAsCdkn1bC * (CycA_Cyt/V_Cyt) * (p27p_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kAsCdkn1bC_3_Cyt : CycE_Cyt + p27p_Cyt -> CycE_p27p_Cyt; kAsCdkn1bC * (CycE_Cyt/V_Cyt) * (p27p_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhCDKN1BByCe_0_Cyt : CycE_Cyt + p27u_Cyt -> CycE_Cyt + p27p_Cyt; kPhCDKN1BByCe * (CycE_Cyt/V_Cyt) * (p27u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhCDKN1BByCe_1_Cyt : CycE_Cyt + CycA_p27u_Cyt -> CycE_Cyt + CycA_p27p_Cyt; kPhCDKN1BByCe * (CycE_Cyt/V_Cyt) * (CycA_p27u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhCDKN1BByCe_2_Cyt : CycE_Cyt + CycE_p27u_Cyt -> CycE_Cyt + CycE_p27p_Cyt; kPhCDKN1BByCe * (CycE_Cyt/V_Cyt) * (CycE_p27u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhCDKN1BByCa_0_Cyt : CycA_Cyt + p27u_Cyt -> CycA_Cyt + p27p_Cyt; kPhCDKN1BByCa * (CycA_Cyt/V_Cyt) * (p27u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhCDKN1BByCa_1_Cyt : CycA_Cyt + CycA_p27u_Cyt -> CycA_Cyt + CycA_p27p_Cyt; kPhCDKN1BByCa * (CycA_Cyt/V_Cyt) * (CycA_p27u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhCDKN1BByCa_2_Cyt : CycA_Cyt + CycE_p27u_Cyt -> CycA_Cyt + CycE_p27p_Cyt; kPhCDKN1BByCa * (CycA_Cyt/V_Cyt) * (CycE_p27u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhCDKN1BByCb_0_Cyt : CycBu_Cyt + p27u_Cyt -> CycBu_Cyt + p27p_Cyt; kPhCDKN1BByCb * (CycBu_Cyt/V_Cyt) * (p27u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhCDKN1BByCb_1_Cyt : CycBu_Cyt + CycA_p27u_Cyt -> CycBu_Cyt + CycA_p27p_Cyt; kPhCDKN1BByCb * (CycBu_Cyt/V_Cyt) * (CycA_p27u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kPhCDKN1BByCb_2_Cyt : CycBu_Cyt + CycE_p27u_Cyt -> CycBu_Cyt + CycE_p27p_Cyt; kPhCDKN1BByCb * (CycBu_Cyt/V_Cyt) * (CycE_p27u_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDiCdkn1aC_0_Cyt : CycA_p21u_Cyt -> CycA_Cyt + p21u_Cyt; kDiCdkn1aC * (CycA_p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDiCdkn1aC_1_Cyt : CycE_p21u_Cyt -> CycE_Cyt + p21u_Cyt; kDiCdkn1aC * (CycE_p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDiCdkn1aC_2_Cyt : CycBu_p21u_Cyt -> CycBu_Cyt + p21u_Cyt; kDiCdkn1aC * (CycBu_p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDiCdkn1aC_3_Cyt : CycBp_p21u_Cyt -> CycBp_Cyt + p21u_Cyt; kDiCdkn1aC * (CycBp_p21u_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDpCDKN1A_0_Cyt : p21p_Cyt -> p21u_Cyt; kDpCDKN1A * (p21p_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDeCDKN1B_2_0_Cyt : Skp2_Cyt + p27p_Cyt -> Skp2_Cyt; kDeCDKN1B_2 * (Skp2_Cyt/V_Cyt) * (p27p_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDeCDKN1B_2_1_Cyt : Skp2_Cyt + CycA_p27p_Cyt -> CycA_Cyt + Skp2_Cyt; kDeCDKN1B_2 * (Skp2_Cyt/V_Cyt) * (CycA_p27p_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDeCDKN1B_2_2_Cyt : Skp2_Cyt + CycE_p27p_Cyt -> CycE_Cyt + Skp2_Cyt; kDeCDKN1B_2 * (Skp2_Cyt/V_Cyt) * (CycE_p27p_Cyt/V_Cyt) * V_Cyt * V_Cyt * V_Cyt
+kDiCdkn1bC_0_Cyt : CycA_p27u_Cyt -> CycA_Cyt + p27u_Cyt; kDiCdkn1bC * (CycA_p27u_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDiCdkn1bC_1_Cyt : CycE_p27u_Cyt -> CycE_Cyt + p27u_Cyt; kDiCdkn1bC * (CycE_p27u_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDiCdkn1bC_2_Cyt : CycA_p27p_Cyt -> CycA_Cyt + p27p_Cyt; kDiCdkn1bC * (CycA_p27p_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDiCdkn1bC_3_Cyt : CycE_p27p_Cyt -> CycE_Cyt + p27p_Cyt; kDiCdkn1bC * (CycE_p27p_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDpCDKN1B_0_Cyt : p27p_Cyt -> p27u_Cyt; kDpCDKN1B * (p27p_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDpCDKN1B_1_Cyt : CycA_p27p_Cyt -> CycA_p27u_Cyt; kDpCDKN1B * (CycA_p27p_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDpCDKN1B_2_Cyt : CycE_p27p_Cyt -> CycE_p27u_Cyt; kDpCDKN1B * (CycE_p27p_Cyt/V_Cyt) * V_Cyt * V_Cyt
+kDeE2f1_0_Nuc : E2Fu_Nuc ->; kDeE2f1 * (E2Fu_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeE2f1_1_Nuc : E2Fp_Nuc ->; kDeE2f1 * (E2Fp_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeE2f1_2_Nuc : E2Fu_Rbu_Nuc -> Rbu_Nuc; kDeE2f1 * (E2Fu_Rbu_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeE2f1_3_Nuc : E2Fp_Rbu_Nuc -> Rbu_Nuc; kDeE2f1 * (E2Fp_Rbu_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kPhRbD_0_Nuc : CycD_Nuc + E2Fu_Rbu_Nuc -> CycD_Nuc + E2Fu_Nuc + Rbp_Nuc; kPhRbD * (CycD_Nuc/V_Nuc) * (E2Fu_Rbu_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhRbD_1_Nuc : CycD_Nuc + E2Fp_Rbu_Nuc -> CycD_Nuc + E2Fp_Nuc + Rbp_Nuc; kPhRbD * (CycD_Nuc/V_Nuc) * (E2Fp_Rbu_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhRbD_2_Nuc : CycD_Nuc + Rbu_Nuc -> CycD_Nuc + Rbp_Nuc; kPhRbD * (CycD_Nuc/V_Nuc) * (Rbu_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhRbE_0_Nuc : CycE_Nuc + E2Fu_Rbu_Nuc -> CycE_Nuc + E2Fu_Nuc + Rbp_Nuc; kPhRbE * (CycE_Nuc/V_Nuc) * (E2Fu_Rbu_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhRbE_1_Nuc : CycE_Nuc + E2Fp_Rbu_Nuc -> CycE_Nuc + E2Fp_Nuc + Rbp_Nuc; kPhRbE * (CycE_Nuc/V_Nuc) * (E2Fp_Rbu_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhRbE_2_Nuc : CycE_Nuc + Rbu_Nuc -> CycE_Nuc + Rbp_Nuc; kPhRbE * (CycE_Nuc/V_Nuc) * (Rbu_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhRb_0_Nuc : CycA_Nuc + E2Fu_Rbu_Nuc -> E2Fu_Nuc + CycA_Nuc + Rbp_Nuc; kPhRb * (CycA_Nuc/V_Nuc) * (E2Fu_Rbu_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhRb_1_Nuc : CycA_Nuc + E2Fp_Rbu_Nuc -> E2Fp_Nuc + CycA_Nuc + Rbp_Nuc; kPhRb * (CycA_Nuc/V_Nuc) * (E2Fp_Rbu_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhRb_2_Nuc : CycBu_Nuc + E2Fu_Rbu_Nuc -> E2Fu_Nuc + CycBu_Nuc + Rbp_Nuc; kPhRb * (CycBu_Nuc/V_Nuc) * (E2Fu_Rbu_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhRb_3_Nuc : CycBu_Nuc + E2Fp_Rbu_Nuc -> E2Fp_Nuc + CycBu_Nuc + Rbp_Nuc; kPhRb * (CycBu_Nuc/V_Nuc) * (E2Fp_Rbu_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhRb_4_Nuc : CycA_Nuc + Rbu_Nuc -> CycA_Nuc + Rbp_Nuc; kPhRb * (CycA_Nuc/V_Nuc) * (Rbu_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhRb_5_Nuc : CycBu_Nuc + Rbu_Nuc -> CycBu_Nuc + Rbp_Nuc; kPhRb * (CycBu_Nuc/V_Nuc) * (Rbu_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhE2f_0_Nuc : E2Fu_Nuc + CycA_Nuc -> E2Fp_Nuc + CycA_Nuc; kPhE2f * (E2Fu_Nuc/V_Nuc) * (CycA_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhE2f_1_Nuc : CycA_Nuc + E2Fu_Rbu_Nuc -> CycA_Nuc + E2Fp_Rbu_Nuc; kPhE2f * (CycA_Nuc/V_Nuc) * (E2Fu_Rbu_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhE2f_2_Nuc : E2Fu_Nuc + CycBu_Nuc -> E2Fp_Nuc + CycBu_Nuc; kPhE2f * (E2Fu_Nuc/V_Nuc) * (CycBu_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhE2f_3_Nuc : CycBu_Nuc + E2Fu_Rbu_Nuc -> CycBu_Nuc + E2Fp_Rbu_Nuc; kPhE2f * (CycBu_Nuc/V_Nuc) * (E2Fu_Rbu_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDpE2f1_0_Nuc : E2Fp_Nuc -> E2Fu_Nuc; kDpE2f1 * (E2Fp_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDpE2f1_1_Nuc : E2Fp_Rbu_Nuc -> E2Fu_Rbu_Nuc; kDpE2f1 * (E2Fp_Rbu_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDpE2f2_0_Nuc : E2Fp_Nuc + B55_Nuc -> E2Fu_Nuc + B55_Nuc; kDpE2f2 * (E2Fp_Nuc/V_Nuc) * (B55_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDpE2f2_1_Nuc : E2Fp_Rbu_Nuc + B55_Nuc -> E2Fu_Rbu_Nuc + B55_Nuc; kDpE2f2 * (E2Fp_Rbu_Nuc/V_Nuc) * (B55_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeE2f2_0_Nuc : E2Fp_Nuc + Skp2_Nuc -> Skp2_Nuc; kDeE2f2 * (E2Fp_Nuc/V_Nuc) * (Skp2_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeE2f2_1_Nuc : E2Fp_Rbu_Nuc + Skp2_Nuc -> Rbu_Nuc + Skp2_Nuc; kDeE2f2 * (E2Fp_Rbu_Nuc/V_Nuc) * (Skp2_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeCe_0_Nuc : CycE_Nuc ->; kDeCe * (CycE_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeCe_1_Nuc : CycE_p21u_Nuc -> p21u_Nuc; kDeCe * (CycE_p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeCe_2_Nuc : CycE_p27u_Nuc -> p27u_Nuc; kDeCe * (CycE_p27u_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeCe_3_Nuc : CycE_p27p_Nuc -> p27p_Nuc; kDeCe * (CycE_p27p_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kPhCeE_0_Nuc : 2 CycE_Nuc -> CycE_Nuc; kPhCeE * (CycE_Nuc/V_Nuc) * (CycE_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhCeE_1_Nuc : CycE_Nuc + CycE_p21u_Nuc -> CycE_Nuc + p21u_Nuc; kPhCeE * (CycE_Nuc/V_Nuc) * (CycE_p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhCeE_2_Nuc : CycE_Nuc + CycE_p27u_Nuc -> CycE_Nuc + p27u_Nuc; kPhCeE * (CycE_Nuc/V_Nuc) * (CycE_p27u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhCeE_3_Nuc : CycE_Nuc + CycE_p27p_Nuc -> CycE_Nuc + p27p_Nuc; kPhCeE * (CycE_Nuc/V_Nuc) * (CycE_p27p_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDpRb_0_Nuc : Rbp_Nuc -> Rbu_Nuc; kDpRb * (Rbp_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDpApc_1_0_Nuc : APCp_Cdc20_Nuc -> APCu_Nuc + Cdc20_Nuc; kDpApc_1 * (APCp_Cdc20_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDpApc_1_1_Nuc : APCp_Nuc -> APCu_Nuc; kDpApc_1 * (APCp_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDpApc_1_2_Nuc : APCp_Emi1_Cdh1_Nuc -> APCu_Emi1_Cdh1_Nuc; kDpApc_1 * (APCp_Emi1_Cdh1_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDpApc_1_3_Nuc : APCp_Cdh1_Nuc -> APCu_Cdh1_Nuc; kDpApc_1 * (APCp_Cdh1_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDpApc_2_0_Nuc : B55_Nuc + APCp_Cdc20_Nuc -> B55_Nuc + APCu_Nuc + Cdc20_Nuc; kDpApc_2 * (B55_Nuc/V_Nuc) * (APCp_Cdc20_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDpApc_2_1_Nuc : B55_Nuc + APCp_Nuc -> B55_Nuc + APCu_Nuc; kDpApc_2 * (B55_Nuc/V_Nuc) * (APCp_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDpApc_2_2_Nuc : B55_Nuc + APCp_Emi1_Cdh1_Nuc -> B55_Nuc + APCu_Emi1_Cdh1_Nuc; kDpApc_2 * (B55_Nuc/V_Nuc) * (APCp_Emi1_Cdh1_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDpApc_2_3_Nuc : B55_Nuc + APCp_Cdh1_Nuc -> B55_Nuc + APCu_Cdh1_Nuc; kDpApc_2 * (B55_Nuc/V_Nuc) * (APCp_Cdh1_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhApcA_0_Nuc : CycA_Nuc + APCu_Nuc -> CycA_Nuc + APCp_Nuc; kPhApcA * (CycA_Nuc/V_Nuc) * (APCu_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhApcA_1_Nuc : CycA_Nuc + APCu_Cdh1_Nuc -> CycA_Nuc + APCp_Cdh1_Nuc; kPhApcA * (CycA_Nuc/V_Nuc) * (APCu_Cdh1_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhApcA_2_Nuc : CycA_Nuc + APCu_Emi1_Cdh1_Nuc -> CycA_Nuc + APCp_Emi1_Cdh1_Nuc; kPhApcA * (CycA_Nuc/V_Nuc) * (APCu_Emi1_Cdh1_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhApcA_3_Nuc : CycBu_Nuc + APCu_Nuc -> CycBu_Nuc + APCp_Nuc; kPhApcA * (CycBu_Nuc/V_Nuc) * (APCu_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhApcA_4_Nuc : CycBu_Nuc + APCu_Cdh1_Nuc -> CycBu_Nuc + APCp_Cdh1_Nuc; kPhApcA * (CycBu_Nuc/V_Nuc) * (APCu_Cdh1_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhApcA_5_Nuc : CycBu_Nuc + APCu_Emi1_Cdh1_Nuc -> CycBu_Nuc + APCp_Emi1_Cdh1_Nuc; kPhApcA * (CycBu_Nuc/V_Nuc) * (APCu_Emi1_Cdh1_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhCdhA_0_Nuc : CycA_Nuc + APCu_Cdh1_Nuc -> CycA_Nuc + APCu_Nuc + Cdh1p_Nuc; kPhCdhA * (CycA_Nuc/V_Nuc) * (APCu_Cdh1_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhCdhA_1_Nuc : CycA_Nuc + APCp_Cdh1_Nuc -> CycA_Nuc + APCp_Nuc + Cdh1p_Nuc; kPhCdhA * (CycA_Nuc/V_Nuc) * (APCp_Cdh1_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhCdhA_2_Nuc : CycA_Nuc + Cdh1u_Nuc -> CycA_Nuc + Cdh1p_Nuc; kPhCdhA * (CycA_Nuc/V_Nuc) * (Cdh1u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhCAEE_0_Nuc : CycE_Nuc + APCu_Emi1_Cdh1_Nuc -> CycE_Nuc + APCu_Nuc + Cdh1p_Nuc + Emi1u_Nuc; kPhCAEE * (CycE_Nuc/V_Nuc) * (APCu_Emi1_Cdh1_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhCAEE_1_Nuc : CycE_Nuc + APCp_Emi1_Cdh1_Nuc -> CycE_Nuc + APCp_Nuc + Cdh1p_Nuc + Emi1u_Nuc; kPhCAEE * (CycE_Nuc/V_Nuc) * (APCp_Emi1_Cdh1_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhCAEA_0_Nuc : CycA_Nuc + APCu_Emi1_Cdh1_Nuc -> CycA_Nuc + APCu_Nuc + Cdh1p_Nuc + Emi1u_Nuc; kPhCAEA * (CycA_Nuc/V_Nuc) * (APCu_Emi1_Cdh1_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhCAEA_1_Nuc : CycA_Nuc + APCp_Emi1_Cdh1_Nuc -> CycA_Nuc + APCp_Nuc + Cdh1p_Nuc + Emi1u_Nuc; kPhCAEA * (CycA_Nuc/V_Nuc) * (APCp_Emi1_Cdh1_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhCAEB_0_Nuc : CycBu_Nuc + APCu_Emi1_Cdh1_Nuc -> CycBu_Nuc + APCu_Nuc + Cdh1p_Nuc + Emi1u_Nuc; kPhCAEB * (CycBu_Nuc/V_Nuc) * (APCu_Emi1_Cdh1_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhCAEB_1_Nuc : CycBu_Nuc + APCp_Emi1_Cdh1_Nuc -> CycBu_Nuc + APCp_Nuc + Cdh1p_Nuc + Emi1u_Nuc; kPhCAEB * (CycBu_Nuc/V_Nuc) * (APCp_Emi1_Cdh1_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhCdhE_0_Nuc : CycE_Nuc + APCu_Cdh1_Nuc -> CycE_Nuc + APCu_Nuc + Cdh1p_Nuc; kPhCdhE * (CycE_Nuc/V_Nuc) * (APCu_Cdh1_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhCdhE_1_Nuc : CycE_Nuc + APCp_Cdh1_Nuc -> CycE_Nuc + APCp_Nuc + Cdh1p_Nuc; kPhCdhE * (CycE_Nuc/V_Nuc) * (APCp_Cdh1_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhCdhE_2_Nuc : CycE_Nuc + Cdh1u_Nuc -> CycE_Nuc + Cdh1p_Nuc; kPhCdhE * (CycE_Nuc/V_Nuc) * (Cdh1u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeEmi1_0_Nuc : APCu_Emi1_Cdh1_Nuc -> APCu_Cdh1_Nuc; kDeEmi1 * (APCu_Emi1_Cdh1_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeEmi1_1_Nuc : Emi1u_Nuc ->; kDeEmi1 * (Emi1u_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeEmi1_2_Nuc : APCp_Emi1_Cdh1_Nuc -> APCp_Cdh1_Nuc; kDeEmi1 * (APCp_Emi1_Cdh1_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeEmi1_3_Nuc : Emi1p_Nuc ->; kDeEmi1 * (Emi1p_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeEmi2_0_Nuc : APCu_Emi1_Cdh1_Nuc -> APCu_Cdh1_Nuc; kDeEmi2 * (APCu_Emi1_Cdh1_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeEmi2_1_Nuc : APCp_Emi1_Cdh1_Nuc -> APCp_Cdh1_Nuc; kDeEmi2 * (APCp_Emi1_Cdh1_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kPhEmiA_0_Nuc : CycA_Nuc + APCu_Emi1_Cdh1_Nuc -> CycA_Nuc + APCu_Cdh1_Nuc + Emi1p_Nuc; kPhEmiA * (CycA_Nuc/V_Nuc) * (APCu_Emi1_Cdh1_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhEmiA_1_Nuc : CycA_Nuc + APCp_Emi1_Cdh1_Nuc -> CycA_Nuc + APCp_Cdh1_Nuc + Emi1p_Nuc; kPhEmiA * (CycA_Nuc/V_Nuc) * (APCp_Emi1_Cdh1_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhEmiA_2_Nuc : CycA_Nuc + Emi1u_Nuc -> CycA_Nuc + Emi1p_Nuc; kPhEmiA * (CycA_Nuc/V_Nuc) * (Emi1u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhEmiB_0_Nuc : CycBu_Nuc + APCu_Emi1_Cdh1_Nuc -> CycBu_Nuc + APCu_Cdh1_Nuc + Emi1p_Nuc; kPhEmiB * (CycBu_Nuc/V_Nuc) * (APCu_Emi1_Cdh1_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhEmiB_1_Nuc : CycBu_Nuc + APCp_Emi1_Cdh1_Nuc -> CycBu_Nuc + APCp_Cdh1_Nuc + Emi1p_Nuc; kPhEmiB * (CycBu_Nuc/V_Nuc) * (APCp_Emi1_Cdh1_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhEmiB_2_Nuc : CycBu_Nuc + Emi1u_Nuc -> CycBu_Nuc + Emi1p_Nuc; kPhEmiB * (CycBu_Nuc/V_Nuc) * (Emi1u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDpEmi_0_Nuc : Emi1p_Nuc -> Emi1u_Nuc; kDpEmi * (Emi1p_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeEmi3_0_Nuc : Emi1p_Nuc ->; kDeEmi3 * (Emi1p_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kPhCdhB_0_Nuc : CycBu_Nuc + Cdh1u_Nuc -> CycBu_Nuc + Cdh1p_Nuc; kPhCdhB * (CycBu_Nuc/V_Nuc) * (Cdh1u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhCdhB_1_Nuc : CycBu_Nuc + APCu_Cdh1_Nuc -> CycBu_Nuc + APCu_Nuc + Cdh1p_Nuc; kPhCdhB * (CycBu_Nuc/V_Nuc) * (APCu_Cdh1_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhCdhB_2_Nuc : CycBu_Nuc + APCp_Cdh1_Nuc -> CycBu_Nuc + APCp_Nuc + Cdh1p_Nuc; kPhCdhB * (CycBu_Nuc/V_Nuc) * (APCp_Cdh1_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDpCdh_0_Nuc : Cdh1p_Nuc -> Cdh1u_Nuc; kDpCdh * (Cdh1p_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeCa1_0_Nuc : CycA_Nuc ->; kDeCa1 * (CycA_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeCa1_1_Nuc : CycA_p21u_Nuc -> p21u_Nuc; kDeCa1 * (CycA_p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeCa1_2_Nuc : CycA_p27u_Nuc -> p27u_Nuc; kDeCa1 * (CycA_p27u_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeCa1_3_Nuc : CycA_p27p_Nuc -> p27p_Nuc; kDeCa1 * (CycA_p27p_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kPhCeA_0_Nuc : CycE_Nuc + CycA_Nuc -> CycA_Nuc; kPhCeA * (CycE_Nuc/V_Nuc) * (CycA_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhCeA_1_Nuc : CycA_Nuc + CycE_p21u_Nuc -> CycA_Nuc + p21u_Nuc; kPhCeA * (CycA_Nuc/V_Nuc) * (CycE_p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhCeA_2_Nuc : CycA_Nuc + CycE_p27u_Nuc -> CycA_Nuc + p27u_Nuc; kPhCeA * (CycA_Nuc/V_Nuc) * (CycE_p27u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhCeA_3_Nuc : CycA_Nuc + CycE_p27p_Nuc -> CycA_Nuc + p27p_Nuc; kPhCeA * (CycA_Nuc/V_Nuc) * (CycE_p27p_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeCa2_0_Nuc : CycA_Nuc + APCu_Cdh1_Nuc -> APCu_Cdh1_Nuc; kDeCa2 * (CycA_Nuc/V_Nuc) * (APCu_Cdh1_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeCa2_1_Nuc : CycA_Nuc + APCp_Cdh1_Nuc -> APCp_Cdh1_Nuc; kDeCa2 * (CycA_Nuc/V_Nuc) * (APCp_Cdh1_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeCa2_2_Nuc : APCu_Cdh1_Nuc + CycA_p21u_Nuc -> APCu_Cdh1_Nuc + p21u_Nuc; kDeCa2 * (APCu_Cdh1_Nuc/V_Nuc) * (CycA_p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeCa2_3_Nuc : APCp_Cdh1_Nuc + CycA_p21u_Nuc -> APCp_Cdh1_Nuc + p21u_Nuc; kDeCa2 * (APCp_Cdh1_Nuc/V_Nuc) * (CycA_p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeCa2_4_Nuc : APCu_Cdh1_Nuc + CycA_p27u_Nuc -> APCu_Cdh1_Nuc + p27u_Nuc; kDeCa2 * (APCu_Cdh1_Nuc/V_Nuc) * (CycA_p27u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeCa2_5_Nuc : APCp_Cdh1_Nuc + CycA_p27u_Nuc -> APCp_Cdh1_Nuc + p27u_Nuc; kDeCa2 * (APCp_Cdh1_Nuc/V_Nuc) * (CycA_p27u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeCa2_6_Nuc : APCu_Cdh1_Nuc + CycA_p27p_Nuc -> APCu_Cdh1_Nuc + p27p_Nuc; kDeCa2 * (APCu_Cdh1_Nuc/V_Nuc) * (CycA_p27p_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeCa2_7_Nuc : APCp_Cdh1_Nuc + CycA_p27p_Nuc -> APCp_Cdh1_Nuc + p27p_Nuc; kDeCa2 * (APCp_Cdh1_Nuc/V_Nuc) * (CycA_p27p_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeCa3_0_Nuc : CycA_Nuc + APCp_Cdc20_Nuc -> APCp_Cdc20_Nuc; kDeCa3 * (CycA_Nuc/V_Nuc) * (APCp_Cdc20_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeCa3_1_Nuc : APCp_Cdc20_Nuc + CycA_p21u_Nuc -> APCp_Cdc20_Nuc + p21u_Nuc; kDeCa3 * (APCp_Cdc20_Nuc/V_Nuc) * (CycA_p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeCa3_2_Nuc : APCp_Cdc20_Nuc + CycA_p27u_Nuc -> APCp_Cdc20_Nuc + p27u_Nuc; kDeCa3 * (APCp_Cdc20_Nuc/V_Nuc) * (CycA_p27u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeCa3_3_Nuc : APCp_Cdc20_Nuc + CycA_p27p_Nuc -> APCp_Cdc20_Nuc + p27p_Nuc; kDeCa3 * (APCp_Cdc20_Nuc/V_Nuc) * (CycA_p27p_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeFox1_0_Nuc : FoxM1u_Nuc ->; kDeFox1 * (FoxM1u_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeFox1_1_Nuc : FoxM1p_Nuc ->; kDeFox1 * (FoxM1p_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeFox2_0_Nuc : APCu_Cdh1_Nuc + FoxM1u_Nuc -> APCu_Cdh1_Nuc; kDeFox2 * (APCu_Cdh1_Nuc/V_Nuc) * (FoxM1u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeFox2_1_Nuc : APCp_Cdh1_Nuc + FoxM1u_Nuc -> APCp_Cdh1_Nuc; kDeFox2 * (APCp_Cdh1_Nuc/V_Nuc) * (FoxM1u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeFox2_2_Nuc : APCu_Cdh1_Nuc + FoxM1p_Nuc -> APCu_Cdh1_Nuc; kDeFox2 * (APCu_Cdh1_Nuc/V_Nuc) * (FoxM1p_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeFox2_3_Nuc : APCp_Cdh1_Nuc + FoxM1p_Nuc -> APCp_Cdh1_Nuc; kDeFox2 * (APCp_Cdh1_Nuc/V_Nuc) * (FoxM1p_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhFoxE_0_Nuc : CycE_Nuc + FoxM1u_Nuc -> CycE_Nuc + FoxM1p_Nuc; kPhFoxE * (CycE_Nuc/V_Nuc) * (FoxM1u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhFoxA_0_Nuc : CycA_Nuc + FoxM1u_Nuc -> CycA_Nuc + FoxM1p_Nuc; kPhFoxA * (CycA_Nuc/V_Nuc) * (FoxM1u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhFoxB_0_Nuc : CycBu_Nuc + FoxM1u_Nuc -> CycBu_Nuc + FoxM1p_Nuc; kPhFoxB * (CycBu_Nuc/V_Nuc) * (FoxM1u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDpFox_0_Nuc : FoxM1p_Nuc -> FoxM1u_Nuc; kDpFox * (FoxM1p_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeCb1_0_Nuc : CycBu_Nuc ->; kDeCb1 * (CycBu_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeCb1_1_Nuc : CycBp_Nuc ->; kDeCb1 * (CycBp_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeCb1_2_Nuc : CycBu_p21u_Nuc -> p21u_Nuc; kDeCb1 * (CycBu_p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeCb1_3_Nuc : CycBp_p21u_Nuc -> p21u_Nuc; kDeCb1 * (CycBp_p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeCb2_0_Nuc : CycBu_Nuc + APCu_Cdh1_Nuc -> APCu_Cdh1_Nuc; kDeCb2 * (CycBu_Nuc/V_Nuc) * (APCu_Cdh1_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeCb2_1_Nuc : CycBu_Nuc + APCp_Cdh1_Nuc -> APCp_Cdh1_Nuc; kDeCb2 * (CycBu_Nuc/V_Nuc) * (APCp_Cdh1_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeCb2_2_Nuc : APCu_Cdh1_Nuc + CycBp_Nuc -> APCu_Cdh1_Nuc; kDeCb2 * (APCu_Cdh1_Nuc/V_Nuc) * (CycBp_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeCb2_3_Nuc : APCp_Cdh1_Nuc + CycBp_Nuc -> APCp_Cdh1_Nuc; kDeCb2 * (APCp_Cdh1_Nuc/V_Nuc) * (CycBp_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeCb2_4_Nuc : APCu_Cdh1_Nuc + CycBu_p21u_Nuc -> APCu_Cdh1_Nuc + p21u_Nuc; kDeCb2 * (APCu_Cdh1_Nuc/V_Nuc) * (CycBu_p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeCb2_5_Nuc : APCp_Cdh1_Nuc + CycBu_p21u_Nuc -> APCp_Cdh1_Nuc + p21u_Nuc; kDeCb2 * (APCp_Cdh1_Nuc/V_Nuc) * (CycBu_p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeCb2_6_Nuc : APCu_Cdh1_Nuc + CycBp_p21u_Nuc -> APCu_Cdh1_Nuc + p21u_Nuc; kDeCb2 * (APCu_Cdh1_Nuc/V_Nuc) * (CycBp_p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeCb2_7_Nuc : APCp_Cdh1_Nuc + CycBp_p21u_Nuc -> APCp_Cdh1_Nuc + p21u_Nuc; kDeCb2 * (APCp_Cdh1_Nuc/V_Nuc) * (CycBp_p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeCb3_0_Nuc : CycBu_Nuc + APCp_Cdc20_Nuc -> APCp_Cdc20_Nuc; kDeCb3 * (CycBu_Nuc/V_Nuc) * (APCp_Cdc20_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeCb3_1_Nuc : APCp_Cdc20_Nuc + CycBp_Nuc -> APCp_Cdc20_Nuc; kDeCb3 * (APCp_Cdc20_Nuc/V_Nuc) * (CycBp_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeCb3_2_Nuc : APCp_Cdc20_Nuc + CycBu_p21u_Nuc -> APCp_Cdc20_Nuc + p21u_Nuc; kDeCb3 * (APCp_Cdc20_Nuc/V_Nuc) * (CycBu_p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeCb3_3_Nuc : APCp_Cdc20_Nuc + CycBp_p21u_Nuc -> APCp_Cdc20_Nuc + p21u_Nuc; kDeCb3 * (APCp_Cdc20_Nuc/V_Nuc) * (CycBp_p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeCdc_1_0_Nuc : Cdc20_Nuc ->; kDeCdc_1 * (Cdc20_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeCdc_1_1_Nuc : APCp_Cdc20_Nuc -> APCp_Nuc; kDeCdc_1 * (APCp_Cdc20_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeCdc_2_0_Nuc : Cdc20_Nuc + APCu_Cdh1_Nuc -> APCu_Cdh1_Nuc; kDeCdc_2 * (Cdc20_Nuc/V_Nuc) * (APCu_Cdh1_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeCdc_2_1_Nuc : Cdc20_Nuc + APCp_Cdh1_Nuc -> APCp_Cdh1_Nuc; kDeCdc_2 * (Cdc20_Nuc/V_Nuc) * (APCp_Cdh1_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeCdc_2_2_Nuc : APCp_Cdc20_Nuc + APCu_Cdh1_Nuc -> APCp_Nuc + APCu_Cdh1_Nuc; kDeCdc_2 * (APCp_Cdc20_Nuc/V_Nuc) * (APCu_Cdh1_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeCdc_2_3_Nuc : APCp_Cdc20_Nuc + APCp_Cdh1_Nuc -> APCp_Nuc + APCp_Cdh1_Nuc; kDeCdc_2 * (APCp_Cdc20_Nuc/V_Nuc) * (APCp_Cdh1_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kWee2_0_Nuc : CycBu_Nuc + Wee1u_Nuc -> Wee1u_Nuc + CycBp_Nuc; kWee2 * (CycBu_Nuc/V_Nuc) * (Wee1u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kWee2_1_Nuc : Wee1u_Nuc + CycBu_p21u_Nuc -> Wee1u_Nuc + CycBp_p21u_Nuc; kWee2 * (Wee1u_Nuc/V_Nuc) * (CycBu_p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kWee1_0_Nuc : CycBu_Nuc + Wee1p_Nuc -> CycBp_Nuc + Wee1p_Nuc; kWee1 * (CycBu_Nuc/V_Nuc) * (Wee1p_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kWee1_1_Nuc : Wee1p_Nuc + CycBu_p21u_Nuc -> Wee1p_Nuc + CycBp_p21u_Nuc; kWee1 * (Wee1p_Nuc/V_Nuc) * (CycBu_p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kCdc25_2_0_Nuc : CycBp_Nuc + Cdc25p_Nuc -> CycBu_Nuc + Cdc25p_Nuc; kCdc25_2 * (CycBp_Nuc/V_Nuc) * (Cdc25p_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kCdc25_2_1_Nuc : Cdc25p_Nuc + CycBp_p21u_Nuc -> Cdc25p_Nuc + CycBu_p21u_Nuc; kCdc25_2 * (Cdc25p_Nuc/V_Nuc) * (CycBp_p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kCdc25_1_0_Nuc : CycBp_Nuc + Cdc25u_Nuc -> CycBu_Nuc + Cdc25u_Nuc; kCdc25_1 * (CycBp_Nuc/V_Nuc) * (Cdc25u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kCdc25_1_1_Nuc : Cdc25u_Nuc + CycBp_p21u_Nuc -> Cdc25u_Nuc + CycBu_p21u_Nuc; kCdc25_1 * (Cdc25u_Nuc/V_Nuc) * (CycBp_p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhC25B_0_Nuc : CycBu_Nuc + Cdc25u_Nuc -> CycBu_Nuc + Cdc25p_Nuc; kPhC25B * (CycBu_Nuc/V_Nuc) * (Cdc25u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhC25A_0_Nuc : CycA_Nuc + Cdc25u_Nuc -> CycA_Nuc + Cdc25p_Nuc; kPhC25A * (CycA_Nuc/V_Nuc) * (Cdc25u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDpCdc25_0_Nuc : B55_Nuc + Cdc25p_Nuc -> B55_Nuc + Cdc25u_Nuc; kDpCdc25 * (B55_Nuc/V_Nuc) * (Cdc25p_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDpWee_0_Nuc : B55_Nuc + Wee1p_Nuc -> B55_Nuc + Wee1u_Nuc; kDpWee * (B55_Nuc/V_Nuc) * (Wee1p_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhWeeA_0_Nuc : CycA_Nuc + Wee1u_Nuc -> CycA_Nuc + Wee1p_Nuc; kPhWeeA * (CycA_Nuc/V_Nuc) * (Wee1u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhWeeB_0_Nuc : CycBu_Nuc + Wee1u_Nuc -> CycBu_Nuc + Wee1p_Nuc; kPhWeeB * (CycBu_Nuc/V_Nuc) * (Wee1u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhGw_0_Nuc : CycBu_Nuc + Gwlu_Nuc -> CycBu_Nuc + Gwlp_Nuc; kPhGw * (CycBu_Nuc/V_Nuc) * (Gwlu_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDpGw1_0_Nuc : Gwlp_Nuc -> Gwlu_Nuc; kDpGw1 * (Gwlp_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDpGw2_0_Nuc : B55_Nuc + Gwlp_Nuc -> B55_Nuc + Gwlu_Nuc; kDpGw2 * (B55_Nuc/V_Nuc) * (Gwlp_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhEnsa_0_Nuc : Gwlp_Nuc + Ensau_Nuc -> Gwlp_Nuc + Ensap_Nuc; kPhEnsa * (Gwlp_Nuc/V_Nuc) * (Ensau_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDpEnsa_0_Nuc : Ensap_B55_Nuc -> B55_Nuc + Ensau_Nuc; kDpEnsa * (Ensap_B55_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kAsE2fRb_0_Nuc : E2Fu_Nuc + Rbu_Nuc -> E2Fu_Rbu_Nuc; kAsE2fRb * (E2Fu_Nuc/V_Nuc) * (Rbu_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kAsE2fRb_1_Nuc : E2Fp_Nuc + Rbu_Nuc -> E2Fp_Rbu_Nuc; kAsE2fRb * (E2Fp_Nuc/V_Nuc) * (Rbu_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDiE2fRb_0_Nuc : E2Fu_Rbu_Nuc -> E2Fu_Nuc + Rbu_Nuc; kDiE2fRb * (E2Fu_Rbu_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDiE2fRb_1_Nuc : E2Fp_Rbu_Nuc -> E2Fp_Nuc + Rbu_Nuc; kDiE2fRb * (E2Fp_Rbu_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kAsACdh_0_Nuc : APCu_Nuc + Cdh1u_Nuc -> APCu_Cdh1_Nuc; kAsACdh * (APCu_Nuc/V_Nuc) * (Cdh1u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kAsACdh_1_Nuc : APCp_Nuc + Cdh1u_Nuc -> APCp_Cdh1_Nuc; kAsACdh * (APCp_Nuc/V_Nuc) * (Cdh1u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDiACdh_0_Nuc : APCu_Cdh1_Nuc -> APCu_Nuc + Cdh1u_Nuc; kDiACdh * (APCu_Cdh1_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDiACdh_1_Nuc : APCp_Cdh1_Nuc -> APCp_Nuc + Cdh1u_Nuc; kDiACdh * (APCp_Cdh1_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kAsACE_0_Nuc : APCu_Cdh1_Nuc + Emi1u_Nuc -> APCu_Emi1_Cdh1_Nuc; kAsACE * (APCu_Cdh1_Nuc/V_Nuc) * (Emi1u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kAsACE_1_Nuc : Emi1u_Nuc + APCp_Cdh1_Nuc -> APCp_Emi1_Cdh1_Nuc; kAsACE * (Emi1u_Nuc/V_Nuc) * (APCp_Cdh1_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDiACE_0_Nuc : APCu_Emi1_Cdh1_Nuc -> APCu_Cdh1_Nuc + Emi1u_Nuc; kDiACE * (APCu_Emi1_Cdh1_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDiACE_1_Nuc : APCp_Emi1_Cdh1_Nuc -> Emi1u_Nuc + APCp_Cdh1_Nuc; kDiACE * (APCp_Emi1_Cdh1_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kAspACdc_0_Nuc : Cdc20_Nuc + APCp_Nuc -> APCp_Cdc20_Nuc; kAspACdc * (Cdc20_Nuc/V_Nuc) * (APCp_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDipACdc_0_Nuc : APCp_Cdc20_Nuc -> Cdc20_Nuc + APCp_Nuc; kDipACdc * (APCp_Cdc20_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kAspEB55_0_Nuc : B55_Nuc + Ensap_Nuc -> Ensap_B55_Nuc; kAspEB55 * (B55_Nuc/V_Nuc) * (Ensap_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDipEB55_0_Nuc : Ensap_B55_Nuc -> B55_Nuc + Ensap_Nuc; kDipEB55 * (Ensap_B55_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeSkp2_1_0_Nuc : Skp2_Nuc ->; kDeSkp2_1 * (Skp2_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeSkp2_2_0_Nuc : APCu_Cdh1_Nuc + Skp2_Nuc -> APCu_Cdh1_Nuc; kDeSkp2_2 * (APCu_Cdh1_Nuc/V_Nuc) * (Skp2_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeSkp2_2_1_Nuc : APCp_Cdh1_Nuc + Skp2_Nuc -> APCp_Cdh1_Nuc; kDeSkp2_2 * (APCp_Cdh1_Nuc/V_Nuc) * (Skp2_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeCDKN1A_1_0_Nuc : p21u_Nuc ->; kDeCDKN1A_1 * (p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeCDKN1A_1_1_Nuc : CycA_p21u_Nuc -> CycA_Nuc; kDeCDKN1A_1 * (CycA_p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeCDKN1A_1_2_Nuc : CycE_p21u_Nuc -> CycE_Nuc; kDeCDKN1A_1 * (CycE_p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeCDKN1A_1_3_Nuc : CycBu_p21u_Nuc -> CycBu_Nuc; kDeCDKN1A_1 * (CycBu_p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeCDKN1A_1_4_Nuc : CycBp_p21u_Nuc -> CycBp_Nuc; kDeCDKN1A_1 * (CycBp_p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeCDKN1A_1_5_Nuc : p21p_Nuc ->; kDeCDKN1A_1 * (p21p_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeCDKN1A_2_0_Nuc : Skp2_Nuc + p21u_Nuc -> Skp2_Nuc; kDeCDKN1A_2 * (Skp2_Nuc/V_Nuc) * (p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeCDKN1A_2_1_Nuc : Skp2_Nuc + p21p_Nuc -> Skp2_Nuc; kDeCDKN1A_2 * (Skp2_Nuc/V_Nuc) * (p21p_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeCDKN1A_2_2_Nuc : Skp2_Nuc + CycA_p21u_Nuc -> CycA_Nuc + Skp2_Nuc; kDeCDKN1A_2 * (Skp2_Nuc/V_Nuc) * (CycA_p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeCDKN1A_2_3_Nuc : Skp2_Nuc + CycE_p21u_Nuc -> CycE_Nuc + Skp2_Nuc; kDeCDKN1A_2 * (Skp2_Nuc/V_Nuc) * (CycE_p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeCDKN1A_2_4_Nuc : Skp2_Nuc + CycBu_p21u_Nuc -> CycBu_Nuc + Skp2_Nuc; kDeCDKN1A_2 * (Skp2_Nuc/V_Nuc) * (CycBu_p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeCDKN1A_2_5_Nuc : Skp2_Nuc + CycBp_p21u_Nuc -> CycBp_Nuc + Skp2_Nuc; kDeCDKN1A_2 * (Skp2_Nuc/V_Nuc) * (CycBp_p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kAsCdkn1aC_0_Nuc : CycA_Nuc + p21u_Nuc -> CycA_p21u_Nuc; kAsCdkn1aC * (CycA_Nuc/V_Nuc) * (p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kAsCdkn1aC_1_Nuc : CycE_Nuc + p21u_Nuc -> CycE_p21u_Nuc; kAsCdkn1aC * (CycE_Nuc/V_Nuc) * (p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kAsCdkn1aC_2_Nuc : CycBu_Nuc + p21u_Nuc -> CycBu_p21u_Nuc; kAsCdkn1aC * (CycBu_Nuc/V_Nuc) * (p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kAsCdkn1aC_3_Nuc : CycBp_Nuc + p21u_Nuc -> CycBp_p21u_Nuc; kAsCdkn1aC * (CycBp_Nuc/V_Nuc) * (p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhCDKN1AByCe_0_Nuc : CycE_Nuc + p21u_Nuc -> CycE_Nuc + p21p_Nuc; kPhCDKN1AByCe * (CycE_Nuc/V_Nuc) * (p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhCDKN1AByCe_1_Nuc : CycE_Nuc + CycA_p21u_Nuc -> CycE_Nuc + CycA_Nuc + p21p_Nuc; kPhCDKN1AByCe * (CycE_Nuc/V_Nuc) * (CycA_p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhCDKN1AByCe_2_Nuc : CycE_Nuc + CycE_p21u_Nuc -> 2 CycE_Nuc + p21p_Nuc; kPhCDKN1AByCe * (CycE_Nuc/V_Nuc) * (CycE_p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhCDKN1AByCe_3_Nuc : CycE_Nuc + CycBu_p21u_Nuc -> CycE_Nuc + CycBu_Nuc + p21p_Nuc; kPhCDKN1AByCe * (CycE_Nuc/V_Nuc) * (CycBu_p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhCDKN1AByCe_4_Nuc : CycE_Nuc + CycBp_p21u_Nuc -> CycE_Nuc + CycBp_Nuc + p21p_Nuc; kPhCDKN1AByCe * (CycE_Nuc/V_Nuc) * (CycBp_p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhCDKN1AByCa_0_Nuc : CycA_Nuc + p21u_Nuc -> CycA_Nuc + p21p_Nuc; kPhCDKN1AByCa * (CycA_Nuc/V_Nuc) * (p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhCDKN1AByCa_1_Nuc : CycA_Nuc + CycA_p21u_Nuc -> 2 CycA_Nuc + p21p_Nuc; kPhCDKN1AByCa * (CycA_Nuc/V_Nuc) * (CycA_p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhCDKN1AByCa_2_Nuc : CycA_Nuc + CycE_p21u_Nuc -> CycE_Nuc + CycA_Nuc + p21p_Nuc; kPhCDKN1AByCa * (CycA_Nuc/V_Nuc) * (CycE_p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhCDKN1AByCa_3_Nuc : CycA_Nuc + CycBu_p21u_Nuc -> CycA_Nuc + CycBu_Nuc + p21p_Nuc; kPhCDKN1AByCa * (CycA_Nuc/V_Nuc) * (CycBu_p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhCDKN1AByCa_4_Nuc : CycA_Nuc + CycBp_p21u_Nuc -> CycA_Nuc + CycBp_Nuc + p21p_Nuc; kPhCDKN1AByCa * (CycA_Nuc/V_Nuc) * (CycBp_p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhCDKN1AByCb_0_Nuc : CycBu_Nuc + p21u_Nuc -> CycBu_Nuc + p21p_Nuc; kPhCDKN1AByCb * (CycBu_Nuc/V_Nuc) * (p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhCDKN1AByCb_1_Nuc : CycBu_Nuc + CycA_p21u_Nuc -> CycA_Nuc + CycBu_Nuc + p21p_Nuc; kPhCDKN1AByCb * (CycBu_Nuc/V_Nuc) * (CycA_p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhCDKN1AByCb_2_Nuc : CycBu_Nuc + CycE_p21u_Nuc -> CycE_Nuc + CycBu_Nuc + p21p_Nuc; kPhCDKN1AByCb * (CycBu_Nuc/V_Nuc) * (CycE_p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhCDKN1AByCb_3_Nuc : CycBu_Nuc + CycBu_p21u_Nuc -> 2 CycBu_Nuc + p21p_Nuc; kPhCDKN1AByCb * (CycBu_Nuc/V_Nuc) * (CycBu_p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhCDKN1AByCb_4_Nuc : CycBu_Nuc + CycBp_p21u_Nuc -> CycBu_Nuc + CycBp_Nuc + p21p_Nuc; kPhCDKN1AByCb * (CycBu_Nuc/V_Nuc) * (CycBp_p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeCDKN1B_1_0_Nuc : p27u_Nuc ->; kDeCDKN1B_1 * (p27u_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeCDKN1B_1_1_Nuc : CycA_p27u_Nuc -> CycA_Nuc; kDeCDKN1B_1 * (CycA_p27u_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeCDKN1B_1_2_Nuc : CycE_p27u_Nuc -> CycE_Nuc; kDeCDKN1B_1 * (CycE_p27u_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeCDKN1B_1_3_Nuc : p27p_Nuc ->; kDeCDKN1B_1 * (p27p_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeCDKN1B_1_4_Nuc : CycA_p27p_Nuc -> CycA_Nuc; kDeCDKN1B_1 * (CycA_p27p_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeCDKN1B_1_5_Nuc : CycE_p27p_Nuc -> CycE_Nuc; kDeCDKN1B_1 * (CycE_p27p_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kAsCdkn1bC_0_Nuc : CycA_Nuc + p27u_Nuc -> CycA_p27u_Nuc; kAsCdkn1bC * (CycA_Nuc/V_Nuc) * (p27u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kAsCdkn1bC_1_Nuc : CycE_Nuc + p27u_Nuc -> CycE_p27u_Nuc; kAsCdkn1bC * (CycE_Nuc/V_Nuc) * (p27u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kAsCdkn1bC_2_Nuc : CycA_Nuc + p27p_Nuc -> CycA_p27p_Nuc; kAsCdkn1bC * (CycA_Nuc/V_Nuc) * (p27p_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kAsCdkn1bC_3_Nuc : CycE_Nuc + p27p_Nuc -> CycE_p27p_Nuc; kAsCdkn1bC * (CycE_Nuc/V_Nuc) * (p27p_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhCDKN1BByCe_0_Nuc : CycE_Nuc + p27u_Nuc -> CycE_Nuc + p27p_Nuc; kPhCDKN1BByCe * (CycE_Nuc/V_Nuc) * (p27u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhCDKN1BByCe_1_Nuc : CycE_Nuc + CycA_p27u_Nuc -> CycE_Nuc + CycA_p27p_Nuc; kPhCDKN1BByCe * (CycE_Nuc/V_Nuc) * (CycA_p27u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhCDKN1BByCe_2_Nuc : CycE_Nuc + CycE_p27u_Nuc -> CycE_Nuc + CycE_p27p_Nuc; kPhCDKN1BByCe * (CycE_Nuc/V_Nuc) * (CycE_p27u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhCDKN1BByCa_0_Nuc : CycA_Nuc + p27u_Nuc -> CycA_Nuc + p27p_Nuc; kPhCDKN1BByCa * (CycA_Nuc/V_Nuc) * (p27u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhCDKN1BByCa_1_Nuc : CycA_Nuc + CycA_p27u_Nuc -> CycA_Nuc + CycA_p27p_Nuc; kPhCDKN1BByCa * (CycA_Nuc/V_Nuc) * (CycA_p27u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhCDKN1BByCa_2_Nuc : CycA_Nuc + CycE_p27u_Nuc -> CycA_Nuc + CycE_p27p_Nuc; kPhCDKN1BByCa * (CycA_Nuc/V_Nuc) * (CycE_p27u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhCDKN1BByCb_0_Nuc : CycBu_Nuc + p27u_Nuc -> CycBu_Nuc + p27p_Nuc; kPhCDKN1BByCb * (CycBu_Nuc/V_Nuc) * (p27u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhCDKN1BByCb_1_Nuc : CycBu_Nuc + CycA_p27u_Nuc -> CycBu_Nuc + CycA_p27p_Nuc; kPhCDKN1BByCb * (CycBu_Nuc/V_Nuc) * (CycA_p27u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhCDKN1BByCb_2_Nuc : CycBu_Nuc + CycE_p27u_Nuc -> CycBu_Nuc + CycE_p27p_Nuc; kPhCDKN1BByCb * (CycBu_Nuc/V_Nuc) * (CycE_p27u_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDiCdkn1aC_0_Nuc : CycA_p21u_Nuc -> CycA_Nuc + p21u_Nuc; kDiCdkn1aC * (CycA_p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDiCdkn1aC_1_Nuc : CycE_p21u_Nuc -> CycE_Nuc + p21u_Nuc; kDiCdkn1aC * (CycE_p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDiCdkn1aC_2_Nuc : CycBu_p21u_Nuc -> CycBu_Nuc + p21u_Nuc; kDiCdkn1aC * (CycBu_p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDiCdkn1aC_3_Nuc : CycBp_p21u_Nuc -> CycBp_Nuc + p21u_Nuc; kDiCdkn1aC * (CycBp_p21u_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDpCDKN1A_0_Nuc : p21p_Nuc -> p21u_Nuc; kDpCDKN1A * (p21p_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeCDKN1B_2_0_Nuc : Skp2_Nuc + p27p_Nuc -> Skp2_Nuc; kDeCDKN1B_2 * (Skp2_Nuc/V_Nuc) * (p27p_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeCDKN1B_2_1_Nuc : Skp2_Nuc + CycA_p27p_Nuc -> CycA_Nuc + Skp2_Nuc; kDeCDKN1B_2 * (Skp2_Nuc/V_Nuc) * (CycA_p27p_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeCDKN1B_2_2_Nuc : Skp2_Nuc + CycE_p27p_Nuc -> CycE_Nuc + Skp2_Nuc; kDeCDKN1B_2 * (Skp2_Nuc/V_Nuc) * (CycE_p27p_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDiCdkn1bC_0_Nuc : CycA_p27u_Nuc -> CycA_Nuc + p27u_Nuc; kDiCdkn1bC * (CycA_p27u_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDiCdkn1bC_1_Nuc : CycE_p27u_Nuc -> CycE_Nuc + p27u_Nuc; kDiCdkn1bC * (CycE_p27u_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDiCdkn1bC_2_Nuc : CycA_p27p_Nuc -> CycA_Nuc + p27p_Nuc; kDiCdkn1bC * (CycA_p27p_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDiCdkn1bC_3_Nuc : CycE_p27p_Nuc -> CycE_Nuc + p27p_Nuc; kDiCdkn1bC * (CycE_p27p_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDpCDKN1B_0_Nuc : p27p_Nuc -> p27u_Nuc; kDpCDKN1B * (p27p_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDpCDKN1B_1_Nuc : CycA_p27p_Nuc -> CycA_p27u_Nuc; kDpCDKN1B * (CycA_p27p_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDpCDKN1B_2_Nuc : CycE_p27p_Nuc -> CycE_p27u_Nuc; kDpCDKN1B * (CycE_p27p_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kAsFPcb_N0_Nuc : FoxM1p_Nuc + PromB_Nuc -> PromB_FoxM1p_Nuc; kAsFPcb * (FoxM1p_Nuc/V_Nuc) * (PromB_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDiFPcb_N0_Nuc : PromB_FoxM1p_Nuc -> FoxM1p_Nuc + PromB_Nuc; kDiFPcb * (PromB_FoxM1p_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeE2f1_N0_Nuc : PromE_E2Fu_Nuc -> PromE_Nuc; kDeE2f1 * (PromE_E2Fu_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeE2f1_N1_Nuc : PromA_E2Fu_Nuc -> PromA_Nuc; kDeE2f1 * (PromA_E2Fu_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeE2f1_N2_Nuc : PromE2F_E2Fu_Nuc -> PromE2F_Nuc; kDeE2f1 * (PromE2F_E2Fu_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeE2f1_N3_Nuc : PromEmi1_E2Fu_Nuc -> PromEmi1_Nuc; kDeE2f1 * (PromEmi1_E2Fu_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeE2f1_N4_Nuc : PromFoxM1_E2Fu_Nuc -> PromFoxM1_Nuc; kDeE2f1 * (PromFoxM1_E2Fu_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeE2f1_N5_Nuc : PromE_E2Fp_Nuc -> PromE_Nuc; kDeE2f1 * (PromE_E2Fp_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeE2f1_N6_Nuc : PromA_E2Fp_Nuc -> PromA_Nuc; kDeE2f1 * (PromA_E2Fp_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeE2f1_N7_Nuc : PromE2F_E2Fp_Nuc -> PromE2F_Nuc; kDeE2f1 * (PromE2F_E2Fp_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeE2f1_N8_Nuc : PromEmi1_E2Fp_Nuc -> PromEmi1_Nuc; kDeE2f1 * (PromEmi1_E2Fp_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeE2f1_N9_Nuc : PromFoxM1_E2Fp_Nuc -> PromFoxM1_Nuc; kDeE2f1 * (PromFoxM1_E2Fp_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kPhE2f_N0_Nuc : CycA_Nuc + PromE_E2Fu_Nuc -> CycA_Nuc + PromE_E2Fp_Nuc; kPhE2f * (CycA_Nuc/V_Nuc) * (PromE_E2Fu_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhE2f_N1_Nuc : CycA_Nuc + PromA_E2Fu_Nuc -> CycA_Nuc + PromA_E2Fp_Nuc; kPhE2f * (CycA_Nuc/V_Nuc) * (PromA_E2Fu_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhE2f_N2_Nuc : CycA_Nuc + PromE2F_E2Fu_Nuc -> CycA_Nuc + PromE2F_E2Fp_Nuc; kPhE2f * (CycA_Nuc/V_Nuc) * (PromE2F_E2Fu_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhE2f_N3_Nuc : CycA_Nuc + PromEmi1_E2Fu_Nuc -> CycA_Nuc + PromEmi1_E2Fp_Nuc; kPhE2f * (CycA_Nuc/V_Nuc) * (PromEmi1_E2Fu_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhE2f_N4_Nuc : CycA_Nuc + PromFoxM1_E2Fu_Nuc -> CycA_Nuc + PromFoxM1_E2Fp_Nuc; kPhE2f * (CycA_Nuc/V_Nuc) * (PromFoxM1_E2Fu_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhE2f_N5_Nuc : CycBu_Nuc + PromE_E2Fu_Nuc -> CycBu_Nuc + PromE_E2Fp_Nuc; kPhE2f * (CycBu_Nuc/V_Nuc) * (PromE_E2Fu_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhE2f_N6_Nuc : CycBu_Nuc + PromA_E2Fu_Nuc -> CycBu_Nuc + PromA_E2Fp_Nuc; kPhE2f * (CycBu_Nuc/V_Nuc) * (PromA_E2Fu_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhE2f_N7_Nuc : CycBu_Nuc + PromE2F_E2Fu_Nuc -> CycBu_Nuc + PromE2F_E2Fp_Nuc; kPhE2f * (CycBu_Nuc/V_Nuc) * (PromE2F_E2Fu_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhE2f_N8_Nuc : CycBu_Nuc + PromEmi1_E2Fu_Nuc -> CycBu_Nuc + PromEmi1_E2Fp_Nuc; kPhE2f * (CycBu_Nuc/V_Nuc) * (PromEmi1_E2Fu_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kPhE2f_N9_Nuc : CycBu_Nuc + PromFoxM1_E2Fu_Nuc -> CycBu_Nuc + PromFoxM1_E2Fp_Nuc; kPhE2f * (CycBu_Nuc/V_Nuc) * (PromFoxM1_E2Fu_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDpE2f1_N0_Nuc : PromE_E2Fp_Nuc -> PromE_E2Fu_Nuc; kDpE2f1 * (PromE_E2Fp_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDpE2f1_N1_Nuc : PromA_E2Fp_Nuc -> PromA_E2Fu_Nuc; kDpE2f1 * (PromA_E2Fp_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDpE2f1_N2_Nuc : PromE2F_E2Fp_Nuc -> PromE2F_E2Fu_Nuc; kDpE2f1 * (PromE2F_E2Fp_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDpE2f1_N3_Nuc : PromEmi1_E2Fp_Nuc -> PromEmi1_E2Fu_Nuc; kDpE2f1 * (PromEmi1_E2Fp_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDpE2f1_N4_Nuc : PromFoxM1_E2Fp_Nuc -> PromFoxM1_E2Fu_Nuc; kDpE2f1 * (PromFoxM1_E2Fp_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDpE2f2_N0_Nuc : B55_Nuc + PromE_E2Fp_Nuc -> B55_Nuc + PromE_E2Fu_Nuc; kDpE2f2 * (B55_Nuc/V_Nuc) * (PromE_E2Fp_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDpE2f2_N1_Nuc : B55_Nuc + PromA_E2Fp_Nuc -> B55_Nuc + PromA_E2Fu_Nuc; kDpE2f2 * (B55_Nuc/V_Nuc) * (PromA_E2Fp_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDpE2f2_N2_Nuc : B55_Nuc + PromE2F_E2Fp_Nuc -> B55_Nuc + PromE2F_E2Fu_Nuc; kDpE2f2 * (B55_Nuc/V_Nuc) * (PromE2F_E2Fp_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDpE2f2_N3_Nuc : B55_Nuc + PromEmi1_E2Fp_Nuc -> B55_Nuc + PromEmi1_E2Fu_Nuc; kDpE2f2 * (B55_Nuc/V_Nuc) * (PromEmi1_E2Fp_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDpE2f2_N4_Nuc : B55_Nuc + PromFoxM1_E2Fp_Nuc -> B55_Nuc + PromFoxM1_E2Fu_Nuc; kDpE2f2 * (B55_Nuc/V_Nuc) * (PromFoxM1_E2Fp_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeE2f2_N0_Nuc : PromE_E2Fp_Nuc + Skp2_Nuc -> PromE_Nuc + Skp2_Nuc; kDeE2f2 * (PromE_E2Fp_Nuc/V_Nuc) * (Skp2_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeE2f2_N1_Nuc : PromA_E2Fp_Nuc + Skp2_Nuc -> PromA_Nuc + Skp2_Nuc; kDeE2f2 * (PromA_E2Fp_Nuc/V_Nuc) * (Skp2_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeE2f2_N2_Nuc : PromE2F_E2Fp_Nuc + Skp2_Nuc -> PromE2F_Nuc + Skp2_Nuc; kDeE2f2 * (PromE2F_E2Fp_Nuc/V_Nuc) * (Skp2_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeE2f2_N3_Nuc : PromEmi1_E2Fp_Nuc + Skp2_Nuc -> PromEmi1_Nuc + Skp2_Nuc; kDeE2f2 * (PromEmi1_E2Fp_Nuc/V_Nuc) * (Skp2_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeE2f2_N4_Nuc : PromFoxM1_E2Fp_Nuc + Skp2_Nuc -> PromFoxM1_Nuc + Skp2_Nuc; kDeE2f2 * (PromFoxM1_E2Fp_Nuc/V_Nuc) * (Skp2_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeFox1_N0_Nuc : PromB_FoxM1p_Nuc -> PromB_Nuc; kDeFox1 * (PromB_FoxM1p_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeFox1_N1_Nuc : PromC20_FoxM1p_Nuc -> PromC20_Nuc; kDeFox1 * (PromC20_FoxM1p_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDeFox2_N0_Nuc : APCu_Cdh1_Nuc + PromB_FoxM1p_Nuc -> APCu_Cdh1_Nuc + PromB_Nuc; kDeFox2 * (APCu_Cdh1_Nuc/V_Nuc) * (PromB_FoxM1p_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeFox2_N1_Nuc : APCp_Cdh1_Nuc + PromB_FoxM1p_Nuc -> APCp_Cdh1_Nuc + PromB_Nuc; kDeFox2 * (APCp_Cdh1_Nuc/V_Nuc) * (PromB_FoxM1p_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeFox2_N2_Nuc : APCu_Cdh1_Nuc + PromC20_FoxM1p_Nuc -> APCu_Cdh1_Nuc + PromC20_Nuc; kDeFox2 * (APCu_Cdh1_Nuc/V_Nuc) * (PromC20_FoxM1p_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDeFox2_N3_Nuc : APCp_Cdh1_Nuc + PromC20_FoxM1p_Nuc -> APCp_Cdh1_Nuc + PromC20_Nuc; kDeFox2 * (APCp_Cdh1_Nuc/V_Nuc) * (PromC20_FoxM1p_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDpFox_N0_Nuc : PromC20_FoxM1p_Nuc -> FoxM1u_Nuc + PromC20_Nuc; kDpFox * (PromC20_FoxM1p_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDpFox_N1_Nuc : PromB_FoxM1p_Nuc -> FoxM1u_Nuc + PromB_Nuc; kDpFox * (PromB_FoxM1p_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kAsFPcdc_N0_Nuc : FoxM1p_Nuc + PromC20_Nuc -> PromC20_FoxM1p_Nuc; kAsFPcdc * (FoxM1p_Nuc/V_Nuc) * (PromC20_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDiFPcdc_N0_Nuc : PromC20_FoxM1p_Nuc -> FoxM1p_Nuc + PromC20_Nuc; kDiFPcdc * (PromC20_FoxM1p_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kAsEPx_N0_Nuc : E2Fu_Nuc + PromE_Nuc -> PromE_E2Fu_Nuc; kAsEPx * (E2Fu_Nuc/V_Nuc) * (PromE_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kAsEPx_N1_Nuc : E2Fp_Nuc + PromE_Nuc -> PromE_E2Fp_Nuc; kAsEPx * (E2Fp_Nuc/V_Nuc) * (PromE_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kAsEPx_N2_Nuc : E2Fu_Nuc + PromA_Nuc -> PromA_E2Fu_Nuc; kAsEPx * (E2Fu_Nuc/V_Nuc) * (PromA_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kAsEPx_N3_Nuc : E2Fp_Nuc + PromA_Nuc -> PromA_E2Fp_Nuc; kAsEPx * (E2Fp_Nuc/V_Nuc) * (PromA_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kAsEPx_N4_Nuc : E2Fu_Nuc + PromE2F_Nuc -> PromE2F_E2Fu_Nuc; kAsEPx * (E2Fu_Nuc/V_Nuc) * (PromE2F_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kAsEPx_N5_Nuc : E2Fp_Nuc + PromE2F_Nuc -> PromE2F_E2Fp_Nuc; kAsEPx * (E2Fp_Nuc/V_Nuc) * (PromE2F_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kAsEPx_N6_Nuc : E2Fu_Nuc + PromEmi1_Nuc -> PromEmi1_E2Fu_Nuc; kAsEPx * (E2Fu_Nuc/V_Nuc) * (PromEmi1_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kAsEPx_N7_Nuc : E2Fp_Nuc + PromEmi1_Nuc -> PromEmi1_E2Fp_Nuc; kAsEPx * (E2Fp_Nuc/V_Nuc) * (PromEmi1_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kAsEPx_N8_Nuc : E2Fu_Nuc + PromFoxM1_Nuc -> PromFoxM1_E2Fu_Nuc; kAsEPx * (E2Fu_Nuc/V_Nuc) * (PromFoxM1_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kAsEPx_N9_Nuc : E2Fp_Nuc + PromFoxM1_Nuc -> PromFoxM1_E2Fp_Nuc; kAsEPx * (E2Fp_Nuc/V_Nuc) * (PromFoxM1_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDiEPx_N0_Nuc : PromE_E2Fu_Nuc -> E2Fu_Nuc + PromE_Nuc; kDiEPx * (PromE_E2Fu_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDiEPx_N1_Nuc : PromE_E2Fp_Nuc -> E2Fp_Nuc + PromE_Nuc; kDiEPx * (PromE_E2Fp_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDiEPx_N2_Nuc : PromA_E2Fu_Nuc -> E2Fu_Nuc + PromA_Nuc; kDiEPx * (PromA_E2Fu_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDiEPx_N3_Nuc : PromA_E2Fp_Nuc -> E2Fp_Nuc + PromA_Nuc; kDiEPx * (PromA_E2Fp_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDiEPx_N4_Nuc : PromE2F_E2Fu_Nuc -> E2Fu_Nuc + PromE2F_Nuc; kDiEPx * (PromE2F_E2Fu_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDiEPx_N5_Nuc : PromE2F_E2Fp_Nuc -> E2Fp_Nuc + PromE2F_Nuc; kDiEPx * (PromE2F_E2Fp_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDiEPx_N6_Nuc : PromEmi1_E2Fu_Nuc -> E2Fu_Nuc + PromEmi1_Nuc; kDiEPx * (PromEmi1_E2Fu_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDiEPx_N7_Nuc : PromEmi1_E2Fp_Nuc -> E2Fp_Nuc + PromEmi1_Nuc; kDiEPx * (PromEmi1_E2Fp_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDiEPx_N8_Nuc : PromFoxM1_E2Fu_Nuc -> E2Fu_Nuc + PromFoxM1_Nuc; kDiEPx * (PromFoxM1_E2Fu_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDiEPx_N9_Nuc : PromFoxM1_E2Fp_Nuc -> E2Fp_Nuc + PromFoxM1_Nuc; kDiEPx * (PromFoxM1_E2Fp_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kAsTP53PCDKN1A_N0_Nuc : p53_Nuc + Promp21_Nuc -> Promp21_p53_Nuc; kAsTP53PCDKN1A * (p53_Nuc/V_Nuc) * (Promp21_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kAsFOXOPCDKN1B_N0_Nuc : FoxO_Nuc + Promp27_Nuc -> Promp27_FoxO_Nuc; kAsFOXOPCDKN1B * (FoxO_Nuc/V_Nuc) * (Promp27_Nuc/V_Nuc) * V_Nuc * V_Nuc * V_Nuc
+kDiTP53PCDKN1A_N0_Nuc : Promp21_p53_Nuc -> p53_Nuc + Promp21_Nuc; kDiTP53PCDKN1A * (Promp21_p53_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kDiFOXOPCDKN1B_N0_Nuc : Promp27_FoxO_Nuc -> FoxO_Nuc + Promp27_Nuc; kDiFOXOPCDKN1B * (Promp27_FoxO_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kSyE2f1_C0_Cyt : -> E2Fu_Cyt; kSyE2f1 * V_Cyt
+kSyCe1_C0_Cyt : -> CycE_Cyt; kSyCe1 * V_Cyt
+kSyFox1_C0_Cyt : -> FoxM1u_Cyt; kSyFox1 * V_Cyt
+kSyCa1_C0_Cyt : -> CycA_Cyt; kSyCa1 * V_Cyt
+kSyCb1_C0_Cyt : -> CycBu_Cyt; kSyCb1 * V_Cyt
+kSyCdc_1_C0_Cyt : -> Cdc20_Cyt; kSyCdc_1 * V_Cyt
+kSyEmi1_C0_Cyt : -> Emi1u_Cyt; kSyEmi1 * V_Cyt
+kSySkp2_C0_Cyt : -> Skp2_Cyt; kSySkp2 * V_Cyt
+kSyCDKN1A_1_C0_Cyt : -> p21u_Cyt; kSyCDKN1A_1 * V_Cyt
+kSyCDKN1B_1_C0_Cyt : -> p27u_Cyt; kSyCDKN1B_1 * V_Cyt
+kSyCDKN1A_2_Promp21_p53 : Promp21_p53_Nuc -> p21u_Cyt + Promp21_p53_Nuc; kSyCDKN1A_2 * (Promp21_p53_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kSyCDKN1B_2_Promp27_FoxO : Promp27_FoxO_Nuc -> p27u_Cyt + Promp27_FoxO_Nuc; kSyCDKN1B_2 * (Promp27_FoxO_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kSyCa2_PromA_E2Fp : PromA_E2Fp_Nuc -> CycA_Cyt + PromA_E2Fp_Nuc; kSyCa2 * (PromA_E2Fp_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kSyCa2_PromA_E2Fu : PromA_E2Fu_Nuc -> CycA_Cyt + PromA_E2Fu_Nuc; kSyCa2 * (PromA_E2Fu_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kSyCb2_PromB_FoxM1p : PromB_FoxM1p_Nuc -> CycBu_Cyt + PromB_FoxM1p_Nuc; kSyCb2 * (PromB_FoxM1p_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kSyCdc_2_PromC20_FoxM1p : PromC20_FoxM1p_Nuc -> Cdc20_Cyt + PromC20_FoxM1p_Nuc; kSyCdc_2 * (PromC20_FoxM1p_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kSyCe2_PromE_E2Fp : PromE_E2Fp_Nuc -> CycE_Cyt + PromE_E2Fp_Nuc; kSyCe2 * (PromE_E2Fp_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kSyCe2_PromE_E2Fu : PromE_E2Fu_Nuc -> CycE_Cyt + PromE_E2Fu_Nuc; kSyCe2 * (PromE_E2Fu_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kSyE2f2_PromE2F_E2Fp : PromE2F_E2Fp_Nuc -> E2Fu_Cyt + PromE2F_E2Fp_Nuc; kSyE2f2 * (PromE2F_E2Fp_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kSyE2f2_PromE2F_E2Fu : PromE2F_E2Fu_Nuc -> E2Fu_Cyt + PromE2F_E2Fu_Nuc; kSyE2f2 * (PromE2F_E2Fu_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kSyEmi2_PromEmi1_E2Fp : PromEmi1_E2Fp_Nuc -> Emi1u_Cyt + PromEmi1_E2Fp_Nuc; kSyEmi2 * (PromEmi1_E2Fp_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kSyEmi2_PromEmi1_E2Fu : PromEmi1_E2Fu_Nuc -> Emi1u_Cyt + PromEmi1_E2Fu_Nuc; kSyEmi2 * (PromEmi1_E2Fu_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kSyFox2_PromFoxM1_E2Fp : PromFoxM1_E2Fp_Nuc -> FoxM1u_Cyt + PromFoxM1_E2Fp_Nuc; kSyFox2 * (PromFoxM1_E2Fp_Nuc/V_Nuc) * V_Nuc * V_Nuc
+kSyFox2_PromFoxM1_E2Fu : PromFoxM1_E2Fu_Nuc -> FoxM1u_Cyt + PromFoxM1_E2Fu_Nuc; kSyFox2 * (PromFoxM1_E2Fu_Nuc/V_Nuc) * V_Nuc * V_Nuc
+import_APCp_Emi1_Cdh1 : APCp_Emi1_Cdh1_Cyt + NUP_Num -> NUP_Num + APCp_Emi1_Cdh1_Nuc; kImImAPC_FBXO51_FZR1_CDC202_Ser355p__FBXO5_APC1_FZR13_Ser182u__FZR1_APC2_FBXO53_nTermu__1 * (APCp_Emi1_Cdh1_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_APCp_Emi1_Cdh1 : NUP_Num + APCp_Emi1_Cdh1_Nuc -> APCp_Emi1_Cdh1_Cyt + NUP_Num; kExImAPC_FBXO51_FZR1_CDC202_Ser355p__FBXO5_APC1_FZR13_Ser182u__FZR1_APC2_FBXO53_nTermu__1 * (NUP_Num/V_Num) * (APCp_Emi1_Cdh1_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_APCu_Emi1_Cdh1 : APCu_Emi1_Cdh1_Cyt + NUP_Num -> NUP_Num + APCu_Emi1_Cdh1_Nuc; kImImAPC_FBXO51_FZR1_CDC202_Ser355u__FBXO5_APC1_FZR13_Ser182u__FZR1_APC2_FBXO53_nTermu__1 * (APCu_Emi1_Cdh1_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_APCu_Emi1_Cdh1 : NUP_Num + APCu_Emi1_Cdh1_Nuc -> APCu_Emi1_Cdh1_Cyt + NUP_Num; kExImAPC_FBXO51_FZR1_CDC202_Ser355u__FBXO5_APC1_FZR13_Ser182u__FZR1_APC2_FBXO53_nTermu__1 * (NUP_Num/V_Num) * (APCu_Emi1_Cdh1_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_APCp_Cdc20 : APCp_Cdc20_Cyt + NUP_Num -> NUP_Num + APCp_Cdc20_Nuc; kImImAPC_FBXO5_FZR1_CDC201_Ser355p__CDC20_APC1__1 * (APCp_Cdc20_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_APCp_Cdc20 : NUP_Num + APCp_Cdc20_Nuc -> APCp_Cdc20_Cyt + NUP_Num; kExImAPC_FBXO5_FZR1_CDC201_Ser355p__CDC20_APC1__1 * (NUP_Num/V_Num) * (APCp_Cdc20_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_APCp_Cdh1 : APCp_Cdh1_Cyt + NUP_Num -> NUP_Num + APCp_Cdh1_Nuc; kImImAPC_FBXO5_FZR1_CDC201_Ser355p__FZR1_APC1_FBXO5_nTermu__1 * (APCp_Cdh1_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_APCp_Cdh1 : NUP_Num + APCp_Cdh1_Nuc -> APCp_Cdh1_Cyt + NUP_Num; kExImAPC_FBXO5_FZR1_CDC201_Ser355p__FZR1_APC1_FBXO5_nTermu__1 * (NUP_Num/V_Num) * (APCp_Cdh1_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_APCu_Cdh1 : APCu_Cdh1_Cyt + NUP_Num -> NUP_Num + APCu_Cdh1_Nuc; kImImAPC_FBXO5_FZR1_CDC201_Ser355u__FZR1_APC1_FBXO5_nTermu__1 * (APCu_Cdh1_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_APCu_Cdh1 : NUP_Num + APCu_Cdh1_Nuc -> APCu_Cdh1_Cyt + NUP_Num; kExImAPC_FBXO5_FZR1_CDC201_Ser355u__FZR1_APC1_FBXO5_nTermu__1 * (NUP_Num/V_Num) * (APCu_Cdh1_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_APCp : APCp_Cyt + NUP_Num -> NUP_Num + APCp_Nuc; kImImAPC_FBXO5_FZR1_CDC20_Ser355p__1 * (APCp_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_APCp : NUP_Num + APCp_Nuc -> APCp_Cyt + NUP_Num; kExImAPC_FBXO5_FZR1_CDC20_Ser355p__1 * (NUP_Num/V_Num) * (APCp_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_APCu : APCu_Cyt + NUP_Num -> NUP_Num + APCu_Nuc; kImImAPC_FBXO5_FZR1_CDC20_Ser355u__1 * (APCu_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_APCu : NUP_Num + APCu_Nuc -> APCu_Cyt + NUP_Num; kExImAPC_FBXO5_FZR1_CDC20_Ser355u__1 * (NUP_Num/V_Num) * (APCu_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_CycA : CycA_Cyt + NUP_Num -> NUP_Num + CycA_Nuc; kImImCCNA_CDKN1A_B__1 * (CycA_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_CycA : NUP_Num + CycA_Nuc -> CycA_Cyt + NUP_Num; kExImCCNA_CDKN1A_B__1 * (NUP_Num/V_Num) * (CycA_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_CycA_p21u : CycA_p21u_Cyt + NUP_Num -> NUP_Num + CycA_p21u_Nuc; kImImCCNA_CDKN1A_B1__CDKN1A_CCNE_A_B1_Ser130u__1 * (CycA_p21u_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_CycA_p21u : NUP_Num + CycA_p21u_Nuc -> CycA_p21u_Cyt + NUP_Num; kExImCCNA_CDKN1A_B1__CDKN1A_CCNE_A_B1_Ser130u__1 * (NUP_Num/V_Num) * (CycA_p21u_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_CycA_p27p : CycA_p27p_Cyt + NUP_Num -> NUP_Num + CycA_p27p_Nuc; kImImCCNA_CDKN1A_B1__CDKN1B_CCNE_A1_Thr187p__1 * (CycA_p27p_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_CycA_p27p : NUP_Num + CycA_p27p_Nuc -> CycA_p27p_Cyt + NUP_Num; kExImCCNA_CDKN1A_B1__CDKN1B_CCNE_A1_Thr187p__1 * (NUP_Num/V_Num) * (CycA_p27p_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_CycA_p27u : CycA_p27u_Cyt + NUP_Num -> NUP_Num + CycA_p27u_Nuc; kImImCCNA_CDKN1A_B1__CDKN1B_CCNE_A1_Thr187u__1 * (CycA_p27u_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_CycA_p27u : NUP_Num + CycA_p27u_Nuc -> CycA_p27u_Cyt + NUP_Num; kExImCCNA_CDKN1A_B1__CDKN1B_CCNE_A1_Thr187u__1 * (NUP_Num/V_Num) * (CycA_p27u_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_CycBp : CycBp_Cyt + NUP_Num -> NUP_Num + CycBp_Nuc; kImImCCNB_CDK1_Thr14_Tyr15p_CDKN1A__1 * (CycBp_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_CycBp : NUP_Num + CycBp_Nuc -> CycBp_Cyt + NUP_Num; kExImCCNB_CDK1_Thr14_Tyr15p_CDKN1A__1 * (NUP_Num/V_Num) * (CycBp_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_CycBp_p21u : CycBp_p21u_Cyt + NUP_Num -> NUP_Num + CycBp_p21u_Nuc; kImImCCNB_CDK1_Thr14_Tyr15p_CDKN1A1__CDKN1A_CCNE_A_B1_Ser130u__1 * (CycBp_p21u_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_CycBp_p21u : NUP_Num + CycBp_p21u_Nuc -> CycBp_p21u_Cyt + NUP_Num; kExImCCNB_CDK1_Thr14_Tyr15p_CDKN1A1__CDKN1A_CCNE_A_B1_Ser130u__1 * (NUP_Num/V_Num) * (CycBp_p21u_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_CycBu : CycBu_Cyt + NUP_Num -> NUP_Num + CycBu_Nuc; kImImCCNB_CDK1_Thr14_Tyr15u_CDKN1A__1 * (CycBu_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_CycBu : NUP_Num + CycBu_Nuc -> CycBu_Cyt + NUP_Num; kExImCCNB_CDK1_Thr14_Tyr15u_CDKN1A__1 * (NUP_Num/V_Num) * (CycBu_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_CycBu_p21u : CycBu_p21u_Cyt + NUP_Num -> NUP_Num + CycBu_p21u_Nuc; kImImCCNB_CDK1_Thr14_Tyr15u_CDKN1A1__CDKN1A_CCNE_A_B1_Ser130u__1 * (CycBu_p21u_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_CycBu_p21u : NUP_Num + CycBu_p21u_Nuc -> CycBu_p21u_Cyt + NUP_Num; kExImCCNB_CDK1_Thr14_Tyr15u_CDKN1A1__CDKN1A_CCNE_A_B1_Ser130u__1 * (NUP_Num/V_Num) * (CycBu_p21u_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_CycD : CycD_Cyt + NUP_Num -> NUP_Num + CycD_Nuc; kImImCCND_1 * (CycD_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_CycD : NUP_Num + CycD_Nuc -> CycD_Cyt + NUP_Num; kExImCCND_1 * (NUP_Num/V_Num) * (CycD_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_CycE : CycE_Cyt + NUP_Num -> NUP_Num + CycE_Nuc; kImImCCNE_CDKN1A_B__1 * (CycE_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_CycE : NUP_Num + CycE_Nuc -> CycE_Cyt + NUP_Num; kExImCCNE_CDKN1A_B__1 * (NUP_Num/V_Num) * (CycE_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_CycE_p21u : CycE_p21u_Cyt + NUP_Num -> NUP_Num + CycE_p21u_Nuc; kImImCCNE_CDKN1A_B1__CDKN1A_CCNE_A_B1_Ser130u__1 * (CycE_p21u_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_CycE_p21u : NUP_Num + CycE_p21u_Nuc -> CycE_p21u_Cyt + NUP_Num; kExImCCNE_CDKN1A_B1__CDKN1A_CCNE_A_B1_Ser130u__1 * (NUP_Num/V_Num) * (CycE_p21u_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_CycE_p27p : CycE_p27p_Cyt + NUP_Num -> NUP_Num + CycE_p27p_Nuc; kImImCCNE_CDKN1A_B1__CDKN1B_CCNE_A1_Thr187p__1 * (CycE_p27p_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_CycE_p27p : NUP_Num + CycE_p27p_Nuc -> CycE_p27p_Cyt + NUP_Num; kExImCCNE_CDKN1A_B1__CDKN1B_CCNE_A1_Thr187p__1 * (NUP_Num/V_Num) * (CycE_p27p_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_CycE_p27u : CycE_p27u_Cyt + NUP_Num -> NUP_Num + CycE_p27u_Nuc; kImImCCNE_CDKN1A_B1__CDKN1B_CCNE_A1_Thr187u__1 * (CycE_p27u_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_CycE_p27u : NUP_Num + CycE_p27u_Nuc -> CycE_p27u_Cyt + NUP_Num; kExImCCNE_CDKN1A_B1__CDKN1B_CCNE_A1_Thr187u__1 * (NUP_Num/V_Num) * (CycE_p27u_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_Cdc20 : Cdc20_Cyt + NUP_Num -> NUP_Num + Cdc20_Nuc; kImImCDC20_APC__1 * (Cdc20_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_Cdc20 : NUP_Num + Cdc20_Nuc -> Cdc20_Cyt + NUP_Num; kExImCDC20_APC__1 * (NUP_Num/V_Num) * (Cdc20_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_Cdc25p : Cdc25p_Cyt + NUP_Num -> NUP_Num + Cdc25p_Nuc; kImImCDC25_pSitesp__1 * (Cdc25p_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_Cdc25p : NUP_Num + Cdc25p_Nuc -> Cdc25p_Cyt + NUP_Num; kExImCDC25_pSitesp__1 * (NUP_Num/V_Num) * (Cdc25p_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_Cdc25u : Cdc25u_Cyt + NUP_Num -> NUP_Num + Cdc25u_Nuc; kImImCDC25_pSitesu__1 * (Cdc25u_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_Cdc25u : NUP_Num + Cdc25u_Nuc -> Cdc25u_Cyt + NUP_Num; kExImCDC25_pSitesu__1 * (NUP_Num/V_Num) * (Cdc25u_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_p21p : p21p_Cyt + NUP_Num -> NUP_Num + p21p_Nuc; kImImCDKN1A_CCNE_A_B_Ser130p__1 * (p21p_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_p21p : NUP_Num + p21p_Nuc -> p21p_Cyt + NUP_Num; kExImCDKN1A_CCNE_A_B_Ser130p__1 * (NUP_Num/V_Num) * (p21p_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_p21u : p21u_Cyt + NUP_Num -> NUP_Num + p21u_Nuc; kImImCDKN1A_CCNE_A_B_Ser130u__1 * (p21u_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_p21u : NUP_Num + p21u_Nuc -> p21u_Cyt + NUP_Num; kExImCDKN1A_CCNE_A_B_Ser130u__1 * (NUP_Num/V_Num) * (p21u_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_p27p : p27p_Cyt + NUP_Num -> NUP_Num + p27p_Nuc; kImImCDKN1B_CCNE_A_Thr187p__1 * (p27p_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_p27p : NUP_Num + p27p_Nuc -> p27p_Cyt + NUP_Num; kExImCDKN1B_CCNE_A_Thr187p__1 * (NUP_Num/V_Num) * (p27p_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_p27u : p27u_Cyt + NUP_Num -> NUP_Num + p27u_Nuc; kImImCDKN1B_CCNE_A_Thr187u__1 * (p27u_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_p27u : NUP_Num + p27u_Nuc -> p27u_Cyt + NUP_Num; kExImCDKN1B_CCNE_A_Thr187u__1 * (NUP_Num/V_Num) * (p27u_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_E2Fp_Rbu : E2Fp_Rbu_Cyt + NUP_Num -> NUP_Num + E2Fp_Rbu_Nuc; kImImE2F_DBD_RB11_Ser332p__RB1_E2F1_Ser807_Ser811u__1 * (E2Fp_Rbu_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_E2Fp_Rbu : NUP_Num + E2Fp_Rbu_Nuc -> E2Fp_Rbu_Cyt + NUP_Num; kExImE2F_DBD_RB11_Ser332p__RB1_E2F1_Ser807_Ser811u__1 * (NUP_Num/V_Num) * (E2Fp_Rbu_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_E2Fu_Rbu : E2Fu_Rbu_Cyt + NUP_Num -> NUP_Num + E2Fu_Rbu_Nuc; kImImE2F_DBD_RB11_Ser332u__RB1_E2F1_Ser807_Ser811u__1 * (E2Fu_Rbu_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_E2Fu_Rbu : NUP_Num + E2Fu_Rbu_Nuc -> E2Fu_Rbu_Cyt + NUP_Num; kExImE2F_DBD_RB11_Ser332u__RB1_E2F1_Ser807_Ser811u__1 * (NUP_Num/V_Num) * (E2Fu_Rbu_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_E2Fp : E2Fp_Cyt + NUP_Num -> NUP_Num + E2Fp_Nuc; kImImE2F_DBD_RB1_Ser332p__1 * (E2Fp_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_E2Fp : NUP_Num + E2Fp_Nuc -> E2Fp_Cyt + NUP_Num; kExImE2F_DBD_RB1_Ser332p__1 * (NUP_Num/V_Num) * (E2Fp_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_E2Fu : E2Fu_Cyt + NUP_Num -> NUP_Num + E2Fu_Nuc; kImImE2F_DBD_RB1_Ser332u__1 * (E2Fu_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_E2Fu : NUP_Num + E2Fu_Nuc -> E2Fu_Cyt + NUP_Num; kExImE2F_DBD_RB1_Ser332u__1 * (NUP_Num/V_Num) * (E2Fu_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_Ensap_B55 : Ensap_B55_Cyt + NUP_Num -> NUP_Num + Ensap_B55_Nuc; kImImENSA_ARPP19_PPP2R2B1_Ser62_Ser67p__PPP2R2B_ENSA_ARPP191__1 * (Ensap_B55_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_Ensap_B55 : NUP_Num + Ensap_B55_Nuc -> Ensap_B55_Cyt + NUP_Num; kExImENSA_ARPP19_PPP2R2B1_Ser62_Ser67p__PPP2R2B_ENSA_ARPP191__1 * (NUP_Num/V_Num) * (Ensap_B55_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_Ensap : Ensap_Cyt + NUP_Num -> NUP_Num + Ensap_Nuc; kImImENSA_ARPP19_PPP2R2B_Ser62_Ser67p__1 * (Ensap_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_Ensap : NUP_Num + Ensap_Nuc -> Ensap_Cyt + NUP_Num; kExImENSA_ARPP19_PPP2R2B_Ser62_Ser67p__1 * (NUP_Num/V_Num) * (Ensap_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_Ensau : Ensau_Cyt + NUP_Num -> NUP_Num + Ensau_Nuc; kImImENSA_ARPP19_PPP2R2B_Ser62_Ser67u__1 * (Ensau_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_Ensau : NUP_Num + Ensau_Nuc -> Ensau_Cyt + NUP_Num; kExImENSA_ARPP19_PPP2R2B_Ser62_Ser67u__1 * (NUP_Num/V_Num) * (Ensau_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_Emi1p : Emi1p_Cyt + NUP_Num -> NUP_Num + Emi1p_Nuc; kImImFBXO5_APC_FZR1_Ser182p__1 * (Emi1p_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_Emi1p : NUP_Num + Emi1p_Nuc -> Emi1p_Cyt + NUP_Num; kExImFBXO5_APC_FZR1_Ser182p__1 * (NUP_Num/V_Num) * (Emi1p_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_Emi1u : Emi1u_Cyt + NUP_Num -> NUP_Num + Emi1u_Nuc; kImImFBXO5_APC_FZR1_Ser182u__1 * (Emi1u_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_Emi1u : NUP_Num + Emi1u_Nuc -> Emi1u_Cyt + NUP_Num; kExImFBXO5_APC_FZR1_Ser182u__1 * (NUP_Num/V_Num) * (Emi1u_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_FoxM1p : FoxM1p_Cyt + NUP_Num -> NUP_Num + FoxM1p_Nuc; kImImFOXM1_DBD_Thr600p__1 * (FoxM1p_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_FoxM1p : NUP_Num + FoxM1p_Nuc -> FoxM1p_Cyt + NUP_Num; kExImFOXM1_DBD_Thr600p__1 * (NUP_Num/V_Num) * (FoxM1p_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_FoxM1u : FoxM1u_Cyt + NUP_Num -> NUP_Num + FoxM1u_Nuc; kImImFOXM1_DBD_Thr600u__1 * (FoxM1u_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_FoxM1u : NUP_Num + FoxM1u_Nuc -> FoxM1u_Cyt + NUP_Num; kExImFOXM1_DBD_Thr600u__1 * (NUP_Num/V_Num) * (FoxM1u_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_FoxO : FoxO_Cyt + NUP_Num -> NUP_Num + FoxO_Nuc; kImImFOXO_DBD__1 * (FoxO_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_FoxO : NUP_Num + FoxO_Nuc -> FoxO_Cyt + NUP_Num; kExImFOXO_DBD__1 * (NUP_Num/V_Num) * (FoxO_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_Cdh1p : Cdh1p_Cyt + NUP_Num -> NUP_Num + Cdh1p_Nuc; kImImFZR1_APC_FBXO5_nTermp__1 * (Cdh1p_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_Cdh1p : NUP_Num + Cdh1p_Nuc -> Cdh1p_Cyt + NUP_Num; kExImFZR1_APC_FBXO5_nTermp__1 * (NUP_Num/V_Num) * (Cdh1p_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_Cdh1u : Cdh1u_Cyt + NUP_Num -> NUP_Num + Cdh1u_Nuc; kImImFZR1_APC_FBXO5_nTermu__1 * (Cdh1u_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_Cdh1u : NUP_Num + Cdh1u_Nuc -> Cdh1u_Cyt + NUP_Num; kExImFZR1_APC_FBXO5_nTermu__1 * (NUP_Num/V_Num) * (Cdh1u_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_Gwlp : Gwlp_Cyt + NUP_Num -> NUP_Num + Gwlp_Nuc; kImImMASTL_Thr198p__1 * (Gwlp_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_Gwlp : NUP_Num + Gwlp_Nuc -> Gwlp_Cyt + NUP_Num; kExImMASTL_Thr198p__1 * (NUP_Num/V_Num) * (Gwlp_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_Gwlu : Gwlu_Cyt + NUP_Num -> NUP_Num + Gwlu_Nuc; kImImMASTL_Thr198u__1 * (Gwlu_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_Gwlu : NUP_Num + Gwlu_Nuc -> Gwlu_Cyt + NUP_Num; kExImMASTL_Thr198u__1 * (NUP_Num/V_Num) * (Gwlu_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_B55 : B55_Cyt + NUP_Num -> NUP_Num + B55_Nuc; kImImPPP2R2B_ENSA_ARPP19__1 * (B55_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_B55 : NUP_Num + B55_Nuc -> B55_Cyt + NUP_Num; kExImPPP2R2B_ENSA_ARPP19__1 * (NUP_Num/V_Num) * (B55_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_Rbp : Rbp_Cyt + NUP_Num -> NUP_Num + Rbp_Nuc; kImImRB1_E2F_Ser807_Ser811p__1 * (Rbp_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_Rbp : NUP_Num + Rbp_Nuc -> Rbp_Cyt + NUP_Num; kExImRB1_E2F_Ser807_Ser811p__1 * (NUP_Num/V_Num) * (Rbp_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_Rbu : Rbu_Cyt + NUP_Num -> NUP_Num + Rbu_Nuc; kImImRB1_E2F_Ser807_Ser811u__1 * (Rbu_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_Rbu : NUP_Num + Rbu_Nuc -> Rbu_Cyt + NUP_Num; kExImRB1_E2F_Ser807_Ser811u__1 * (NUP_Num/V_Num) * (Rbu_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_Skp2 : Skp2_Cyt + NUP_Num -> NUP_Num + Skp2_Nuc; kImImSKP2_1 * (Skp2_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_Skp2 : NUP_Num + Skp2_Nuc -> Skp2_Cyt + NUP_Num; kExImSKP2_1 * (NUP_Num/V_Num) * (Skp2_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_p53 : p53_Cyt + NUP_Num -> NUP_Num + p53_Nuc; kImImTP53_DBD_Ser15p__1 * (p53_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_p53 : NUP_Num + p53_Nuc -> p53_Cyt + NUP_Num; kExImTP53_DBD_Ser15p__1 * (NUP_Num/V_Num) * (p53_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_Wee1p : Wee1p_Cyt + NUP_Num -> NUP_Num + Wee1p_Nuc; kImImWEE1_Ser123p__1 * (Wee1p_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_Wee1p : NUP_Num + Wee1p_Nuc -> Wee1p_Cyt + NUP_Num; kExImWEE1_Ser123p__1 * (NUP_Num/V_Num) * (Wee1p_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc
+import_Wee1u : Wee1u_Cyt + NUP_Num -> NUP_Num + Wee1u_Nuc; kImImWEE1_Ser123u__1 * (Wee1u_Cyt/V_Cyt) * (NUP_Num/V_Num) * V_Num * V_Cyt * V_Num
+export_Wee1u : NUP_Num + Wee1u_Nuc -> Wee1u_Cyt + NUP_Num; kExImWEE1_Ser123u__1 * (NUP_Num/V_Num) * (Wee1u_Nuc/V_Nuc) * V_Num * V_Num * V_Nuc

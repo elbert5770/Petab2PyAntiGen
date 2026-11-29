@@ -65,6 +65,46 @@ def salazar_petab():
 
 
 @pytest.fixture(scope="session")
+def lang_petab():
+    d = BENCHMARK / "problems" / "Lang_PLOSComputBiol2024" / "v1"
+    if not (d / "problem.yaml").exists():
+        pytest.skip(f"PEtab Lang_PLOSComputBiol2024 not found at {d} (set PETAB_BENCHMARK_DIR)")
+    return d
+
+
+@pytest.fixture(scope="session")
+def laske_petab():
+    d = BENCHMARK / "problems" / "Laske_PLOSComputBiol2019" / "v1"
+    if not (d / "problem.yaml").exists():
+        pytest.skip(f"PEtab Laske_PLOSComputBiol2019 not found at {d} (set PETAB_BENCHMARK_DIR)")
+    return d
+
+
+@pytest.fixture(scope="session")
+def liu_petab():
+    d = BENCHMARK / "problems" / "Liu_IFACPapersOnLine2025" / "v1"
+    if not (d / "problem.yaml").exists():
+        pytest.skip(f"PEtab Liu_IFACPapersOnLine2025 not found at {d} (set PETAB_BENCHMARK_DIR)")
+    return d
+
+
+@pytest.fixture(scope="session")
+def lucarelli_petab():
+    d = BENCHMARK / "problems" / "Lucarelli_CellSystems2018" / "v1"
+    if not (d / "problem.yaml").exists():
+        pytest.skip(f"PEtab Lucarelli_CellSystems2018 not found at {d} (set PETAB_BENCHMARK_DIR)")
+    return d
+
+
+@pytest.fixture(scope="session")
+def okuonghae_petab():
+    d = BENCHMARK / "problems" / "Okuonghae_ChaosSolitonsFractals2020" / "v1"
+    if not (d / "problem.yaml").exists():
+        pytest.skip(f"PEtab Okuonghae_ChaosSolitonsFractals2020 not found at {d} (set PETAB_BENCHMARK_DIR)")
+    return d
+
+
+@pytest.fixture(scope="session")
 def oliveira_petab():
     d = BENCHMARK / "problems" / "Oliveira_NatCommun2021" / "v1"
     if not (d / "problem.yaml").exists():

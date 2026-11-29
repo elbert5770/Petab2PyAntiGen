@@ -1,0 +1,33 @@
+{
+ "problem": "Liu_IFACPapersOnLine2025",
+ "label": "pyantigen_amici_lbfgsb_seed5",
+ "route": "PyAntiGen / amici / L-BFGS-B",
+ "spec": "OPTIMIZATION_Liu_amici",
+ "backend": "amici",
+ "method": "L-BFGS-B",
+ "sigma": "fitted with the model",
+ "exact_derivatives": true,
+ "observables": "column",
+ "derivatives": "chain rule, exact",
+ "seed": 5,
+ "note": "",
+ "params": {
+  "rho": 1.3227435850269649,
+  "kappa": 1124.1475032718536,
+  "psi": 2.819436161069901e-07,
+  "phi": 2422.0965597787826,
+  "beta": 1.0000003863562108,
+  "alpha": 19.78635712163353,
+  "delta": 0.11857289882054804,
+  "sigma_a": 557.1597320249165,
+  "sigma_b": 0.0004026635075073698
+ },
+ "objective": 682.2846292886551,
+ "success": true,
+ "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+ "nfev": 38,
+ "nit": 33,
+ "wall_s": 3.2,
+ "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+ "python": "3.12.3"
+}

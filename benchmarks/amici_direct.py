@@ -35,6 +35,37 @@ sys.path[:0] = [os.environ.get("PYANTIGEN_DIR", str(ROOT.parent / "PyAntiGen")),
 import numpy as np
 from scipy.optimize import minimize
 import petab.v1 as petab
+
+# petab's SbmlModel passes an ASTNode to sympify_sbml where the installed sbmlmath wants an object with getMath(), and its own isinstance test on the node fails (two
+# libsbml copies in the layered environment: a version mismatch that only shows for a model with an initial assignment on a parameter, Liu): re-parse the formula in
+# this interpreter's libsbml and hand over a holder.
+try:
+    import libsbml as _libsbml
+    import petab.v1.models.sbml_model as _petab_sbml_model
+
+    _sympify_sbml = _petab_sbml_model.sympify_sbml
+
+    class _MathHolder:
+        def __init__(self, node):
+            self._node = node
+
+        def getMath(self):
+            return self._node
+
+        def getLevel(self):
+            return 3
+
+        def getVersion(self):
+            return 2
+
+    def _sympify_sbml_compat(obj):
+        if hasattr(obj, "getMath"):
+            return _sympify_sbml(obj)
+        return _sympify_sbml(_MathHolder(_libsbml.parseL3Formula(_libsbml.formulaToL3String(obj))))
+
+    _petab_sbml_model.sympify_sbml = _sympify_sbml_compat
+except (ImportError, AttributeError):
+    pass
 import amici
 from amici.importers.petab.v1 import import_petab_problem
 from amici.sim.sundials.petab.v1 import simulate_petab, LLH, SLLH
@@ -53,6 +84,8 @@ ap.add_argument("--out", default=None, help="folder for the result (default benc
 ap.add_argument("--max-evals", type=int, default=6000, help="evaluation budget (L-BFGS-B maxfun)")
 ap.add_argument("--rtol", type=float, default=None, help="solver relative tolerance (default: AMICI's)")
 ap.add_argument("--atol", type=float, default=None, help="solver absolute tolerance (default: AMICI's, 1e-16)")
+ap.add_argument("--fsa-rtol", type=float, default=None, help="relative tolerance of the sensitivities (default: AMICI's; Lang needs it looser than the states')")
+ap.add_argument("--fsa-atol", type=float, default=None, help="absolute tolerance of the sensitivities (default: AMICI's)")
 ap.add_argument("--retry", type=lambda v: [tuple(float(x) for x in pair.split(":")) for pair in v.split(",")], default=[],
                 help="looser rtol:atol pairs to retry a failed integration with, e.g. 1e-6:1e-8,1e-5:1e-7")
 args = ap.parse_args()
@@ -84,13 +117,20 @@ if args.rtol:
     solver.set_relative_tolerance(args.rtol)
 if args.atol:       # Smith: the sensitivity integration fails ("too much work") at AMICI's default atol of 1e-16
     solver.set_absolute_tolerance(args.atol)
+if args.fsa_rtol:   # Lang: a sharp switch makes the sensitivities of 294 parameters fail CVODES's error test at the states' tolerance
+    solver.set_relative_tolerance_fsa(args.fsa_rtol)
+if args.fsa_atol:
+    solver.set_absolute_tolerance_fsa(args.fsa_atol)
 
 pt = prob.parameter_df
-assert set(pt.loc[pt["estimate"] == 1, "parameterScale"]) <= {"log10", "lin"}, "this script fits log10 and linear parameters"
+assert set(pt.loc[pt["estimate"] == 1, "parameterScale"]) <= {"log10", "log", "lin"}, "this script fits log10, natural-log and linear parameters"
 nominal = dict(zip(pt.index, pt["nominalValue"]))
 estimated = list(pt.index[pt["estimate"] == 1])
 free = names + [p for p in estimated if p not in names]                  # then the noise parameters
-is_log = {p: pt.loc[p, "parameterScale"] == "log10" for p in free}       # a "lin" parameter (Schwen: fragments, scaleElisa_*) is fitted as it is
+# The coordinates are the spec's (log10 or linear per parameter), so that both routes fit the same variables; without a per-parameter scale, PEtab's own.
+# A "lin" parameter (Schwen: fragments, scaleElisa_*) is fitted as it is.
+_scale = spec.parameter_scale if isinstance(spec.parameter_scale, dict) else None
+is_log = {p: (_scale[p] == "log10") if _scale and p in _scale else pt.loc[p, "parameterScale"] in ("log10", "log") for p in free}
 to_x = lambda p, v: math.log10(v) if is_log[p] else float(v)           # noqa: E731
 from_x = lambda p, x: 10 ** x if is_log[p] else float(x)               # noqa: E731
 lo = {p: to_x(p, float(pt.loc[p, "lowerBound"])) for p in free}
@@ -106,6 +146,8 @@ PRIORS = {}
 if "objectivePriorType" in pt:
     for p in free:
         kind = pt.loc[p, "objectivePriorType"]
+        if isinstance(kind, str) and kind == "uniform" and not is_log[p]:      # a constant density inside its bounds (Lang): no value, no gradient
+            continue
         if isinstance(kind, str) and kind:
             assert kind in ("parameterScaleNormal", "parameterScaleLaplace") or (kind == "laplace" and not is_log[p]),                 f"objective prior {kind} on {p} is not implemented"
             PRIORS[p] = (kind, *(float(v) for v in str(pt.loc[p, "objectivePriorParameters"]).split(";")))
@@ -142,10 +184,17 @@ def _is_number(x):
 
 
 if "noiseParameters" in prob.measurement_df:
-    N_EST = int(prob.measurement_df["noiseParameters"].isin(estimated).sum())
+    # a noise parameter that is one of the spec's own parameters (Laske, Raia: fitted jointly with the rest) leaves no profiling constant
+    N_EST = int(prob.measurement_df["noiseParameters"].isin(set(estimated) - set(names)).sum())
 else:                                       # sigma is in the observable table: a constant (Smith: 1.0), or a free parameter
     N_EST = 0 if all(_is_number(f) for f in prob.observable_df["noiseFormula"]) else N
+    _noise_of = prob.observable_df["noiseFormula"].astype(str).str.strip()
+    if sum(1 for f in set(_noise_of) if f in estimated) > 1:        # one estimated noise parameter per observable (Lucarelli: sd_<gene>): count their points only
+        N_EST = int(prob.measurement_df["observableId"].map(_noise_of).isin(estimated).sum())
 CONST = 0.5 * N * math.log(2 * math.pi) + 0.5 * N_EST + JAC          # (the priors' own ln(sd sqrt(2 pi)) is not in the objective here)
+
+
+calls = {"n": 0, "t": 0.0, "retried": 0}          # (defined here: the retry path below may run at the very first evaluation)
 
 
 def evaluate(pars):
@@ -171,7 +220,20 @@ start_pars = {**nominal, **start}
 # (Raimundez: KD_METinh and kdim_MMETinh belong to the MET inhibitor, off in every condition), which stay at their nominal value as free coordinates
 _noise_col = prob.measurement_df["noiseParameters"] if "noiseParameters" in prob.measurement_df else None
 noise = [p for p in free if p not in names and _noise_col is not None and (_noise_col == p).any()]
-groups = {p: (prob.measurement_df["noiseParameters"] == p) for p in noise}
+_formula_noise = _noise_col is None and sum(1 for f in set(prob.observable_df["noiseFormula"].astype(str).str.strip()) if f in estimated) > 1
+if _formula_noise:                          # the noise parameters are the observables' noiseFormulas (several: not Zheng's one `sigma`)
+    _noise_of = prob.observable_df["noiseFormula"].astype(str).str.strip()
+    noise = [p for p in free if p not in names and (_noise_of == p).any()]
+
+
+def _noise_rows(table, g):
+    """The rows of a measurement- or simulation-like table that noise parameter g scales."""
+    if _formula_noise:
+        return table["observableId"].map(_noise_of) == g
+    return table["noiseParameters"] == g
+
+
+groups = {p: _noise_rows(prob.measurement_df, p) for p in noise}
 for g in noise:
     start_pars[g] = 1.0
 r1 = evaluate(start_pars)
@@ -185,14 +247,13 @@ else:                                                                    # per-d
     from petab2pyantigen.reference import _transform, simulate_petab as reference_simulate
     sims = reference_simulate(load_petab(str(YAML)), {k: v for k, v in start_pars.items() if k in names})
     for g in noise:
-        rows = sims[sims["noiseParameters"] == g]
+        rows = sims[_noise_rows(sims, g)]
         kinds = rows["observableId"].map(lambda o: str(_trafo.get(o, "lin")) if _trafo is not None else "lin")
         res = [_transform(m, k) - _transform(y, k) for m, y, k in zip(rows["measurement"], rows["simulation"], kinds)]
         start_pars[g] = min(max(math.sqrt(float(np.sum(np.square(res))) / len(rows)), float(pt.loc[g, "lowerBound"])),
                             float(pt.loc[g, "upperBound"]))             # PEtab bounds the noise parameter
 print("RESULT start: noise parameters at their ML values:", {g: round(start_pars[g], 4) for g in noise[:3]}, "...")
 
-calls = {"n": 0, "t": 0.0, "retried": 0}
 
 
 def fun(x):

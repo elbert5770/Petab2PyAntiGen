@@ -88,9 +88,13 @@ def main(argv=None):
     opt = setup_optimization_from_groups(settings, spec, {"EXPERIMENT": experiment, "plot": plot})
     wall = time.time() - t0
 
-    rep = next(iter(experiment.replicates.values()))
-    elem = next(iter(spec.groups.values()))["loss_elements"][0]
-    lc = elem["loss_config"](rep) if callable(elem["loss_config"]) else elem["loss_config"]
+    # every observable of every loss element (Lucarelli: the first condition has no gene, whose sigma is profiled)
+    observables = []
+    for group in spec.groups.values():
+        for elem in group["loss_elements"]:
+            cfg = elem["loss_config"](experiment.replicates[elem["simulation"]]) if callable(elem["loss_config"]) else elem["loss_config"]
+            observables.extend(cfg["observables"])
+    lc = {"observables": observables}
     n_known = sum(("sigma_method" in o or "noise_column" in o) for o in lc["observables"])           # declared sigmas: all, some (Weber) or none
     n_model = sum("noise_variable" in o for o in lc["observables"])                                    # sigma a rule of the model, fitted with it (Raia)
     result = {

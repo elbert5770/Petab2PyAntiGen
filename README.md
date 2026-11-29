@@ -494,3 +494,140 @@ A PyAntiGen AMICI evaluation is 0.05 to 0.08 s against 0.09 to 0.10 s direct: th
 **Engine limit found here: an objective at or above 1e10 is scored as a failed evaluation.** With sigma declared 1 on counts in the thousands, the perturbed start of seeds 1 and 4 has NLL 5.9e10 and 1.4e10; L-BFGS-B was then given a zero gradient, stopped at iteration 0 and reported "converged". `Multistart.AnalyticObjective` now says so
 (`tests/engine/test_failure_wall.py`); the wall itself is a constant in many places and is the same number as the sentinel of a failed evaluation, so it was not changed.
 **Compression: the definition is 7.8x smaller in bytes than SBML + conditions (7.8 kB against 60.7 kB; 2.4x after gzip) and 1.9x larger than Tellurium's clean Antimony; the estimation problem is 1.06x of PEtab's tables, the measurements a tenth of PEtab's (0.8 kB against 7.5 kB).**
+
+## Okuonghae_ChaosSolitonsFractals2020
+
+COVID-19 in Lagos (Okuonghae and Omame, Chaos Solitons Fractals 2020): **10 reactions among 8 species**, one condition, 46 days of active and cumulative detected cases, **two estimated noise parameters (one profiled sigma per observable)**,
+14 estimated model parameters.
+
+* `antimony_modules/Epidemic/covid_seir_Okuonghae_ChaosSolitonsFractals2020.py`: the nine transitions are one table and one loop (a detection also counts one in the cumulative cases); the population and the force of infection are rules.
+  The only condition sets `eps` and `delta` to 0 (the SBML has `eps = 0.8`), so their factor `(1 - eps)(1 - delta)` in the force of infection is 1 and they are not in the model (checked in a test). The initial exposed, asymptomatic
+  and symptomatic are fitted numbers: initial assignments (`_InitialConditions.csv`, `Update_opt_parameters`).
+* **A model parameter called `sigma`** (the rate at which the exposed become infectious) **collided with the name `sigma` that `compare_fits` reserved for a noise parameter**: the reference simulation was run without it, so a fit's `sigma` was scored at its nominal value.
+  At the nominal point everything agreed (engine 401.062, reference 401.062); at a perturbed start the engine said 568 and the reference 713, and the gradients differed by a factor of two. `compare_fits` now reserves the name only when the model has no parameter of it. Zhao_QuantBiol2020 has such a parameter too;
+  its scores are unchanged (checked: the same NLLs to four decimals).
+
+```powershell
+cd problems\Okuonghae_ChaosSolitonsFractals2020
+python Model_run.py --simulate Okuonghae               # figure in results/Okuonghae_ChaosSolitonsFractals2020/
+python Model_run.py --optimize Okuonghae --no-fit      # the objective at PEtab's parameters: NLL 401.062 (-log L 531.605)
+python Model_run.py --optimize OkuonghaeAMICI          # WSL: L-BFGS-B with the exact gradient
+```
+
+Checked against PEtab: both counts to a relative 5e-9 at the nominal and at random parameters, the engine's objective equal to the reference's (at the nominal point and, after the fix above, at a perturbed one: 568.03083 and 568.03084), the AMICI gradient equal to finite differences of the reference to 3e-7 of the largest component.
+
+**Results (five perturbed starts).** The published parameters (NLL 401.06) are not the optimum. **The best fits are 299.84 (PEtab straight through AMICI, start 1) and 300.10 (PyAntiGen AMICI, start 3), 101 below the published**; the other starts end elsewhere: PyAntiGen AMICI at 321.7 (start 1) and **at 544.905 from three starts after 2 evaluations**
+(all 14 parameters end 3.9 decades from the published ones, apparently at a corner of the box; I did not examine it further; PEtab straight through AMICI does the same from the same three starts, in 12 to 13 evaluations, and ends at 299.8 and 322.0 from the other two). Nelder-Mead on RoadRunner is steadier but not better: 313.9 to 321.6 in 6,000 to 12,000 evaluations (0.004 s each).
+This problem has several optima and a plateau at the bounds; no route finds the best one from every start. A PyAntiGen AMICI evaluation is 0.05 to 0.13 s against 0.07 to 0.09 s direct. `benchmarks/Okuonghae_ChaosSolitonsFractals2020/` holds the comparison, `fits.png` and the size comparison.
+**Compression: the definition is 6.5x smaller in bytes than SBML + conditions (6.1 kB against 39.4 kB; 1.7x after gzip) and 2.3x larger than Tellurium's clean Antimony; the estimation problem is 1.4x of PEtab's tables, the measurements a sixth of PEtab's (0.8 kB against 5.0 kB).**
+
+## Lucarelli_CellSystems2018
+
+TGF-beta signalling through SMAD2, SMAD3 and SMAD4 to twelve target genes in hepatocytes (Lucarelli et al., Cell Systems 2018): **57 reactions among 33 species** (a combinatorial network of SMAD trimers), **16 conditions**, **65 observables**, 1,755 measurements
+(594 (observable, condition, time) points have replicates, up to 18), 84 estimated parameters: 72 of the model and **12 noise parameters, one per gene observable, written as the whole `noiseFormula`**.
+
+* `antimony_modules/Signaling/tgfb_smad_Lucarelli_CellSystems2018.py`: PEtab fixes at 0 the nine rate constants that would form or dissolve **eight of the SBML's eleven trimers**, so those eight species and 19 reactions are not in the model (`test_what_the_conversion_relies_on` checks the constants and that the SBML keeps the eight at exactly 0): **25 species and 40 reactions**.
+  A trimer is named by its subunits; the three that can form are one loop over `(subunits, rate constant)` with mass-action orders and a dephosphorylation per phosphorylated kind; the 24 gene reactions are one loop over `A..L`.
+* **The 65 observables are generated from the subunits each species is made of**: 12 gene expressions `log10(gene / V + 1e-6)`, `TGFbR`, and 52 immunoprecipitation fractions (pool, numerator, denominator: 47 follow the plain definition; two `ratios` variants and three formulas with a PEtab quirk, the complex `ppS2_ppS3_S4` weighing 4 where its subunits give 3, are
+  handled explicitly). `test_each_observable_rule_equals_petabs_formula` compares all 65 rules with PEtab's formulas at random species values.
+* The conditions start SMAD2, SMAD3 and SMAD4 at a number or at the **fitted total** (`S2tot` ...): a number and a flag per SMAD are model parameters, and the initial amount `(flag * S2tot + (1 - flag) * init_S2) * V` is an initial assignment that AMICI differentiates (the gradient with respect to `S2tot` equals finite differences).
+* Tool changes: `compare_fits` and `amici_direct.py` understand a noise parameter that is the whole `noiseFormula` of an observable (grouped per observable; the direct route starts each at its ML value and counts only their points); `fit_problem` labels the sigma by every condition's loss, not the first's.
+
+```powershell
+cd problems\Lucarelli_CellSystems2018
+python Model_run.py --simulate Lucarelli               # figure in results/Lucarelli_CellSystems2018/
+python Model_run.py --optimize Lucarelli --no-fit      # the objective at PEtab's parameters: NLL -2273.293 (-log L 1681.606)
+python Model_run.py --optimize LucarelliAMICI          # WSL: L-BFGS-B with the exact gradient (one-time AMICI compile of 16 models: tens of minutes)
+```
+
+Checked against PEtab: all 1,755 observables to 6e-8 absolute at the nominal and at random parameters, the engine's objective equal to the reference's (-2273.29 at nominal, -399.66379 against -399.66379 at a perturbed start), the AMICI gradient equal to finite differences of the reference to 5e-8 of the largest component for all 72 parameters, and the reference simulator
+reproduces the benchmark's own `simulations.tsv` (653 distinct points, 2e-7).
+
+**Results (two perturbed starts, two routes each, 1,200-evaluation budget).** The published parameters are essentially the optimum: NLL -2273.2928, and all four fits stop 0.003 to 0.005 above it, by L-BFGS-B's own tolerance, in 570 to 630 evaluations: **PyAntiGen's AMICI route at -2273.2900 and -2273.2879, PEtab straight through AMICI at -2273.2884 and -2273.2876**.
+Their parameters differ from PEtab's by a median of 0.002 to 0.004 decades (at most 0.10 to 0.29). A PyAntiGen evaluation (the objective and its gradient with respect to 72 parameters over 16 conditions) takes 1.09 s against 1.6 s direct, the two running side by side. Not run: Nelder-Mead on RoadRunner (72 parameters, seconds per evaluation) and Levenberg-Marquardt (the genes' noise is estimated).
+`benchmarks/Lucarelli_CellSystems2018/` holds the comparison, `fits.png` (a scatter per assay and per gene) and the size comparison. **Compression: the definition is 3.4x smaller in bytes than SBML + conditions (20.1 kB against 69.3 kB), the same after gzip, and 1.8x larger than Tellurium's clean Antimony; the estimation problem is 0.64x of PEtab's tables, the measurements 126 kB against 167 kB.**
+
+## Liu_IFACPapersOnLine2025
+
+Tumour growth under an oncolytic virus (Liu et al., IFAC-PapersOnLine 2025): uninfected cells grow logistically and are infected by free virus, an infected cell passes five stages and lyses, releasing virus. Two conditions (a virus-treated tumour and a control), one observable (the tumour's cells), 100 measurements (ten per time
+at five times), **noise `sqrt(sigma_a^2 + (sigma_b * y)^2)` with both estimated**, nine estimated parameters. **The SBML has no species and no reactions: seven differential equations as rate rules on parameters, plus an event on the state (`U < 1e-8 -> U = 0`).**
+
+* `antimony_modules/Oncology/oncolytic_virus_Liu_IFACPapersOnLine2025.py`: the same equations as 14 reactions (growth of six kinds of cell and the four stage changes are loops; infection uses a virion; lysis releases `beta` virions as a separate source reaction). The virus is called `Virus` (`V_Tumor` is the compartment's volume, as for Perelson). The
+  noise is a rule of the model, `sigma_tumor_num`, which the loss reads as each point's sigma (`noise_variable`, added for Raia). The event is in `Modules/Events.py`: `at (U_Tumor < U_extinction): U_Tumor = 0`.
+* **Two gaps in the reference simulator were found here** (`reference.py`): it read the variables of a rate rule once, after the run (the whole model is such variables, so every time point came out equal to the last); and **a condition's value for a parameter that has an initial assignment never applied** (`u_2 = 1 * 1e9` in the SBML; the control sets 0, but RoadRunner re-evaluates the assignment at every reset, so the control started with
+  the virus and its curve was the treated one's). The SBML is now loaded without the initial assignments of the parameters the condition table overrides. The reference then reproduces the benchmark's own `simulations.tsv` (1e-7).
+* **A PyAntiGen engine change**: the AMICI route refused any model with an event ("the schedule alone drives it"). An event that fires on the state, with no delay or priority and no mention of time, is invariant under the time rewrite and AMICI fires it natively, so `scaled_time.scale_model` now keeps such an event and still refuses the others
+  (`tests/engine/test_state_event_scaled.py` in PyAntiGen). Checked where the event is in play (psi = 1e-4: the uninfected cells vanish at once): AMICI's objective and gradient equal the reference's.
+* Tool change: `amici_direct.py` has a shim for a petab / sbmlmath version mismatch (`sympify_sbml` is handed an ASTNode that the installed sbmlmath refuses) that only shows for a model with an initial assignment on a parameter.
+
+```powershell
+cd problems\Liu_IFACPapersOnLine2025
+python Model_run.py --simulate Liu               # figure in results/Liu_IFACPapersOnLine2025/
+python Model_run.py --optimize Liu --no-fit      # the objective at PEtab's parameters: NLL 631.464 (-log L 723.357)
+python Model_run.py --optimize LiuAMICI          # WSL: L-BFGS-B with the exact gradient, the noise included
+```
+
+Checked against PEtab: the tumour's cells to 7e-9 relative at the nominal and at random parameters (the noise parameters move too) and where the event is in play, the engine's objective equal to the reference's (631.464), the AMICI gradient equal to finite differences of the reference to 4e-8 of the largest component, and the reference simulator reproduces `simulations.tsv`.
+
+**Results (five perturbed starts).** The published parameters are the optimum (NLL 631.4636). **PyAntiGen's AMICI route reaches it from four of five starts in 39 to 87 evaluations** (1 to 4 s) and stops at 682.28 from the fifth, **and PEtab straight through AMICI does the same, start by start** (once at 631.503, a line search ending early); that start is a local optimum in which the treated tumour
+collapses to zero (the figure). Nelder-Mead on RoadRunner is steadier: 631.4636 to 631.77 from all five starts, in 1,000 to 2,800 evaluations (0.008 s each, 8 to 22 s). No Levenberg-Marquardt: the sigma depends on the parameters. A PyAntiGen AMICI evaluation is 0.05 to 0.09 s against 0.04 s direct.
+`benchmarks/Liu_IFACPapersOnLine2025/` holds the comparison, `fits.png` and the size comparison. **Compression: the definition is 1.8x smaller in bytes than SBML + conditions (6.4 kB against 11.5 kB) but 0.7x after gzip, and 6.1x larger than Tellurium's clean Antimony (seven equations need no loops to be short); the estimation problem is 2.0x the bytes of PEtab's tables.**
+
+## Laske_PLOSComputBiol2019
+
+Intracellular replication of an influenza A virus (Laske et al., PLoS Comput Biol 2019): attachment, endocytosis, fusion, nuclear import, transcription and replication of eight RNA segments, protein synthesis, M1 binding, export and release. 34 species, **52 reactions with non-integer stoichiometries** (8.5 M1 per RNP, a virion
+made of 8/37/500/433/100/2932/40/157 molecules), 27 COPASI aliases (`ModelValue_N`) for constants. Three conditions (two multiplicities of infection and a cycloheximide block, `k_syn_P = 0`), 13 observables (log or linear scale, offsets as observable parameters), 42 measurements, **13 estimated parameters: 6 rate constants, 2 offsets and 5 noise
+parameters** (`sigma_*`, and `scale_sigma_FracNucInt` whose noise is a constant times the parameter, one constant per observable).
+
+* `antimony_modules/Virology/influenza_replication_Laske_PLOSComputBiol2019.py`: the 52 reactions as loops (two binding sites, two template RNAs, eight segments, nine proteins), the derived constants as rules, and the observables with their noise as rules (`noise_<obs>`, read by `noise_variable`). Reaction stoichiometries are passed as lists of `n species`
+  tokens (bracketed terms are invalid Antimony).
+* **A gap in the reference simulator was found here** (`reference.py`): the SBML reads some constants through aliases (`ModelValue_80 = k_syn_P`), initial assignments that RoadRunner evaluates from the parameter's *original* value, so the cycloheximide condition (`k_syn_P = 0`) kept protein synthesis at 64800 and the nuclear fractions came out up to 50 % too high. The reference now turns an initial
+  assignment of a constant on other parameters into an assignment rule (`_sbml_for_conditions`), and reproduces the benchmark's own `simulations.tsv` for all 42 rows (3e-8).
+* Tool changes: `compare_fits.score` handles a noise formula `c * noiseParameter` (profiling with residuals `r / c`, plus `ln c`) and scores a fit that carries its noise parameters with PEtab's full likelihood (`noise_model == "joint"`); the published point is put on the same footing (`profile_const`, `n/2` per profiled group) in the comparison and in the plots.
+  `amici_direct.py` no longer counts noise parameters that are in the fit as profiled constants.
+
+```powershell
+cd problems\Laske_PLOSComputBiol2019
+python Model_run.py --simulate Laske             # figure in results/Laske_PLOSComputBiol2019/
+python Model_run.py --optimize Laske --no-fit    # the objective at PEtab's parameters (sigma 1): NLL 16.221 (-log L 315.906)
+python Model_run.py --optimize LaskeAMICI        # WSL: L-BFGS-B with the exact gradient, the noise included
+```
+
+Checked against PEtab: the 13 observables to 3e-8 relative at the nominal and at random parameters (the aliases follow the fitted rate constants), the 34 rates equal to the SBML's at random states (1e-9), the log-likelihood equal to PEtab's (-315.906), the engine's objective equal to the reference's, and the AMICI gradient equal to finite
+differences of the reference to 2e-7 of the largest component across all 13 parameters, the five sigmas included.
+
+**Results (five perturbed starts and the nominal one).** With the noise parameters fitted jointly, the optimum is NLL -23.631 (PEtab's published parameters score -13.855 on the same footing, so the fit is 9.8 better: the published values were not fitted to this objective with free sigmas). **PyAntiGen's AMICI route reaches it from all six starts in 98 to 118 evaluations**
+(31 to 50 s); PEtab straight through AMICI reaches it from three of five starts (seeds 2, 3, 4: 98 to 116 evaluations) and gets NaN at its second trial point from the other two (seeds 1 and 5), which it does not retry, whereas PyAntiGen's route does. Nelder-Mead on RoadRunner does not converge in 3,000 to 5,900 evaluations (-11.3 to -16.9, and +10.0 from one start): 13
+parameters are too many for it here. No Levenberg-Marquardt: the sigmas are estimated parameters. A PyAntiGen AMICI evaluation is 0.31 to 0.45 s against 0.27 to 0.75 s direct.
+`benchmarks/Laske_PLOSComputBiol2019/` holds the comparison, `fits.png` and the size comparison. **Compression: the definition is 9.8x smaller in bytes than SBML + conditions (13.3 kB against 129.9 kB; 2.6x after gzip) and 1.6x smaller in code lines than Tellurium's clean Antimony; the estimation problem is 2.2x the bytes of PEtab's tables.**
+
+## Lang_PLOSComputBiol2024
+
+The G1/S and G2/M cell-cycle network of Lang et al. (PLoS Comput Biol 2024): CDK-cyclin complexes and their inhibitors (p21, p27), E2F and FOXM1 with their promoters, the APC/C with Cdh1, Cdc20 and Emi1, and the PP2A-B55 / ENSA / Greatwall switch, in a cytoplasm and a nucleus joined by the nuclear pore. **The SBML is a rule-based model written out: 124 species (each protein in every phosphorylation and binding state) and 669 mass-action
+reactions.** One condition (the wild type), **16 observables** (eight proteins in the nucleus and in the cytoplasm, `offset + scale * (the species that carry the protein)`) at **600 times each (9,600 measurements)**, noise `noiseParameter1 + noiseParameter2_<protein>_<nuc|cyt> * y`, and **294 estimated parameters: 164 rate constants, 97 initial amounts (`ic_wt_*`), 8 offsets and 8 scales, and the 17 of the noise**, with Laplace priors on 11 of them.
+
+* `antimony_modules/CellCycle/cell_cycle_Lang_PLOSComputBiol2024.py` states the network once: a table of the 74 species (named by what they are, the SBML's own name beside), **234 reactions under their rate constants that run, with the same constant, in both compartments** (a loop over `Cyt` and `Nuc`), the 71 nucleus-only promoter reactions, 14 translations (a promoter complex makes its protein in the
+  cytoplasm), 10 syntheses, and **the nuclear pore as a loop over the 50 shuttling species** (100 reactions; the constants' names follow the species'). 663 reactions in all: six of the SBML's carry a constant `_rateLaw1` that is 0 and that PEtab does not mention. The SBML's volumes are in the rates (`V_Cyt`, `V_Nuc` are 1, the pore's `V_Num` is 0.009).
+  `tests/test_lang.py` checks that the module's reactions are, as a multiset of (constant, reactants, products), the SBML's, and that the 124 derivatives equal the SBML's at random states. **A name clash between two families of reactions once overwrote 71 of them silently** (`kDeE2f1_0_Nuc` twice): the test counts 663 different names.
+* The 124 initial amounts are PEtab parameters: `InitialConditions.csv` holds `ic_wt_<compartment>__<species>`, so AMICI differentiates through them, and `Update_opt_parameters` sets the species for RoadRunner. The fit uses a log10 coordinate for them where the lower bound is positive (PEtab's scale is linear, from 1e3 to 1e12 molecules): the same objective in other coordinates.
+* **The measurement times are not on a regular grid** (164.60, 329.48, ... seconds: the frames of a movie): the solver block carries the 600 times themselves (`'times'`), and `variable_step_size` is False at the top of the settings (RoadRunner refuses explicit times with a variable step; the engine's retry then loosened the tolerances to 1e-9, an error of 1e-6).
+* PEtab's published point lies on the edge of its own box: three rate constants are 0 on a log scale and one scale is 0.5 % above its bound. The fit starts at the nominal values clipped into the bounds; the reference scores the published point as it is. A `uniform` prior (two scales, inside their bounds) is a constant of the objective: `prior_terms` and `amici_direct.py` know it.
+* **Three PyAntiGen engine changes** (`tests/engine/test_amici_merged_segments.py`, 9 tests; PyAntiGen's AMICI tests, 65, pass): (1) **the AMICI route cut the window at every observation time and ran each piece as its own AMICI call** (600 calls, each setting up the sensitivities of 294 parameters again: 60 to 100 s per gradient). A model with nothing clock-driven (`no_inputs`) is now one run whose output times are the
+  observations' fractions of the window (`_merge_plain`; Laske's gradient still equals finite differences to 2e-7). (2) **`analytic_gradient` takes `fsa_rtol` / `fsa_atol`, tolerances for the sensitivities**: the cell cycle has sharp switches (an APC/Cdh1 complex rises 68-fold within seconds, at about 66,800 s), and at the states' 1e-8 CVODES fails its error test on the sensitivities of 294 parameters
+  (status -3, a step of 1e-10 of the time) though the states are easy; at 1e-4 it integrates (about 30 s per gradient). (3) An error message that read `block['start']` of a block that has only `times`.
+* Tool changes: `compare_fits.parameter_agreement` skips parameters that are 0; `amici_direct.py` fits in the spec's coordinates (so both routes fit the same variables), accepts PEtab's natural-log scale and takes `--fsa-rtol/--fsa-atol`, and its retry counter existed too late (a `NameError` when the retry ran at the start point).
+
+```powershell
+cd problems\Lang_PLOSComputBiol2024
+python Model_run.py --simulate Lang               # figure in results/Lang_PLOSComputBiol2024/
+python Model_run.py --optimize Lang --no-fit      # the objective at the start: NLL -11560.69 (RoadRunner: no priors)
+python Model_run.py --optimize LangAMICI          # WSL: L-BFGS-B with the exact gradient, the noise and the priors included
+```
+
+Checked against PEtab: the 16 observables at 600 times to 1e-7 relative at the nominal and to 2e-8 at three random parameter sets (rate constants, initial amounts, offsets, scales and noise all move), the log-likelihood equal (2741.6964 against 2741.6965), the engine's objective at the start equal to the reference's without priors (-11560.69), and **the AMICI gradient equal to finite differences of the reference to 7e-7 of the largest component over 77 of the 294 parameters** (the noise and the priors included).
+
+**Results.** PEtab's published parameters score NLL -11559.37 (-log L -2826.17). **PyAntiGen's AMICI route from PEtab's own point converges (32 iterations) to -17781.1, 6,222 better than the published point**: the published values are not the optimum of this objective with free noise parameters (the rate constants and initial amounts hardly move, under 0.01 decade; the offsets, scales and noise do). Thirteen of its gradient calls
+failed in CVODES (status -3) and were replaced by finite differences, which is why it needed 3,796 evaluations in 4,059 s; the others took about 30 s each. **Nelder-Mead on RoadRunner** (0.39 s an evaluation) reaches -12066.1 in its 3,000-evaluation budget, not converged. **PEtab straight through AMICI** (21.8 s a call, with the same sensitivity tolerances) from the perturbed start 1 stops at 14,988.8 after 72 calls (a local optimum; 0.83 decade from PEtab's
+values at the median), and **from PEtab's own point it died** when CVODES could not integrate a trial point at any tolerance of its retry ladder (the script has no finite-difference fallback). **PyAntiGen's AMICI route from the perturbed start did not finish**: the start's objective is 624,714 (the nominal point's is -11,560) and its second gradient was still inside one AMICI call after 70 minutes, when it was stopped.
+Budgets are small (100 evaluations for the AMICI routes) because a gradient costs half a minute here: this is a benchmark of a problem that is hard for forward sensitivities, not a converged multistart.
+`benchmarks/Lang_PLOSComputBiol2024/` holds the comparison, `fits.png` and the size comparison. **Compression: the definition is 13.5x smaller in bytes than SBML + conditions (51.0 kB against 686.2 kB; 2.3x after gzip) and has 3.8x fewer code lines than Tellurium's clean Antimony (951 against 1,425); the estimation problem is 0.26x the bytes of PEtab's tables (the 9,600 measurements are 600 rows of 16 columns, not 9,600 rows of six).**

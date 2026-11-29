@@ -1,0 +1,4 @@
+total_pop := susceptible_Lagos + exposed_Lagos + asymptomatic_Lagos + symptomatic_Lagos + detected_Lagos + recovered_Lagos
+lam := transmission_rate_effective * (alpha * asymptomatic_Lagos + symptomatic_Lagos) / (total_pop - detected_Lagos)
+observable_Cumulative := detected_cumulative_Lagos
+observable_ActiveCases := detected_Lagos

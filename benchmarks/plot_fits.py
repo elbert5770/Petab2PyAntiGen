@@ -27,7 +27,7 @@ sys.path.insert(0, str(HERE))
 
 from petab2pyantigen.petab_reader import load_petab                          # noqa: E402
 from petab2pyantigen.reference import nominal_values, simulate_petab           # noqa: E402
-from compare_fits import deriv_note, noise_names, score                                    # noqa: E402
+from compare_fits import carries_noise, deriv_note, noise_names, score                                    # noqa: E402
 
 INK, MUTED, GRID, SURFACE = "#0b0b0b", "#52514e", "#e4e3df", "#fcfcfb"
 # A route keeps its colour in every problem (colour follows the entity, not its rank): blue / orange as in comparison.png.
@@ -192,17 +192,18 @@ def main(argv=None):
         sys.exit(f"no fits in {out / 'fits'}")
 
     span = problem.measurements["time"].max() - problem.measurements["time"].min()
-    per_unit = max(1.0, 100.0 / span)                     # about 100 points per curve, at least one per time unit
+    per_unit = max(1.0, 100.0 / span) if span <= 1000 else 1000.0 / span      # about 100 points per curve, at least one per time unit; on a long window about 1000
     # hundreds of (condition, observable) pairs cannot each have a panel: the simulation at every measurement, against the measurement
     many = len(set(zip(problem.measurements["simulationConditionId"], problem.measurements["observableId"]))) > 100
     noise = noise_names(problem)
     dense = (lambda pr, params, pu: simulate_petab(pr, {k: v for k, v in params.items() if k not in noise})) if many else _dense      # noqa: E731
     curves = {"published": dense(problem, nominal_values(problem), per_unit)}
-    nll = {"published": score(problem, nominal_values(problem))["nll"]}
+    published = score(problem, nominal_values(problem))            # its noise at ML; on the footing of a fit that carries its sigmas:
+    nll = {"published": published["nll"] + (published.get("profile_const", 0.0) if any(carries_noise(problem, f["params"]) for f in fits) else 0.0)}
     for f in fits:
         try:
             curves[f["label"]] = dense(problem, f["params"], per_unit)
-            nll[f["label"]] = score(problem, f["params"])["nll"]
+            nll[f["label"]] = score(problem, f["params"], joint=carries_noise(problem, f["params"]))["nll"]
         except RuntimeError:                      # the reference solver cannot integrate this fitted vector (stiff corner of the box)
             curves[f["label"]], nll[f["label"]] = None, math.nan
             print(f"  {f['label']}: the reference solver cannot simulate this parameter vector; not drawn")
@@ -303,7 +304,7 @@ def main(argv=None):
         if panel.get("xlabel") != "condition":
             ax.set_xlabel(panel.get("xlabel", "time"), color=MUTED, fontsize=8, labelpad=2)
     fig.suptitle(f"{args.problem}: final fit of every route, re-simulated with PEtab's reference simulator",
-                 x=0.01, ha="left", fontsize=12, color=INK)
+                 x=0.01, ha="left", fontsize=12 if len(args.problem) < 24 else 10, color=INK)             # a long problem name must fit the width
     fig.text(0.01, 0.005, f"Lower NLL is better; routes within {spread:.2f} NLL of each other overlay. One start per curve, "
              "so routes may end in different optima." if spread < 5 else
              "Lower NLL is better. One start per curve: routes end in different optima" + (

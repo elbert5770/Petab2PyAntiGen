@@ -1,0 +1,21 @@
+compartment Lagos := V_Lagos
+
+substanceOnly species asymptomatic_Lagos in Lagos
+substanceOnly species deceased_Lagos in Lagos
+substanceOnly species detected_Lagos in Lagos
+substanceOnly species detected_cumulative_Lagos in Lagos
+substanceOnly species exposed_Lagos in Lagos
+substanceOnly species recovered_Lagos in Lagos
+substanceOnly species susceptible_Lagos in Lagos
+substanceOnly species symptomatic_Lagos in Lagos
+
+susceptible_to_exposed : susceptible_Lagos -> exposed_Lagos; lam * (susceptible_Lagos/V_Lagos)
+exposed_to_symptomatic : exposed_Lagos -> symptomatic_Lagos; (sigma * (1 - nu)) * (exposed_Lagos/V_Lagos)
+exposed_to_asymptomatic : exposed_Lagos -> asymptomatic_Lagos; (sigma * nu) * (exposed_Lagos/V_Lagos)
+symptomatic_to_detected_and_detected_cumulative : symptomatic_Lagos -> detected_Lagos + detected_cumulative_Lagos; (psi) * (symptomatic_Lagos/V_Lagos)
+asymptomatic_to_detected_and_detected_cumulative : asymptomatic_Lagos -> detected_Lagos + detected_cumulative_Lagos; (theta) * (asymptomatic_Lagos/V_Lagos)
+symptomatic_to_recovered : symptomatic_Lagos -> recovered_Lagos; (gamma_0) * (symptomatic_Lagos/V_Lagos)
+asymptomatic_to_recovered : asymptomatic_Lagos -> recovered_Lagos; (gamma_a) * (asymptomatic_Lagos/V_Lagos)
+detected_to_recovered : detected_Lagos -> recovered_Lagos; (gamma_i) * (detected_Lagos/V_Lagos)
+symptomatic_to_deceased : symptomatic_Lagos -> deceased_Lagos; (d_0) * (symptomatic_Lagos/V_Lagos)
+detected_to_deceased : detected_Lagos -> deceased_Lagos; (d_D) * (detected_Lagos/V_Lagos)

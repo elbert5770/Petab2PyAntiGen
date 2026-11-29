@@ -103,6 +103,43 @@ def _steady_state(r, rtol: float = 1e-10, horizon: float = 1e12) -> float:
     raise RuntimeError("no steady state within the horizon")
 
 
+def _sbml_for_conditions(problem: PetabProblem) -> str:
+    """The SBML as a string, without the initial assignments of the parameters that the condition table overrides.
+
+    A condition sets a parameter instead of its SBML value. RoadRunner re-evaluates a parameter's initial assignment at every ``reset()`` (Liu: ``u_2 =
+    1 * 1000000000``), so a value set before it is lost, and ``init(u_2)`` cannot be set for it either: the condition's value would never apply.
+    """
+    doc = libsbml.readSBMLFromFile(str(problem.sbml_path))
+    model = doc.getModel()
+    overridden = {c for c in problem.conditions.columns if c not in ("conditionName",)}
+    for i in reversed(range(model.getNumInitialAssignments())):
+        ia = model.getInitialAssignment(i)
+        param = model.getParameter(ia.getSymbol())
+        if ia.getSymbol() in overridden and param is not None:
+            try:                                           # the value it had: a condition that does not set it keeps it
+                param.setValue(float(_eval(libsbml.formulaToL3String(ia.getMath()), {})))
+            except Exception:
+                param.setValue(0.0)
+            model.removeInitialAssignment(i)
+    # An alias (Laske: ``ModelValue_80 = k_syn_P``, COPASI's way of reading a parameter in a rule) is a constant with an initial assignment on other parameters.
+    # RoadRunner evaluates it from the parameters' ORIGINAL values, so it ignores both a condition's override (the cycloheximide condition sets k_syn_P = 0) and a
+    # fitted value set by ``simulate_petab``. For a constant an assignment rule is the same thing and follows the current values.
+    ids = {model.getParameter(i).getId() for i in range(model.getNumParameters())}
+    for i in reversed(range(model.getNumInitialAssignments())):
+        ia = model.getInitialAssignment(i)
+        param = model.getParameter(ia.getSymbol())
+        if param is None or not param.getConstant() or model.getRule(ia.getSymbol()) is not None:
+            continue
+        symbols = set(re.findall(r"[A-Za-z_][A-Za-z_0-9]*", libsbml.formulaToL3String(ia.getMath()))) - {"e", "pi"}
+        if symbols and symbols <= ids and not symbols & {ia.getSymbol()}:
+            rule = model.createAssignmentRule()
+            rule.setVariable(ia.getSymbol())
+            rule.setMath(ia.getMath().deepCopy())
+            param.setConstant(False)
+            model.removeInitialAssignment(i)
+    return libsbml.writeSBMLToString(doc)
+
+
 def simulate_petab(problem: PetabProblem, parameters: dict[str, float] | None = None,
                    abs_tol: float = 1e-14, rel_tol: float = 1e-12) -> pd.DataFrame:
     """Return the PEtab ``simulations`` table (measurements with a ``simulation`` column).
@@ -113,7 +150,7 @@ def simulate_petab(problem: PetabProblem, parameters: dict[str, float] | None = 
     pars.update(parameters or {})
     meas = problem.measurements
 
-    r = roadrunner.RoadRunner(str(problem.sbml_path))
+    r = roadrunner.RoadRunner(_sbml_for_conditions(problem))
     r.integrator.absolute_tolerance = abs_tol
     r.integrator.relative_tolerance = rel_tol
     r.integrator.maximum_num_steps = 200000
@@ -175,7 +212,9 @@ def simulate_petab(problem: PetabProblem, parameters: dict[str, float] | None = 
             times = np.concatenate([times, [times[0] + 1.0]])
         # a species in a formula is its concentration, unless the SBML says hasOnlySubstanceUnits (then its amount)
         # an assignment-rule variable (Salazar's pY1068, EGFRtot: sums of species) moves with time, so it is read at every time
+        # a variable with a RATE rule (Liu: the whole model is rate rules on parameters, no species) moves with time too
         ruled = [v for v in r.getAssignmentRuleIds() if v not in species]
+        ruled += [v for v in r.getRateRuleIds() if v not in species and v not in ruled]
         res = r.simulate(times=times + offset, selections=["time"] + [s if s in substance_only else f"[{s}]" for s in species] + ruled)
         sim_df = pd.DataFrame(res, columns=["time"] + species + ruled)
         sim_df["time"] -= offset                 # the clock ran on through the pre-equilibration: back to the condition's own time
@@ -263,6 +302,11 @@ def prior_terms(problem: PetabProblem, parameters: dict[str, float] | None = Non
         elif kind == "parameterScaleLaplace" or (kind == "laplace" and scale == "lin"):
             nll += abs(x - first) / second
             const += math.log(2 * second)
+        elif kind == "uniform" and scale == "lin":
+            # a constant density 1 / (b - a) inside [a, b] (Lang: the scales of two observables, whose bounds lie inside it): no gradient, a constant of the objective
+            if not first <= x <= second:
+                raise NotImplementedError(f"{pid} = {x} lies outside its uniform prior [{first}, {second}]")
+            const += math.log(second - first)
         else:
             raise NotImplementedError(f"objective prior {kind!r} on {pid} ({scale} scale)")
     return nll, const

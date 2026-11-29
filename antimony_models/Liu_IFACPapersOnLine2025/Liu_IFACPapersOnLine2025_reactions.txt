@@ -1,0 +1,24 @@
+compartment Tumor := V_Tumor
+
+substanceOnly species I_1_Tumor in Tumor
+substanceOnly species I_2_Tumor in Tumor
+substanceOnly species I_3_Tumor in Tumor
+substanceOnly species I_4_Tumor in Tumor
+substanceOnly species I_5_Tumor in Tumor
+substanceOnly species U_Tumor in Tumor
+substanceOnly species Virus_Tumor in Tumor
+
+growth_U : -> U_Tumor; rho * (U_Tumor/V_Tumor) * (1 - ((U_Tumor/V_Tumor) + (I_1_Tumor/V_Tumor) + (I_2_Tumor/V_Tumor) + (I_3_Tumor/V_Tumor) + (I_4_Tumor/V_Tumor) + (I_5_Tumor/V_Tumor)) / kappa)
+growth_I_1 : -> I_1_Tumor; rho * (I_1_Tumor/V_Tumor) * (1 - ((U_Tumor/V_Tumor) + (I_1_Tumor/V_Tumor) + (I_2_Tumor/V_Tumor) + (I_3_Tumor/V_Tumor) + (I_4_Tumor/V_Tumor) + (I_5_Tumor/V_Tumor)) / kappa)
+growth_I_2 : -> I_2_Tumor; rho * (I_2_Tumor/V_Tumor) * (1 - ((U_Tumor/V_Tumor) + (I_1_Tumor/V_Tumor) + (I_2_Tumor/V_Tumor) + (I_3_Tumor/V_Tumor) + (I_4_Tumor/V_Tumor) + (I_5_Tumor/V_Tumor)) / kappa)
+growth_I_3 : -> I_3_Tumor; rho * (I_3_Tumor/V_Tumor) * (1 - ((U_Tumor/V_Tumor) + (I_1_Tumor/V_Tumor) + (I_2_Tumor/V_Tumor) + (I_3_Tumor/V_Tumor) + (I_4_Tumor/V_Tumor) + (I_5_Tumor/V_Tumor)) / kappa)
+growth_I_4 : -> I_4_Tumor; rho * (I_4_Tumor/V_Tumor) * (1 - ((U_Tumor/V_Tumor) + (I_1_Tumor/V_Tumor) + (I_2_Tumor/V_Tumor) + (I_3_Tumor/V_Tumor) + (I_4_Tumor/V_Tumor) + (I_5_Tumor/V_Tumor)) / kappa)
+growth_I_5 : -> I_5_Tumor; rho * (I_5_Tumor/V_Tumor) * (1 - ((U_Tumor/V_Tumor) + (I_1_Tumor/V_Tumor) + (I_2_Tumor/V_Tumor) + (I_3_Tumor/V_Tumor) + (I_4_Tumor/V_Tumor) + (I_5_Tumor/V_Tumor)) / kappa)
+infection : U_Tumor + Virus_Tumor -> I_1_Tumor; psi * (Virus_Tumor/V_Tumor) * (U_Tumor/V_Tumor)
+progression_I_1 : I_1_Tumor -> I_2_Tumor; phi * (I_1_Tumor/V_Tumor)
+progression_I_2 : I_2_Tumor -> I_3_Tumor; phi * (I_2_Tumor/V_Tumor)
+progression_I_3 : I_3_Tumor -> I_4_Tumor; phi * (I_3_Tumor/V_Tumor)
+progression_I_4 : I_4_Tumor -> I_5_Tumor; phi * (I_4_Tumor/V_Tumor)
+lysis : I_5_Tumor ->; alpha * (I_5_Tumor/V_Tumor)
+virus_release : -> Virus_Tumor; beta * alpha * (I_5_Tumor/V_Tumor)
+virus_loss : Virus_Tumor ->; delta * (Virus_Tumor/V_Tumor)

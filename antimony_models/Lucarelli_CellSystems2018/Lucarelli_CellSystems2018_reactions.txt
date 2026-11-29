@@ -1,0 +1,68 @@
+compartment Cell := V_Cell
+
+substanceOnly species Rec_Cell in Cell
+substanceOnly species S2_Cell in Cell
+substanceOnly species S3_Cell in Cell
+substanceOnly species S4_Cell in Cell
+substanceOnly species TGFb_Cell in Cell
+substanceOnly species TGFb_pRec_Cell in Cell
+substanceOnly species geneA_Cell in Cell
+substanceOnly species geneB_Cell in Cell
+substanceOnly species geneC_Cell in Cell
+substanceOnly species geneD_Cell in Cell
+substanceOnly species geneE_Cell in Cell
+substanceOnly species geneF_Cell in Cell
+substanceOnly species geneG_Cell in Cell
+substanceOnly species geneH_Cell in Cell
+substanceOnly species geneI_Cell in Cell
+substanceOnly species geneJ_Cell in Cell
+substanceOnly species geneK_Cell in Cell
+substanceOnly species geneL_Cell in Cell
+substanceOnly species pS2_Cell in Cell
+substanceOnly species pS3_Cell in Cell
+substanceOnly species ppS2_Cell in Cell
+substanceOnly species ppS2_S4_S4_Cell in Cell
+substanceOnly species ppS2_ppS3_S4_Cell in Cell
+substanceOnly species ppS2_ppS3_ppS3_Cell in Cell
+substanceOnly species ppS3_Cell in Cell
+
+receptor_activation : TGFb_Cell + Rec_Cell -> TGFb_pRec_Cell; V_Cell * Rec_act * (Rec_Cell/V_Cell) * (TGFb_Cell/V_Cell)
+receptor_degradation : TGFb_pRec_Cell ->; V_Cell * pRec_degind * (TGFb_pRec_Cell/V_Cell)
+S2_phosphorylation : S2_Cell -> ppS2_Cell; V_Cell * S_phos * (S2_Cell/V_Cell) * (TGFb_pRec_Cell/V_Cell)
+ppS2_dephosphorylation : ppS2_Cell -> pS2_Cell; V_Cell * S_dephosphos * (ppS2_Cell/V_Cell)
+pS2_dephosphorylation : pS2_Cell -> S2_Cell; V_Cell * S_dephos * (pS2_Cell/V_Cell)
+S3_phosphorylation : S3_Cell -> ppS3_Cell; V_Cell * S_phos * (S3_Cell/V_Cell) * (TGFb_pRec_Cell/V_Cell)
+ppS3_dephosphorylation : ppS3_Cell -> pS3_Cell; V_Cell * S_dephosphos * (ppS3_Cell/V_Cell)
+pS3_dephosphorylation : pS3_Cell -> S3_Cell; V_Cell * S_dephos * (pS3_Cell/V_Cell)
+ppS2_ppS3_ppS3_formation : ppS2_Cell + ppS3_Cell + ppS3_Cell -> ppS2_ppS3_ppS3_Cell; V_Cell * k_233 * (ppS2_Cell/V_Cell) * (ppS3_Cell/V_Cell)^2
+ppS2_ppS3_ppS3_dephosphorylation_of_ppS2 : ppS2_ppS3_ppS3_Cell -> pS2_Cell + ppS3_Cell + ppS3_Cell; V_Cell * 1 * S_dephosphos * (ppS2_ppS3_ppS3_Cell/V_Cell)
+ppS2_ppS3_ppS3_dephosphorylation_of_ppS3 : ppS2_ppS3_ppS3_Cell -> pS3_Cell + ppS2_Cell + ppS3_Cell; V_Cell * 2 * S_dephosphos * (ppS2_ppS3_ppS3_Cell/V_Cell)
+ppS2_S4_S4_formation : ppS2_Cell + S4_Cell + S4_Cell -> ppS2_S4_S4_Cell; V_Cell * k_244 * (ppS2_Cell/V_Cell) * (S4_Cell/V_Cell)^2
+ppS2_S4_S4_dephosphorylation_of_ppS2 : ppS2_S4_S4_Cell -> pS2_Cell + S4_Cell + S4_Cell; V_Cell * 1 * S_dephosphos * (ppS2_S4_S4_Cell/V_Cell)
+ppS2_ppS3_S4_formation : ppS2_Cell + ppS3_Cell + S4_Cell -> ppS2_ppS3_S4_Cell; V_Cell * k_234 * (ppS2_Cell/V_Cell) * (ppS3_Cell/V_Cell) * (S4_Cell/V_Cell)
+ppS2_ppS3_S4_dephosphorylation_of_ppS2 : ppS2_ppS3_S4_Cell -> pS2_Cell + ppS3_Cell + S4_Cell; V_Cell * 1 * S_dephosphos * (ppS2_ppS3_S4_Cell/V_Cell)
+ppS2_ppS3_S4_dephosphorylation_of_ppS3 : ppS2_ppS3_S4_Cell -> pS3_Cell + ppS2_Cell + S4_Cell; V_Cell * 1 * S_dephosphos * (ppS2_ppS3_S4_Cell/V_Cell)
+geneA_production : -> geneA_Cell; V_Cell * ((geneA_turn + geneA_act2 * (ppS2_S4_S4_Cell/V_Cell) + geneA_act1 * (ppS2_ppS3_S4_Cell/V_Cell) + geneA_act3 * (ppS2_ppS3_ppS3_Cell/V_Cell)) / (geneA_inh2 * (ppS2_S4_S4_Cell/V_Cell) + geneA_inh1 * (ppS2_ppS3_S4_Cell/V_Cell) + geneA_inh3 * (ppS2_ppS3_ppS3_Cell/V_Cell) + 1))
+geneA_turnover : geneA_Cell ->; V_Cell * geneA_turn * (geneA_Cell/V_Cell)
+geneB_production : -> geneB_Cell; V_Cell * ((geneB_turn + geneB_act2 * (ppS2_S4_S4_Cell/V_Cell) + geneB_act1 * (ppS2_ppS3_S4_Cell/V_Cell) + geneB_act3 * (ppS2_ppS3_ppS3_Cell/V_Cell)) / (geneB_inh2 * (ppS2_S4_S4_Cell/V_Cell) + geneB_inh1 * (ppS2_ppS3_S4_Cell/V_Cell) + geneB_inh3 * (ppS2_ppS3_ppS3_Cell/V_Cell) + 1))
+geneB_turnover : geneB_Cell ->; V_Cell * geneB_turn * (geneB_Cell/V_Cell)
+geneC_production : -> geneC_Cell; V_Cell * ((geneC_turn + geneC_act2 * (ppS2_S4_S4_Cell/V_Cell) + geneC_act1 * (ppS2_ppS3_S4_Cell/V_Cell) + geneC_act3 * (ppS2_ppS3_ppS3_Cell/V_Cell)) / (geneC_inh2 * (ppS2_S4_S4_Cell/V_Cell) + geneC_inh1 * (ppS2_ppS3_S4_Cell/V_Cell) + geneC_inh3 * (ppS2_ppS3_ppS3_Cell/V_Cell) + 1))
+geneC_turnover : geneC_Cell ->; V_Cell * geneC_turn * (geneC_Cell/V_Cell)
+geneD_production : -> geneD_Cell; V_Cell * ((geneD_turn + geneD_act2 * (ppS2_S4_S4_Cell/V_Cell) + geneD_act1 * (ppS2_ppS3_S4_Cell/V_Cell) + geneD_act3 * (ppS2_ppS3_ppS3_Cell/V_Cell)) / (geneD_inh2 * (ppS2_S4_S4_Cell/V_Cell) + geneD_inh1 * (ppS2_ppS3_S4_Cell/V_Cell) + geneD_inh3 * (ppS2_ppS3_ppS3_Cell/V_Cell) + 1))
+geneD_turnover : geneD_Cell ->; V_Cell * geneD_turn * (geneD_Cell/V_Cell)
+geneE_production : -> geneE_Cell; V_Cell * ((geneE_turn + geneE_act2 * (ppS2_S4_S4_Cell/V_Cell) + geneE_act1 * (ppS2_ppS3_S4_Cell/V_Cell) + geneE_act3 * (ppS2_ppS3_ppS3_Cell/V_Cell)) / (geneE_inh2 * (ppS2_S4_S4_Cell/V_Cell) + geneE_inh1 * (ppS2_ppS3_S4_Cell/V_Cell) + geneE_inh3 * (ppS2_ppS3_ppS3_Cell/V_Cell) + 1))
+geneE_turnover : geneE_Cell ->; V_Cell * geneE_turn * (geneE_Cell/V_Cell)
+geneF_production : -> geneF_Cell; V_Cell * ((geneF_turn + geneF_act2 * (ppS2_S4_S4_Cell/V_Cell) + geneF_act1 * (ppS2_ppS3_S4_Cell/V_Cell) + geneF_act3 * (ppS2_ppS3_ppS3_Cell/V_Cell)) / (geneF_inh2 * (ppS2_S4_S4_Cell/V_Cell) + geneF_inh1 * (ppS2_ppS3_S4_Cell/V_Cell) + geneF_inh3 * (ppS2_ppS3_ppS3_Cell/V_Cell) + 1))
+geneF_turnover : geneF_Cell ->; V_Cell * geneF_turn * (geneF_Cell/V_Cell)
+geneG_production : -> geneG_Cell; V_Cell * ((geneG_turn + geneG_act2 * (ppS2_S4_S4_Cell/V_Cell) + geneG_act1 * (ppS2_ppS3_S4_Cell/V_Cell) + geneG_act3 * (ppS2_ppS3_ppS3_Cell/V_Cell)) / (geneG_inh2 * (ppS2_S4_S4_Cell/V_Cell) + geneG_inh1 * (ppS2_ppS3_S4_Cell/V_Cell) + geneG_inh3 * (ppS2_ppS3_ppS3_Cell/V_Cell) + 1))
+geneG_turnover : geneG_Cell ->; V_Cell * geneG_turn * (geneG_Cell/V_Cell)
+geneH_production : -> geneH_Cell; V_Cell * ((geneH_turn + geneH_act2 * (ppS2_S4_S4_Cell/V_Cell) + geneH_act1 * (ppS2_ppS3_S4_Cell/V_Cell) + geneH_act3 * (ppS2_ppS3_ppS3_Cell/V_Cell)) / (geneH_inh2 * (ppS2_S4_S4_Cell/V_Cell) + geneH_inh1 * (ppS2_ppS3_S4_Cell/V_Cell) + geneH_inh3 * (ppS2_ppS3_ppS3_Cell/V_Cell) + 1))
+geneH_turnover : geneH_Cell ->; V_Cell * geneH_turn * (geneH_Cell/V_Cell)
+geneI_production : -> geneI_Cell; V_Cell * ((geneI_turn + geneI_act2 * (ppS2_S4_S4_Cell/V_Cell) + geneI_act1 * (ppS2_ppS3_S4_Cell/V_Cell) + geneI_act3 * (ppS2_ppS3_ppS3_Cell/V_Cell)) / (geneI_inh2 * (ppS2_S4_S4_Cell/V_Cell) + geneI_inh1 * (ppS2_ppS3_S4_Cell/V_Cell) + geneI_inh3 * (ppS2_ppS3_ppS3_Cell/V_Cell) + 1))
+geneI_turnover : geneI_Cell ->; V_Cell * geneI_turn * (geneI_Cell/V_Cell)
+geneJ_production : -> geneJ_Cell; V_Cell * ((geneJ_turn + geneJ_act2 * (ppS2_S4_S4_Cell/V_Cell) + geneJ_act1 * (ppS2_ppS3_S4_Cell/V_Cell) + geneJ_act3 * (ppS2_ppS3_ppS3_Cell/V_Cell)) / (geneJ_inh2 * (ppS2_S4_S4_Cell/V_Cell) + geneJ_inh1 * (ppS2_ppS3_S4_Cell/V_Cell) + geneJ_inh3 * (ppS2_ppS3_ppS3_Cell/V_Cell) + 1))
+geneJ_turnover : geneJ_Cell ->; V_Cell * geneJ_turn * (geneJ_Cell/V_Cell)
+geneK_production : -> geneK_Cell; V_Cell * ((geneK_turn + geneK_act2 * (ppS2_S4_S4_Cell/V_Cell) + geneK_act1 * (ppS2_ppS3_S4_Cell/V_Cell) + geneK_act3 * (ppS2_ppS3_ppS3_Cell/V_Cell)) / (geneK_inh2 * (ppS2_S4_S4_Cell/V_Cell) + geneK_inh1 * (ppS2_ppS3_S4_Cell/V_Cell) + geneK_inh3 * (ppS2_ppS3_ppS3_Cell/V_Cell) + 1))
+geneK_turnover : geneK_Cell ->; V_Cell * geneK_turn * (geneK_Cell/V_Cell)
+geneL_production : -> geneL_Cell; V_Cell * ((geneL_turn + geneL_act2 * (ppS2_S4_S4_Cell/V_Cell) + geneL_act1 * (ppS2_ppS3_S4_Cell/V_Cell) + geneL_act3 * (ppS2_ppS3_ppS3_Cell/V_Cell)) / (geneL_inh2 * (ppS2_S4_S4_Cell/V_Cell) + geneL_inh1 * (ppS2_ppS3_S4_Cell/V_Cell) + geneL_inh3 * (ppS2_ppS3_ppS3_Cell/V_Cell) + 1))
+geneL_turnover : geneL_Cell ->; V_Cell * geneL_turn * (geneL_Cell/V_Cell)

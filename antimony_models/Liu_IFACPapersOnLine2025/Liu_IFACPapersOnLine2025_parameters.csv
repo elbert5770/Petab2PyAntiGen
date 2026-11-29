@@ -1,0 +1,14 @@
+Parameter,Value,Units,Comment
+rho,1.3719998890173604,,
+kappa,1138.1028737412514,,
+psi,3.0451973420634607e-09,,
+phi,2.9021941106845426,,
+alpha,2.9016154167675983,,
+beta,1.054156742035982,,
+delta,0.3723643246769644,,
+u_2,nan,,the virus the tumour starts with: set by each condition
+sigma_a,166.4831321759065,,
+sigma_b,0.3592998275436754,,
+V_Tumor,1.0,,volume of compartment Tumor
+U_ref,400.0,,the tumour size the initial size is the logistic curve's after one unit of time from (PEtab's 400)
+U_extinction,1e-08,,below this the uninfected cells are set to 0 (an event)
