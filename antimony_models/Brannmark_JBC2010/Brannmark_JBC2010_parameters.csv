@@ -1,0 +1,22 @@
+Parameter,Value,Units,Comment
+V_Cyt,1.0,,volume of compartment cyt
+k1a,0.177219477727669,,
+k1aBasic,0.000392767904337,,
+k1b,0.174695978547559,,
+k1c,0.050857471885817,,
+k1d,499999.999999977,,
+k1e,1.00000000000009e-06,,
+k1f,499999.99200416,,
+k1g,1729.3765495871,,
+k1r,0.026696391080189,,
+k21,2.10238165504418,,
+k22,666.8355739795,,
+k3,4.94410392362901e-05,,
+km2,1.15970741690448,,
+km3,0.416382500906785,,
+k_IRP_1Step,199999.840171263,,
+k_IRSiP_1Step,45.1583098084992,,
+k_IRSiP_2Step,27.0146739112635,,
+k_IRSiP_DosR,37.943517943785,,
+insulin_level_1,0.0,,set by an event: the first insulin dose
+insulin_level_2,0.0,,set by an event: the second insulin dose

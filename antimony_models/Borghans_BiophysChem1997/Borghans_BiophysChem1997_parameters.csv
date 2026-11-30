@@ -1,0 +1,25 @@
+Parameter,Value,Units,Comment
+V_Cytosol,1.0,,volume of compartment cytosol
+V_Intravesicular,1.0,,volume of compartment intravesicular
+K2,0.09994855801565,,
+K_par,11.4120804594265,,
+Ka,0.197593940310187,,
+Kd,0.392497512107474,,
+Kf,1.13794968361236,,
+Kp,0.996567464196472,,
+Ky,0.200364133028272,,
+Kz,0.303353547057472,,
+Vd,92.8739300577976,,
+Vm2,7.45712445492225,,
+Vm3,22.7025248825352,,
+Vp,2.75685784345759,,
+beta_par,1.12395230256787,,
+epsilon_par,0.163232195306188,,
+init_A_state,0.99999999999996,,initial amount (estimated)
+init_Y_state,0.999348084438687,,initial amount (estimated)
+init_Z_state,0.087920524425504,,initial amount (estimated)
+n_par,4.1025144127497,,
+offset,0.300763662073358,,
+scale,0.658073142979721,,
+v0,2.31778715779187,,
+v1,1.00488755696677,,

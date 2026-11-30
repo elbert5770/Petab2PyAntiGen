@@ -1,0 +1,5 @@
+insulin := insulin_level_1 + insulin_level_2
+IR1_P_1Step := k_IRP_1Step * (IRp_Cyt + IRiP_Cyt)
+IRS1_P_1Step := k_IRSiP_1Step * IRSiP_Cyt
+IRS1_P_2Step := k_IRSiP_2Step * IRSiP_Cyt
+IRS1_P_DosR := k_IRSiP_DosR * IRSiP_Cyt

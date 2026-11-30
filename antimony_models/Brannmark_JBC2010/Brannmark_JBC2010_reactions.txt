@@ -1,0 +1,23 @@
+compartment Cyt := V_Cyt
+
+substanceOnly species IRS_Cyt in Cyt
+substanceOnly species IRSiP_Cyt in Cyt
+substanceOnly species IR_Cyt in Cyt
+substanceOnly species IRiP_Cyt in Cyt
+substanceOnly species IRi_Cyt in Cyt
+substanceOnly species IRins_Cyt in Cyt
+substanceOnly species IRp_Cyt in Cyt
+substanceOnly species X_Cyt in Cyt
+substanceOnly species Xp_Cyt in Cyt
+
+IR_binds_insulin : IR_Cyt -> IRins_Cyt; V_Cyt * (IR_Cyt/V_Cyt) * (k1aBasic + insulin * k1a)
+IRins_dissociates : IRins_Cyt -> IR_Cyt; V_Cyt * (IRins_Cyt/V_Cyt) * k1b
+IRins_phosphorylated : IRins_Cyt -> IRp_Cyt; V_Cyt * (IRins_Cyt/V_Cyt) * k1c
+IRp_internalised : IRp_Cyt -> IRiP_Cyt; V_Cyt * (IRp_Cyt/V_Cyt) * k1d
+IRiP_dephosphorylated : IRiP_Cyt -> IRi_Cyt; V_Cyt * (IRiP_Cyt/V_Cyt) * (k1e + (Xp_Cyt/V_Cyt) * k1f / ((Xp_Cyt/V_Cyt) + 1))
+IRp_recycled : IRp_Cyt -> IR_Cyt; V_Cyt * (IRp_Cyt/V_Cyt) * k1g
+IRi_recycled : IRi_Cyt -> IR_Cyt; V_Cyt * (IRi_Cyt/V_Cyt) * k1r
+IRS_phosphorylated : IRS_Cyt -> IRSiP_Cyt; V_Cyt * (IRS_Cyt/V_Cyt) * k21 * ((IRp_Cyt/V_Cyt) + (IRiP_Cyt/V_Cyt) * k22)
+IRSiP_dephosphorylated : IRSiP_Cyt -> IRS_Cyt; V_Cyt * (IRSiP_Cyt/V_Cyt) * km2
+X_activated : X_Cyt -> Xp_Cyt; V_Cyt * (IRSiP_Cyt/V_Cyt) * (X_Cyt/V_Cyt) * k3
+Xp_deactivated : Xp_Cyt -> X_Cyt; V_Cyt * (Xp_Cyt/V_Cyt) * km3

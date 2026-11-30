@@ -1,0 +1,4 @@
+Species,InitialCondition,Units,Comment
+Z_state_Cytosol,init_Z_state,,
+Y_state_Intravesicular,init_Y_state,,
+A_state_Cytosol,init_A_state,,

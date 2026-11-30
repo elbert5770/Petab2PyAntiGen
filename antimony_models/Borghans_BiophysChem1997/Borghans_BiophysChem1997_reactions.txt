@@ -1,0 +1,15 @@
+compartment Cytosol := V_Cytosol
+compartment Intravesicular := V_Intravesicular
+
+substanceOnly species A_state_Cytosol in Cytosol
+substanceOnly species Y_state_Intravesicular in Intravesicular
+substanceOnly species Z_state_Cytosol in Cytosol
+
+Z_influx : -> Z_state_Cytosol; V_Cytosol * (v0 + beta_par * v1)
+Z_pumped_into_store : Z_state_Cytosol -> Y_state_Intravesicular; V_Cytosol * (Vm2 * (Z_state_Cytosol/V_Cytosol)^2 / (K2^2 + (Z_state_Cytosol/V_Cytosol)^2))
+Y_released : Y_state_Intravesicular -> Z_state_Cytosol; V_Intravesicular * (Vm3 * (A_state_Cytosol/V_Cytosol)^4 * (Y_state_Intravesicular/V_Intravesicular)^2 * (Z_state_Cytosol/V_Cytosol)^4 / (((A_state_Cytosol/V_Cytosol)^4 + Ka^4) * ((Y_state_Intravesicular/V_Intravesicular)^2 + Ky^2) * ((Z_state_Cytosol/V_Cytosol)^4 + Kz^4)))
+Y_leak : Y_state_Intravesicular -> Z_state_Cytosol; V_Intravesicular * (Kf * (Y_state_Intravesicular/V_Intravesicular))
+Z_extruded : Z_state_Cytosol ->; V_Cytosol * (K_par * (Z_state_Cytosol/V_Cytosol))
+A_synthesis : -> A_state_Cytosol; V_Cytosol * (Vp * beta_par)
+A_degraded_by_calcium : A_state_Cytosol ->; V_Cytosol * (Vd * (A_state_Cytosol/V_Cytosol)^2 * (Z_state_Cytosol/V_Cytosol)^n_par / ((Kd^n_par + (Z_state_Cytosol/V_Cytosol)^n_par) * ((A_state_Cytosol/V_Cytosol)^2 + Kp^2)))
+A_degraded : A_state_Cytosol ->; V_Cytosol * (epsilon_par * (A_state_Cytosol/V_Cytosol))

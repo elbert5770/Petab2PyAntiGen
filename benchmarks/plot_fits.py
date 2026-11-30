@@ -220,8 +220,10 @@ def main(argv=None):
         nll = {"published": amici_scores["published"]["nll"]}
     else:
         curves = {"published": dense(problem, nominal_values(problem), per_unit)}
-        published = score(problem, nominal_values(problem))            # its noise at ML; on the footing of a fit that carries its sigmas:
-        nll = {"published": published["nll"] + (published.get("profile_const", 0.0) if any(carries_noise(problem, f["params"]) for f in fits) else 0.0)}
+        # every NLL on the footing of a profiled sigma (the engine's concentrated likelihood): a fit that carries its sigmas has n_g/2 more per estimated group (profile_const of the published point, the same groups), taken off below;
+        # compare_fits does the same per fit, so the legend and the table agree
+        published = score(problem, nominal_values(problem))
+        nll = {"published": published["nll"]}
     for f in fits:
         try:
             if amici_scores:
@@ -231,7 +233,8 @@ def main(argv=None):
                 nll[f["label"]] = amici_scores[f["label"]]["nll"]
                 continue
             curves[f["label"]] = dense(problem, f["params"], per_unit)
-            nll[f["label"]] = score(problem, f["params"], joint=carries_noise(problem, f["params"]))["nll"]
+            sc = score(problem, f["params"], joint=carries_noise(problem, f["params"]))
+            nll[f["label"]] = sc["nll"] - (published.get("profile_const", 0.0) if sc.get("noise_model") == "joint" else 0.0)
         except RuntimeError:                      # the reference solver cannot integrate this fitted vector (stiff corner of the box)
             curves[f["label"]], nll[f["label"]] = None, math.nan
             print(f"  {f['label']}: the reference solver cannot simulate this parameter vector; not drawn")

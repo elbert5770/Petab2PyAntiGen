@@ -1,0 +1,1 @@
+Ca := log10(offset + Z_state_Cytosol * scale)

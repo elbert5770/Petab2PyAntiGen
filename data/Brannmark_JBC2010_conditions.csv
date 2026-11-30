@@ -1,0 +1,9 @@
+condition,insulin_time_1,insulin_dose_1,insulin_time_2,insulin_dose_2
+Dose_0,0.0,0.0,0.0,0.0
+Dose_001,0.0,0.01,0.0,0.0
+Dose_01,0.0,0.1,0.0,0.0
+Dose_1,0.0,0.3,0.0,0.0
+Dose_3,0.0,1.0,0.0,0.0
+Dose_10,0.0,10.0,0.0,0.0
+Dose_100,0.0,100.0,0.0,0.0
+TwoSteps,0.0,1.2,4.0,8.8

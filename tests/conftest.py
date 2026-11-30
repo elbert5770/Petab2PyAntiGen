@@ -221,3 +221,19 @@ def bruno_petab():
     if not (d / "problem.yaml").exists():
         pytest.skip(f"PEtab Bruno_JExpBot2016 not found at {d} (set PETAB_BENCHMARK_DIR)")
     return d
+
+
+@pytest.fixture(scope="session")
+def brannmark_petab():
+    d = BENCHMARK / "problems" / "Brannmark_JBC2010" / "v1"
+    if not (d / "problem.yaml").exists():
+        pytest.skip(f"PEtab Brannmark_JBC2010 not found at {d} (set PETAB_BENCHMARK_DIR)")
+    return d
+
+
+@pytest.fixture(scope="session")
+def borghans_petab():
+    d = BENCHMARK / "problems" / "Borghans_BiophysChem1997" / "v1"
+    if not (d / "problem.yaml").exists():
+        pytest.skip(f"PEtab Borghans_BiophysChem1997 not found at {d} (set PETAB_BENCHMARK_DIR)")
+    return d
