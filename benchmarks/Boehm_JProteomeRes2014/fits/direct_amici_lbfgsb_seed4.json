@@ -1,0 +1,30 @@
+{
+ "problem": "Boehm_JProteomeRes2014",
+ "label": "direct_amici_lbfgsb_seed4",
+ "route": "PEtab -> AMICI directly / L-BFGS-B",
+ "backend": "amici",
+ "method": "L-BFGS-B",
+ "sigma": "estimated jointly (PEtab parameters)",
+ "exact_derivatives": true,
+ "seed": 4,
+ "params": {
+  "Epo_degradation_BaF3": 0.026973797369672023,
+  "k_exp_hetero": 1e-05,
+  "k_exp_homo": 0.006168496877789243,
+  "k_imp_hetero": 0.01637151351258276,
+  "k_imp_homo": 100000.0,
+  "k_phos": 15765.52459529597,
+  "sd_pSTAT5A_rel": 3.8520917955595375,
+  "sd_pSTAT5B_rel": 6.589269177912584,
+  "sd_rSTAT5A_rel": 3.151978326392208
+ },
+ "objective": 70.11292554961196,
+ "success": true,
+ "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+ "nfev": 43,
+ "nit": 25,
+ "wall_s": 1.9,
+ "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+ "python": "3.12.3",
+ "note": "objective = -llh + priors - N/2 ln(2 pi) - N_est/2 (N_est: points of estimated noise parameters); solver rtol 1e-08, atol 1e-10, retry [(1e-06, 1e-08), (1e-05, 1e-07), (0.0001, 1e-06)]"
+}

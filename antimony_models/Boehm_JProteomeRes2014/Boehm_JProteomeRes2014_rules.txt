@@ -1,0 +1,4 @@
+Epo := Epo_0 * exp(-Epo_degradation_BaF3 * time)
+pSTAT5A_rel := (100 * (pApB_Cyt / V_Cyt) + 200 * (pApA_Cyt / V_Cyt) * specC17) / ((pApB_Cyt / V_Cyt) + (STAT5A_Cyt / V_Cyt) * specC17 + 2 * (pApA_Cyt / V_Cyt) * specC17)
+pSTAT5B_rel := -(100 * (pApB_Cyt / V_Cyt) - 200 * (pBpB_Cyt / V_Cyt) * (specC17 - 1)) / (((STAT5B_Cyt / V_Cyt) * (specC17 - 1) - (pApB_Cyt / V_Cyt)) + 2 * (pBpB_Cyt / V_Cyt) * (specC17 - 1))
+rSTAT5A_rel := (100 * (pApB_Cyt / V_Cyt) + 100 * (STAT5A_Cyt / V_Cyt) * specC17 + 200 * (pApA_Cyt / V_Cyt) * specC17) / (2 * (pApB_Cyt / V_Cyt) + (STAT5A_Cyt / V_Cyt) * specC17 + 2 * (pApA_Cyt / V_Cyt) * specC17 - (STAT5B_Cyt / V_Cyt) * (specC17 - 1) - 2 * (pBpB_Cyt / V_Cyt) * (specC17 - 1))

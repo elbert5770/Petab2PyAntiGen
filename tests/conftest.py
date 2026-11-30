@@ -237,3 +237,11 @@ def borghans_petab():
     if not (d / "problem.yaml").exists():
         pytest.skip(f"PEtab Borghans_BiophysChem1997 not found at {d} (set PETAB_BENCHMARK_DIR)")
     return d
+
+
+@pytest.fixture(scope="session")
+def boehm_petab():
+    d = BENCHMARK / "problems" / "Boehm_JProteomeRes2014" / "v1"
+    if not (d / "problem.yaml").exists():
+        pytest.skip(f"PEtab Boehm_JProteomeRes2014 not found at {d} (set PETAB_BENCHMARK_DIR)")
+    return d

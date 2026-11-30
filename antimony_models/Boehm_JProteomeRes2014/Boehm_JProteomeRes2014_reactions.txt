@@ -1,0 +1,21 @@
+compartment Cyt := V_Cyt
+compartment Nuc := V_Nuc
+
+substanceOnly species STAT5A_Cyt in Cyt
+substanceOnly species STAT5B_Cyt in Cyt
+substanceOnly species nucpApA_Nuc in Nuc
+substanceOnly species nucpApB_Nuc in Nuc
+substanceOnly species nucpBpB_Nuc in Nuc
+substanceOnly species pApA_Cyt in Cyt
+substanceOnly species pApB_Cyt in Cyt
+substanceOnly species pBpB_Cyt in Cyt
+
+STAT5A_homodimer_phosphorylation : STAT5A_Cyt + STAT5A_Cyt -> pApA_Cyt; V_Cyt * Epo * (STAT5A_Cyt/V_Cyt)^2 * k_phos
+STAT5AB_heterodimer_phosphorylation : STAT5A_Cyt + STAT5B_Cyt -> pApB_Cyt; V_Cyt * Epo * (STAT5A_Cyt/V_Cyt) * (STAT5B_Cyt/V_Cyt) * k_phos
+STAT5B_homodimer_phosphorylation : STAT5B_Cyt + STAT5B_Cyt -> pBpB_Cyt; V_Cyt * Epo * (STAT5B_Cyt/V_Cyt)^2 * k_phos
+pApA_import : pApA_Cyt -> nucpApA_Nuc; V_Cyt * k_imp_homo * (pApA_Cyt/V_Cyt)
+pApB_import : pApB_Cyt -> nucpApB_Nuc; V_Cyt * k_imp_hetero * (pApB_Cyt/V_Cyt)
+pBpB_import : pBpB_Cyt -> nucpBpB_Nuc; V_Cyt * k_imp_homo * (pBpB_Cyt/V_Cyt)
+nucpApA_export : nucpApA_Nuc -> STAT5A_Cyt + STAT5A_Cyt; V_Nuc * k_exp_homo * (nucpApA_Nuc/V_Nuc)
+nucpApB_export : nucpApB_Nuc -> STAT5A_Cyt + STAT5B_Cyt; V_Nuc * k_exp_hetero * (nucpApB_Nuc/V_Nuc)
+nucpBpB_export : nucpBpB_Nuc -> STAT5B_Cyt + STAT5B_Cyt; V_Nuc * k_exp_homo * (nucpBpB_Nuc/V_Nuc)

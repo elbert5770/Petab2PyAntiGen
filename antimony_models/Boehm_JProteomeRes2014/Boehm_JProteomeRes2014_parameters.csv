@@ -1,0 +1,13 @@
+Parameter,Value,Units,Comment
+V_Cyt,1.4,,volume of compartment cyt
+V_Nuc,0.45,,volume of compartment nuc
+Epo_degradation_BaF3,0.026982514033029,,
+k_exp_hetero,1.00067973851508e-05,,
+k_exp_homo,0.006170228086381,,
+k_imp_hetero,0.0163679184468,,
+k_imp_homo,97749.3794024716,,
+k_phos,15766.5070195731,,
+ratio,0.693,,fixed in PEtab
+specC17,0.107,,fixed in PEtab
+STAT5_total,207.6,,"the SBML initial assignments: STAT5A = STAT5_total * ratio, STAT5B = STAT5_total * (1 - ratio)"
+Epo_0,1.25e-07,,the SBML rule: Epo = Epo_0 * exp(-Epo_degradation_BaF3 * t)

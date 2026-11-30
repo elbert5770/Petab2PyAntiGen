@@ -1,0 +1,9 @@
+Species,InitialCondition,Units,Comment
+STAT5A_Cyt,STAT5_total * ratio * V_Cyt,,
+STAT5B_Cyt,STAT5_total * (1 - ratio) * V_Cyt,,
+pApB_Cyt,0.0,,
+pApA_Cyt,0.0,,
+pBpB_Cyt,0.0,,
+nucpApA_Nuc,0.0,,
+nucpApB_Nuc,0.0,,
+nucpBpB_Nuc,0.0,,

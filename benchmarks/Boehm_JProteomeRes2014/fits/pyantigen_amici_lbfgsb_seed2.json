@@ -1,0 +1,30 @@
+{
+ "problem": "Boehm_JProteomeRes2014",
+ "label": "pyantigen_amici_lbfgsb_seed2",
+ "route": "PyAntiGen / amici / L-BFGS-B",
+ "spec": "OPTIMIZATION_Boehm_amici",
+ "backend": "amici",
+ "method": "L-BFGS-B",
+ "sigma": "profiled",
+ "exact_derivatives": true,
+ "observables": "column",
+ "derivatives": "chain rule, exact",
+ "seed": 2,
+ "note": "",
+ "params": {
+  "Epo_degradation_BaF3": 0.026973414080484315,
+  "k_exp_hetero": 1e-05,
+  "k_exp_homo": 0.006167983534581859,
+  "k_imp_hetero": 0.01637170674592505,
+  "k_imp_homo": 100000.0,
+  "k_phos": 15765.439080058328
+ },
+ "objective": 70.11292656950273,
+ "success": true,
+ "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+ "nfev": 29,
+ "nit": 20,
+ "wall_s": 3.8,
+ "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+ "python": "3.12.3"
+}

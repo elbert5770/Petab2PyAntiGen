@@ -1,0 +1,30 @@
+{
+ "problem": "Boehm_JProteomeRes2014",
+ "label": "pyantigen_roadrunner_neldermead",
+ "route": "PyAntiGen / roadrunner / Nelder-Mead",
+ "spec": "OPTIMIZATION_Boehm",
+ "backend": "roadrunner",
+ "method": "Nelder-Mead",
+ "sigma": "profiled",
+ "exact_derivatives": true,
+ "observables": "column",
+ "derivatives": "chain rule, exact",
+ "seed": 1,
+ "note": "",
+ "params": {
+  "Epo_degradation_BaF3": 0.026976395469552408,
+  "k_exp_hetero": 1.0000093487427676e-05,
+  "k_exp_homo": 0.006168001334742325,
+  "k_imp_hetero": 0.016370106047248433,
+  "k_imp_homo": 73755.58295156404,
+  "k_phos": 15765.402147336245
+ },
+ "objective": 70.11293388849779,
+ "success": true,
+ "message": "Optimization terminated successfully.",
+ "nfev": 549,
+ "nit": 346,
+ "wall_s": 4.8,
+ "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+ "python": "3.12.3"
+}

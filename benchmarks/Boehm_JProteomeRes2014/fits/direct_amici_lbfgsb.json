@@ -1,0 +1,30 @@
+{
+ "problem": "Boehm_JProteomeRes2014",
+ "label": "direct_amici_lbfgsb",
+ "route": "PEtab -> AMICI directly / L-BFGS-B",
+ "backend": "amici",
+ "method": "L-BFGS-B",
+ "sigma": "estimated jointly (PEtab parameters)",
+ "exact_derivatives": true,
+ "seed": 1,
+ "params": {
+  "Epo_degradation_BaF3": 0.026977230745328533,
+  "k_exp_hetero": 1e-05,
+  "k_exp_homo": 0.0061682899857173935,
+  "k_imp_hetero": 0.016370371897180644,
+  "k_imp_homo": 75420.53917582303,
+  "k_phos": 15767.799724779003,
+  "sd_pSTAT5A_rel": 3.8529620226097387,
+  "sd_pSTAT5B_rel": 6.589575983050502,
+  "sd_rSTAT5A_rel": 3.1515462359272766
+ },
+ "objective": 70.11293002462435,
+ "success": false,
+ "message": "ABNORMAL: ",
+ "nfev": 71,
+ "nit": 36,
+ "wall_s": 3.1,
+ "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+ "python": "3.12.3",
+ "note": "objective = -llh + priors - N/2 ln(2 pi) - N_est/2 (N_est: points of estimated noise parameters); solver rtol 1e-08, atol 1e-10, retry [(1e-06, 1e-08), (1e-05, 1e-07), (0.0001, 1e-06)]"
+}
