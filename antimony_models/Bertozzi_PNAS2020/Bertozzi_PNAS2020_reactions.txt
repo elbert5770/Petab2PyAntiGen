@@ -1,0 +1,8 @@
+compartment Compartment := V_Compartment
+
+substanceOnly species I__Compartment in Compartment
+substanceOnly species R__Compartment in Compartment
+substanceOnly species S__Compartment in Compartment
+
+infection : S__Compartment + I__Compartment -> I__Compartment + I__Compartment; V_Compartment * (beta_N * (I__Compartment/V_Compartment) * (S__Compartment/V_Compartment))
+recovery : I__Compartment -> R__Compartment; V_Compartment * (gamma_ * (I__Compartment/V_Compartment))

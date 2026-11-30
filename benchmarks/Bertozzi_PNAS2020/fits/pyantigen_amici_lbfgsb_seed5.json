@@ -1,0 +1,30 @@
+{
+ "problem": "Bertozzi_PNAS2020",
+ "label": "pyantigen_amici_lbfgsb_seed5",
+ "route": "PyAntiGen / amici / L-BFGS-B",
+ "spec": "OPTIMIZATION_Bertozzi_amici",
+ "backend": "amici",
+ "method": "L-BFGS-B",
+ "sigma": "profiled",
+ "exact_derivatives": true,
+ "observables": "column",
+ "derivatives": "chain rule, exact",
+ "seed": 5,
+ "note": "",
+ "params": {
+  "R0_NY": 1.8392298024575888,
+  "gamma_NY": 0.09510547068324617,
+  "I0_NY": 3632.4200808555925,
+  "R0_CA": 4.820147548593562,
+  "gamma_CA": 0.04012784652833953,
+  "I0_CA": 232.89624908863132
+ },
+ "objective": 127.65021649310478,
+ "success": true,
+ "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+ "nfev": 25,
+ "nit": 19,
+ "wall_s": 3.7,
+ "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+ "python": "3.12.3"
+}

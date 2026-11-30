@@ -1,0 +1,4 @@
+Species,InitialCondition,Units,Comment
+S__Compartment,N_ - I0_,,
+I__Compartment,I0_,,
+R__Compartment,0.0,,

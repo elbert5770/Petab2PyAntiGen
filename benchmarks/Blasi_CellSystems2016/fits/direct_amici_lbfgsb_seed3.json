@@ -1,0 +1,30 @@
+{
+ "problem": "Blasi_CellSystems2016",
+ "label": "direct_amici_lbfgsb_seed3",
+ "route": "PEtab -> AMICI directly / L-BFGS-B",
+ "backend": "amici",
+ "method": "L-BFGS-B",
+ "sigma": "estimated jointly (PEtab parameters)",
+ "exact_derivatives": true,
+ "seed": 3,
+ "params": {
+  "a_basal": 0.06675625114866979,
+  "a_k8": 0.02726941329024878,
+  "a_k5_k5k12": 2.0619784606817024,
+  "a_k12_k5k12": 0.5519872567339523,
+  "a_k16_k12k16": 0.6960008847599102,
+  "a_k5k12_k5k8k12": 0.3252993142054542,
+  "a_k12k16_k8k12k16": 2.205382664399494,
+  "a_k8k12k16_4ac": 3.5917929658806647,
+  "sigma": 0.25320804728698126
+ },
+ "objective": -346.13152147288156,
+ "success": true,
+ "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+ "nfev": 27,
+ "nit": 20,
+ "wall_s": 1.3,
+ "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+ "python": "3.12.3",
+ "note": "objective = -llh + priors - N/2 ln(2 pi) - N_est/2 (N_est: points of estimated noise parameters); solver rtol 1e-08, atol 1e-10, retry [(1e-06, 1e-08), (1e-05, 1e-07), (0.0001, 1e-06)]"
+}

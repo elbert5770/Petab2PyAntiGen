@@ -1,0 +1,51 @@
+compartment Default := V_Default
+
+substanceOnly species x_0ac_Default in Default
+substanceOnly species x_4ac_Default in Default
+substanceOnly species x_k12_Default in Default
+substanceOnly species x_k12k16_Default in Default
+substanceOnly species x_k16_Default in Default
+substanceOnly species x_k5_Default in Default
+substanceOnly species x_k5k12_Default in Default
+substanceOnly species x_k5k12k16_Default in Default
+substanceOnly species x_k5k16_Default in Default
+substanceOnly species x_k5k8_Default in Default
+substanceOnly species x_k5k8k12_Default in Default
+substanceOnly species x_k5k8k16_Default in Default
+substanceOnly species x_k8_Default in Default
+substanceOnly species x_k8k12_Default in Default
+substanceOnly species x_k8k12k16_Default in Default
+substanceOnly species x_k8k16_Default in Default
+
+acetylate_0ac_to_k5 : x_0ac_Default -> x_k5_Default; V_Default * (a_basal * (x_0ac_Default/V_Default) - d * (x_k5_Default/V_Default))
+acetylate_0ac_to_k8 : x_0ac_Default -> x_k8_Default; V_Default * (a_k8 * (x_0ac_Default/V_Default) - d * (x_k8_Default/V_Default))
+acetylate_0ac_to_k12 : x_0ac_Default -> x_k12_Default; V_Default * (a_basal * (x_0ac_Default/V_Default) - d * (x_k12_Default/V_Default))
+acetylate_0ac_to_k16 : x_0ac_Default -> x_k16_Default; V_Default * (a_basal * (x_0ac_Default/V_Default) - d * (x_k16_Default/V_Default))
+acetylate_k5_to_k5k8 : x_k5_Default -> x_k5k8_Default; V_Default * (a_basal * (x_k5_Default/V_Default) - d * (x_k5k8_Default/V_Default))
+acetylate_k5_to_k5k12 : x_k5_Default -> x_k5k12_Default; V_Default * (a_k5_k5k12 * (x_k5_Default/V_Default) - d * (x_k5k12_Default/V_Default))
+acetylate_k5_to_k5k16 : x_k5_Default -> x_k5k16_Default; V_Default * (a_basal * (x_k5_Default/V_Default) - d * (x_k5k16_Default/V_Default))
+acetylate_k8_to_k5k8 : x_k8_Default -> x_k5k8_Default; V_Default * (a_basal * (x_k8_Default/V_Default) - d * (x_k5k8_Default/V_Default))
+acetylate_k8_to_k8k12 : x_k8_Default -> x_k8k12_Default; V_Default * (a_basal * (x_k8_Default/V_Default) - d * (x_k8k12_Default/V_Default))
+acetylate_k8_to_k8k16 : x_k8_Default -> x_k8k16_Default; V_Default * (a_basal * (x_k8_Default/V_Default) - d * (x_k8k16_Default/V_Default))
+acetylate_k12_to_k5k12 : x_k12_Default -> x_k5k12_Default; V_Default * (a_k12_k5k12 * (x_k12_Default/V_Default) - d * (x_k5k12_Default/V_Default))
+acetylate_k12_to_k8k12 : x_k12_Default -> x_k8k12_Default; V_Default * (a_basal * (x_k12_Default/V_Default) - d * (x_k8k12_Default/V_Default))
+acetylate_k12_to_k12k16 : x_k12_Default -> x_k12k16_Default; V_Default * (a_basal * (x_k12_Default/V_Default) - d * (x_k12k16_Default/V_Default))
+acetylate_k16_to_k5k16 : x_k16_Default -> x_k5k16_Default; V_Default * (a_basal * (x_k16_Default/V_Default) - d * (x_k5k16_Default/V_Default))
+acetylate_k16_to_k8k16 : x_k16_Default -> x_k8k16_Default; V_Default * (a_basal * (x_k16_Default/V_Default) - d * (x_k8k16_Default/V_Default))
+acetylate_k16_to_k12k16 : x_k16_Default -> x_k12k16_Default; V_Default * (a_k16_k12k16 * (x_k16_Default/V_Default) - d * (x_k12k16_Default/V_Default))
+acetylate_k5k8_to_k5k8k12 : x_k5k8_Default -> x_k5k8k12_Default; V_Default * (a_basal * (x_k5k8_Default/V_Default) - d * (x_k5k8k12_Default/V_Default))
+acetylate_k5k8_to_k5k8k16 : x_k5k8_Default -> x_k5k8k16_Default; V_Default * (a_basal * (x_k5k8_Default/V_Default) - d * (x_k5k8k16_Default/V_Default))
+acetylate_k5k12_to_k5k8k12 : x_k5k12_Default -> x_k5k8k12_Default; V_Default * (a_k5k12_k5k8k12 * (x_k5k12_Default/V_Default) - d * (x_k5k8k12_Default/V_Default))
+acetylate_k5k12_to_k5k12k16 : x_k5k12_Default -> x_k5k12k16_Default; V_Default * (a_basal * (x_k5k12_Default/V_Default) - d * (x_k5k12k16_Default/V_Default))
+acetylate_k5k16_to_k5k8k16 : x_k5k16_Default -> x_k5k8k16_Default; V_Default * (a_basal * (x_k5k16_Default/V_Default) - d * (x_k5k8k16_Default/V_Default))
+acetylate_k5k16_to_k5k12k16 : x_k5k16_Default -> x_k5k12k16_Default; V_Default * (a_basal * (x_k5k16_Default/V_Default) - d * (x_k5k12k16_Default/V_Default))
+acetylate_k8k12_to_k5k8k12 : x_k8k12_Default -> x_k5k8k12_Default; V_Default * (a_basal * (x_k8k12_Default/V_Default) - d * (x_k5k8k12_Default/V_Default))
+acetylate_k8k12_to_k8k12k16 : x_k8k12_Default -> x_k8k12k16_Default; V_Default * (a_basal * (x_k8k12_Default/V_Default) - d * (x_k8k12k16_Default/V_Default))
+acetylate_k8k16_to_k5k8k16 : x_k8k16_Default -> x_k5k8k16_Default; V_Default * (a_basal * (x_k8k16_Default/V_Default) - d * (x_k5k8k16_Default/V_Default))
+acetylate_k8k16_to_k8k12k16 : x_k8k16_Default -> x_k8k12k16_Default; V_Default * (a_basal * (x_k8k16_Default/V_Default) - d * (x_k8k12k16_Default/V_Default))
+acetylate_k12k16_to_k5k12k16 : x_k12k16_Default -> x_k5k12k16_Default; V_Default * (a_basal * (x_k12k16_Default/V_Default) - d * (x_k5k12k16_Default/V_Default))
+acetylate_k12k16_to_k8k12k16 : x_k12k16_Default -> x_k8k12k16_Default; V_Default * (a_k12k16_k8k12k16 * (x_k12k16_Default/V_Default) - d * (x_k8k12k16_Default/V_Default))
+acetylate_k5k8k12_to_4ac : x_k5k8k12_Default -> x_4ac_Default; V_Default * (a_basal * (x_k5k8k12_Default/V_Default) - d * (x_4ac_Default/V_Default))
+acetylate_k5k8k16_to_4ac : x_k5k8k16_Default -> x_4ac_Default; V_Default * (a_basal * (x_k5k8k16_Default/V_Default) - d * (x_4ac_Default/V_Default))
+acetylate_k5k12k16_to_4ac : x_k5k12k16_Default -> x_4ac_Default; V_Default * (a_basal * (x_k5k12k16_Default/V_Default) - d * (x_4ac_Default/V_Default))
+acetylate_k8k12k16_to_4ac : x_k8k12k16_Default -> x_4ac_Default; V_Default * (a_k8k12k16_4ac * (x_k8k12k16_Default/V_Default) - d * (x_4ac_Default/V_Default))

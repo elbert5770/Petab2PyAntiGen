@@ -1,0 +1,32 @@
+{
+ "problem": "Blasi_CellSystems2016",
+ "label": "pyantigen_amici_lbfgsb_seed2",
+ "route": "PyAntiGen / amici / L-BFGS-B",
+ "spec": "OPTIMIZATION_Blasi_amici",
+ "backend": "amici",
+ "method": "L-BFGS-B",
+ "sigma": "profiled",
+ "exact_derivatives": true,
+ "observables": "column",
+ "derivatives": "chain rule, exact",
+ "seed": 2,
+ "note": "",
+ "params": {
+  "a_basal": 0.06675793984948522,
+  "a_k8": 0.02726988104169632,
+  "a_k5_k5k12": 2.061987733296874,
+  "a_k12_k5k12": 0.5519641962720763,
+  "a_k16_k12k16": 0.6959263081609561,
+  "a_k5k12_k5k8k12": 0.3253089011520113,
+  "a_k12k16_k8k12k16": 2.2055443787224376,
+  "a_k8k12k16_4ac": 3.5916353408832307
+ },
+ "objective": -346.13153140942154,
+ "success": true,
+ "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+ "nfev": 20,
+ "nit": 15,
+ "wall_s": 4.5,
+ "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+ "python": "3.12.3"
+}

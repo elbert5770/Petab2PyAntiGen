@@ -46,7 +46,7 @@ drug / stimulus settings), **9,169 measurements at time = inf (steady state)** o
   (one gradient is about 4.8 h serial, probably 1-2 h on 12 processes). Check the AMICI gradient against finite differences on a few conditions and a few parameters (scan the step, as for
   Giordano and Fujita). Optional: fit the 159 observable parameters (16 weights, 143 scales) with the steady states held fixed (a hierarchical-style script, not an engine route: say so).
 * [ ] Size comparison: `benchmarks/Froehlich_CellSystems2018/compression.py` (SBML 5.3 MB + conditions 18 MB against the module 225 kB + the data files 1.7 MB).
-* [ ] Docs: README section, SKILL section (the next free one: 25 is Fiedler, 26 Elowitz, 27 Crauste, 28 Chen, 29 Bruno, 30 Brannmark, 31 Borghans, 32 Boehm), memory note. Pitfalls to write down: the ratio observable; constant species as parameters; a rate law that ignores the stoichiometry; a catalyst that
+* [ ] Docs: README section, SKILL section (the next free one: 25 is Fiedler, 26 Elowitz, 27 Crauste, 28 Chen, 29 Bruno, 30 Brannmark, 31 Borghans, 32 Boehm, 33 Blasi, 34 Bertozzi), memory note. Pitfalls to write down: the ratio observable; constant species as parameters; a rate law that ignores the stoichiometry; a catalyst that
   nothing makes; AMICI `num_threads` does nothing here, workers need memory (2 GB each), `newtonOnly` fails; the engine's per-replicate model load; the PEtab `conditions.tsv` is 18 MB for 143 distinct
   expression vectors.
 * [ ] Optional: species display names are in the module (131 kB of its 225 kB): decide whether to keep them in the module or in a separate file for the size comparison.

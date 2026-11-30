@@ -1,0 +1,3 @@
+beta_N := R0_ * gamma_ / N_
+y_I_CA := I__Compartment
+y_I_NY := I__Compartment

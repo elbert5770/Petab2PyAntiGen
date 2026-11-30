@@ -1,0 +1,29 @@
+{
+ "problem": "Bertozzi_PNAS2020",
+ "label": "direct_amici_lbfgsb_seed0",
+ "route": "PEtab -> AMICI directly / L-BFGS-B",
+ "backend": "amici",
+ "method": "L-BFGS-B",
+ "sigma": "estimated jointly (PEtab parameters)",
+ "exact_derivatives": true,
+ "seed": 0,
+ "params": {
+  "R0_NY": 1.5,
+  "gamma_NY": 0.15974670224857548,
+  "I0_NY": 3631.97508386425,
+  "R0_CA": 4.92721484817424,
+  "gamma_CA": 0.03903247565413001,
+  "I0_CA": 232.90277255011262,
+  "sd_I_NY": 638.7407740325157,
+  "sd_I_CA": 171.54239006614264
+ },
+ "objective": 127.64762017410966,
+ "success": true,
+ "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+ "nfev": 3,
+ "nit": 1,
+ "wall_s": 0.1,
+ "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+ "python": "3.12.3",
+ "note": "objective = -llh + priors - N/2 ln(2 pi) - N_est/2 (N_est: points of estimated noise parameters); solver rtol 1e-08, atol 1e-08, retry [(1e-06, 1e-06), (1e-05, 1e-05), (0.0001, 0.0001)]"
+}

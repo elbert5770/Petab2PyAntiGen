@@ -1,0 +1,30 @@
+{
+ "problem": "Bertozzi_PNAS2020",
+ "label": "pyantigen_roadrunner_neldermead_seed4",
+ "route": "PyAntiGen / roadrunner / Nelder-Mead",
+ "spec": "OPTIMIZATION_Bertozzi",
+ "backend": "roadrunner",
+ "method": "Nelder-Mead",
+ "sigma": "profiled",
+ "exact_derivatives": true,
+ "observables": "column",
+ "derivatives": "chain rule, exact",
+ "seed": 4,
+ "note": "",
+ "params": {
+  "R0_NY": 1.8150555047218102,
+  "gamma_NY": 0.09792034851832147,
+  "I0_NY": 3632.6529151589802,
+  "R0_CA": 4.172545821729171,
+  "gamma_CA": 0.04830875062805201,
+  "I0_CA": 232.94912819376339
+ },
+ "objective": 127.6501215728002,
+ "success": true,
+ "message": "Optimization terminated successfully.",
+ "nfev": 308,
+ "nit": 189,
+ "wall_s": 2.6,
+ "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+ "python": "3.12.3"
+}

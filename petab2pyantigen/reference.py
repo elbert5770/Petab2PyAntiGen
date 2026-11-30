@@ -212,6 +212,34 @@ def simulate_petab(problem: PetabProblem, parameters: dict[str, float] | None = 
         steady[pre] = amounts
     for (pre, sim), block in meas.groupby(group_cols, dropna=False, sort=False):
         has_pre = isinstance(pre, str) and bool(pre)
+        # A measurement at time = inf (Blasi) is the steady state of the condition: the model is brought to it (from the pre-equilibration's state, with the condition applied) and
+        # read there; the finite times of the block are simulated as usual below.
+        at_inf = np.isinf(block["time"].astype(float).values)
+        if at_inf.any():
+            start(pre if has_pre else sim)
+            if has_pre:
+                r.model.setFloatingSpeciesAmounts(steady[pre])
+            for tgt, val in _condition_values(problem, sim, pars).items():
+                _set(r, tgt, val)
+            if _steady_state(r) is None:                  # Newton failed on a singular Jacobian (conserved totals): integrate instead, as for a pre-equilibration
+                r.conservedMoietyAnalysis = False
+                r.integrator.absolute_tolerance, r.integrator.relative_tolerance, r.integrator.maximum_num_steps = abs_tol, rel_tol, 200000
+                start(pre if has_pre else sim)
+                if has_pre:
+                    r.model.setFloatingSpeciesAmounts(steady[pre])
+                for tgt, val in _condition_values(problem, sim, pars).items():
+                    _set(r, tgt, val)
+                _steady_state(r, newton=False)
+            ruled_ss = [v for v in r.getAssignmentRuleIds() if v not in species] + [v for v in r.getRateRuleIds() if v not in species]
+            ss = {**{s: (r[s] if s in substance_only else r[f"[{s}]"]) for s in species}, **{v: r[v] for v in ruled_ss}}
+            glob_ss = {p: r[p] for p in r.model.getGlobalParameterIds()}
+            for _, m in block[at_inf].iterrows():
+                obs = problem.observables.loc[m["observableId"]]
+                ns = {**pars, **glob_ss, **ss, **placeholders(m, pars, "observable", "observableParameters")}
+                rows.append({**m.to_dict(), "simulation": float(_eval(obs["observableFormula"], ns))})
+            block = block[~at_inf]
+            if block.empty:
+                continue
         start(pre if has_pre else sim)
         offset = 0.0
         if has_pre:

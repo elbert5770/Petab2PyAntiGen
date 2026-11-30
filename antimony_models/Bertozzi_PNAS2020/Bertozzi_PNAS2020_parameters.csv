@@ -1,0 +1,13 @@
+Parameter,Value,Units,Comment
+V_Compartment,1.0,,volume of the compartment
+beta_N,0.0,,a rule: R0_ * gamma_ / N_
+N_,39560000.0,,set by each condition
+I0_,232.90259817432727,,set by each condition
+R0_,4.92721680123473,,set by each condition
+gamma_,0.0390324883752175,,set by each condition
+R0_NY,1.5,,estimated: a condition uses it
+gamma_NY,0.1597464674906835,,estimated: a condition uses it
+I0_NY,3631.9734930511822,,estimated: a condition uses it
+R0_CA,4.92721680123473,,estimated: a condition uses it
+gamma_CA,0.0390324883752175,,estimated: a condition uses it
+I0_CA,232.90259817432727,,estimated: a condition uses it

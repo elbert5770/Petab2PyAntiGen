@@ -148,7 +148,7 @@ def scatter_figure(problem, sims_of, nll, labels, colors, order, failed, out, na
     n_legend = math.ceil((len(order) + 1) / 2)                       # rows of the two-column legend
     legend_in = 0.22 * n_legend + 0.15                               # inches kept free under the panels for it
     height = 3.4 * nrows + 0.8 + legend_in
-    fig, axes = plt.subplots(nrows, ncols, figsize=(3.6 * ncols, height), facecolor=SURFACE, squeeze=False)
+    fig, axes = plt.subplots(nrows, ncols, figsize=(max(3.6 * ncols, 9.0), height), facecolor=SURFACE, squeeze=False)
     axes = axes.ravel()
     for ax, sig in zip(axes, signals):
         ax.set_facecolor(SURFACE)
@@ -182,7 +182,7 @@ def scatter_figure(problem, sims_of, nll, labels, colors, order, failed, out, na
     handles = [plt.Line2D([], [], marker="x", color="#8a8985", lw=0, label=f"{labels['published']}  (NLL {nll['published']:+.1f})")]
     handles += [plt.Line2D([], [], marker="o", color=colors[k], lw=0, label=f"{labels[k]}  (NLL {nll[k]:+.1f})") for k in order]
     fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, 0.2 / height), frameon=False, fontsize=8, ncol=2, labelcolor=INK)
-    fig.suptitle(f"{name}: model against measurement, re-simulated with PEtab's reference simulator (black line: identity)", x=0.01, ha="left", fontsize=12, color=INK)
+    fig.suptitle(f"{name}: model against measurement, re-simulated with PEtab's reference simulator (black line: identity)", x=0.01, ha="left", fontsize=12 if ncols >= 3 else 10, color=INK)
     fig.tight_layout(rect=[0, (legend_in + 0.2) / height, 1, 0.96])
     fig.savefig(out / "fits.png", dpi=150, facecolor=SURFACE)
     print("wrote", out / "fits.png")
@@ -201,10 +201,11 @@ def main(argv=None):
     if not fits:
         sys.exit(f"no fits in {out / 'fits'}")
 
-    span = problem.measurements["time"].max() - problem.measurements["time"].min()
+    steady = bool(np.isinf(problem.measurements["time"].astype(float)).all())       # every measurement at time = inf (Blasi): a steady state, no time course to draw
+    span = 1.0 if steady else problem.measurements["time"].max() - problem.measurements["time"].min()
     per_unit = max(1.0, 100.0 / span) if span <= 1000 else 1000.0 / span      # about 100 points per curve, at least one per time unit; on a long window about 1000
     # hundreds of (condition, observable) pairs cannot each have a panel: the simulation at every measurement, against the measurement
-    many = len(set(zip(problem.measurements["simulationConditionId"], problem.measurements["observableId"]))) > 100
+    many = steady or len(set(zip(problem.measurements["simulationConditionId"], problem.measurements["observableId"]))) > 100
     noise = noise_names(problem)
     dense = (lambda pr, params, pu: simulate_petab(pr, {k: v for k, v in params.items() if k not in noise})) if many else _dense      # noqa: E731
     # Chen: RoadRunner cannot integrate the fitted vectors, so the curves and the NLLs come from AMICI (chen_score_amici.py: curves/<label>.csv, scores_amici.json; see compare_fits.py)

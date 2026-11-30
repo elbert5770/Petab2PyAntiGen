@@ -1,0 +1,32 @@
+{
+ "problem": "Blasi_CellSystems2016",
+ "label": "pyantigen_roadrunner_neldermead",
+ "route": "PyAntiGen / roadrunner / Nelder-Mead",
+ "spec": "OPTIMIZATION_Blasi",
+ "backend": "roadrunner",
+ "method": "Nelder-Mead",
+ "sigma": "profiled",
+ "exact_derivatives": true,
+ "observables": "column",
+ "derivatives": "chain rule, exact",
+ "seed": 1,
+ "note": "",
+ "params": {
+  "a_basal": 0.06675812627716839,
+  "a_k8": 0.02727192365740825,
+  "a_k5_k5k12": 2.0619133562536476,
+  "a_k12_k5k12": 0.5519186982533046,
+  "a_k16_k12k16": 0.6959387038457089,
+  "a_k5k12_k5k8k12": 0.3253157560931138,
+  "a_k12k16_k8k12k16": 2.205390017244486,
+  "a_k8k12k16_4ac": 3.5917613956197014
+ },
+ "objective": -346.13153095676597,
+ "success": true,
+ "message": "Optimization terminated successfully.",
+ "nfev": 928,
+ "nit": 634,
+ "wall_s": 6.4,
+ "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+ "python": "3.12.3"
+}

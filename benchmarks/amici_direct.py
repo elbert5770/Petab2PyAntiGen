@@ -238,7 +238,9 @@ if _formula_noise:                          # the noise parameters are the obser
 def _noise_rows(table, g):
     """The rows of a measurement- or simulation-like table that noise parameter g scales."""
     if _formula_noise:
-        return table["observableId"].map(_noise_of) == g
+        # AMICI's importer flattens observables that differ by condition (y_I_CA -> y_I_CA__u_CA): the reference's table has the plain ids, so look both up (Bertozzi)
+        by_id = {**{str(k).split("__")[0]: v for k, v in _noise_of.items()}, **_noise_of.to_dict()}
+        return table["observableId"].map(by_id) == g
     return table["noiseParameters"] == g
 
 

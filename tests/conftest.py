@@ -245,3 +245,19 @@ def boehm_petab():
     if not (d / "problem.yaml").exists():
         pytest.skip(f"PEtab Boehm_JProteomeRes2014 not found at {d} (set PETAB_BENCHMARK_DIR)")
     return d
+
+
+@pytest.fixture(scope="session")
+def blasi_petab():
+    d = BENCHMARK / "problems" / "Blasi_CellSystems2016" / "v1"
+    if not (d / "problem.yaml").exists():
+        pytest.skip(f"PEtab Blasi_CellSystems2016 not found at {d} (set PETAB_BENCHMARK_DIR)")
+    return d
+
+
+@pytest.fixture(scope="session")
+def bertozzi_petab():
+    d = BENCHMARK / "problems" / "Bertozzi_PNAS2020" / "v1"
+    if not (d / "problem.yaml").exists():
+        pytest.skip(f"PEtab Bertozzi_PNAS2020 not found at {d} (set PETAB_BENCHMARK_DIR)")
+    return d

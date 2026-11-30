@@ -104,16 +104,19 @@ def compare(petab_dir, project_dir, experiment, parameters=None, observable_name
     offset = {}
     for cond in problem.measurements["simulationConditionId"].unique():
         label = replicate_of(cond)
-        petab_t0 = problem.measurements.loc[problem.measurements["simulationConditionId"] == cond, "time"].min()
-        offset[cond] = float(pa[label]["data"][label]["time"].min() - petab_t0)
+        petab_t0 = problem.measurements.loc[problem.measurements["simulationConditionId"] == cond, "time"].astype(float).min()
+        offset[cond] = 0.0 if np.isinf(petab_t0) else float(pa[label]["data"][label]["time"].min() - petab_t0)       # all times inf (a steady state): no offset to speak of
     got = []
     for _, m in ref.iterrows():
         label, res = replicate_of(m["simulationConditionId"]), None
         res = results[label]
-        want = m["time"] + offset[m["simulationConditionId"]]
-        i = int(np.argmin(np.abs(res["time"].values - want)))
-        if abs(res["time"].values[i] - want) > 1e-6 * max(1.0, abs(want)):
-            raise RuntimeError(f"no PyAntiGen output at t = {want} in {label}")
+        if np.isinf(float(m["time"])):                                    # a measurement at time = inf is the steady state: the project's last output (Blasi)
+            i = len(res) - 1
+        else:
+            want = m["time"] + offset[m["simulationConditionId"]]
+            i = int(np.argmin(np.abs(res["time"].values - want)))
+            if abs(res["time"].values[i] - want) > 1e-6 * max(1.0, abs(want)):
+                raise RuntimeError(f"no PyAntiGen output at t = {want} in {label}")
         got.append(res[column_of(m) if column_of else column(m["observableId"])].values[i])
     ref = ref.assign(pyantigen=got)
     kind = ref["observableId"].map(lambda o: str(problem.observables.loc[o].get("observableTransformation", "lin")))
