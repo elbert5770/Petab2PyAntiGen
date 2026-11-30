@@ -1,0 +1,16 @@
+compartment Cyt := V_Cyt
+
+substanceOnly species b10_Cyt in Cyt
+substanceOnly species bcar_Cyt in Cyt
+substanceOnly species bcry_Cyt in Cyt
+substanceOnly species bio_Cyt in Cyt
+substanceOnly species ohb10_Cyt in Cyt
+substanceOnly species ohbio_Cyt in Cyt
+substanceOnly species zea_Cyt in Cyt
+
+bcar_cleavage : bcar_Cyt -> b10_Cyt + bio_Cyt; V_Cyt * (bcar_Cyt/V_Cyt) * kb1 * kb1_multiplier
+b10_cleavage : b10_Cyt -> bio_Cyt; V_Cyt * (b10_Cyt/V_Cyt) * kb2 * kb2_multiplier
+bcry_to_b10 : bcry_Cyt -> b10_Cyt + ohbio_Cyt; V_Cyt * (bcry_Cyt/V_Cyt) * kc1 * kc1_multiplier
+bcry_to_ohb10 : bcry_Cyt -> bio_Cyt + ohb10_Cyt; V_Cyt * (bcry_Cyt/V_Cyt) * kc2 * kc2_multiplier
+ohb10_cleavage : ohb10_Cyt -> ohbio_Cyt; V_Cyt * (ohb10_Cyt/V_Cyt) * kc4 * kc4_multiplier
+zea_cleavage : zea_Cyt -> ohb10_Cyt + ohbio_Cyt; V_Cyt * (zea_Cyt/V_Cyt) * k5 * k5_multiplier

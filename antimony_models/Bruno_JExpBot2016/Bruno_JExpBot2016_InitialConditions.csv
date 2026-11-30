@@ -1,0 +1,8 @@
+Species,InitialCondition,Units,Comment
+bcar_Cyt,init_bcar,,
+bcry_Cyt,init_bcry,,
+b10_Cyt,init_b10,,
+bio_Cyt,0.0,,
+ohb10_Cyt,init_ohb10,,
+ohbio_Cyt,0.0,,
+zea_Cyt,init_zea,,

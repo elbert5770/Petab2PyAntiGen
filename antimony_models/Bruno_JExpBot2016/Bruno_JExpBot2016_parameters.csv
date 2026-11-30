@@ -1,0 +1,26 @@
+Parameter,Value,Units,Comment
+V_Cyt,1.0,,volume of compartment cyt
+init_b10,0.0,,set by each condition
+init_bcar,0.0,,set by each condition
+init_bcry,0.0,,set by each condition
+init_ohb10,0.0,,set by each condition
+init_zea,0.0,,set by each condition
+k5,0.003086673219173,,
+kb1,0.016628409992721,,
+kb2,0.005843831819271,,
+kc1,0.001678825242274,,
+kc2,0.006975989070463,,
+kc4,0.006082700899195,,
+k5_multiplier,0.0,,set by each condition
+kb1_multiplier,0.0,,set by each condition
+kb2_multiplier,0.0,,set by each condition
+kc1_multiplier,0.0,,set by each condition
+kc2_multiplier,0.0,,set by each condition
+kc4_multiplier,0.0,,set by each condition
+init_b10_1,4.22228991356159,,estimated: a condition uses it
+init_bcar1,4.44029572277168,,estimated: a condition uses it
+init_bcar2,3.30171980495163,,estimated: a condition uses it
+init_bcry_1,5.21693865661801,,estimated: a condition uses it
+init_ohb10_1,1.73724675926262,,estimated: a condition uses it
+init_zea_1,2.95812301577671,,estimated: a condition uses it
+szea,0.516831766210391,,estimated: a condition uses it

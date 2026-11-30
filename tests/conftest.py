@@ -213,3 +213,11 @@ def chen_petab():
     if not (d / "problem.yaml").exists():
         pytest.skip(f"PEtab Chen_MSB2009 not found at {d} (set PETAB_BENCHMARK_DIR)")
     return d
+
+
+@pytest.fixture(scope="session")
+def bruno_petab():
+    d = BENCHMARK / "problems" / "Bruno_JExpBot2016" / "v1"
+    if not (d / "problem.yaml").exists():
+        pytest.skip(f"PEtab Bruno_JExpBot2016 not found at {d} (set PETAB_BENCHMARK_DIR)")
+    return d
