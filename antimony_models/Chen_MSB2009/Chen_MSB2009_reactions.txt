@@ -1,0 +1,1330 @@
+compartment Cyt := V_Cyt
+
+substanceOnly species c100_Cyt in Cyt
+substanceOnly species c101_Cyt in Cyt
+substanceOnly species c102_Cyt in Cyt
+substanceOnly species c103_Cyt in Cyt
+substanceOnly species c104_Cyt in Cyt
+substanceOnly species c105_Cyt in Cyt
+substanceOnly species c106_Cyt in Cyt
+substanceOnly species c107_Cyt in Cyt
+substanceOnly species c108_Cyt in Cyt
+substanceOnly species c109_Cyt in Cyt
+substanceOnly species c10_Cyt in Cyt
+substanceOnly species c110_Cyt in Cyt
+substanceOnly species c111_Cyt in Cyt
+substanceOnly species c112_Cyt in Cyt
+substanceOnly species c113_Cyt in Cyt
+substanceOnly species c114_Cyt in Cyt
+substanceOnly species c115_Cyt in Cyt
+substanceOnly species c116_Cyt in Cyt
+substanceOnly species c117_Cyt in Cyt
+substanceOnly species c11_Cyt in Cyt
+substanceOnly species c121_Cyt in Cyt
+substanceOnly species c122_Cyt in Cyt
+substanceOnly species c123_Cyt in Cyt
+substanceOnly species c124_Cyt in Cyt
+substanceOnly species c125_Cyt in Cyt
+substanceOnly species c126_Cyt in Cyt
+substanceOnly species c127_Cyt in Cyt
+substanceOnly species c128_Cyt in Cyt
+substanceOnly species c129_Cyt in Cyt
+substanceOnly species c12_Cyt in Cyt
+substanceOnly species c130_Cyt in Cyt
+substanceOnly species c131_Cyt in Cyt
+substanceOnly species c132_Cyt in Cyt
+substanceOnly species c133_Cyt in Cyt
+substanceOnly species c134_Cyt in Cyt
+substanceOnly species c135_Cyt in Cyt
+substanceOnly species c136_Cyt in Cyt
+substanceOnly species c137_Cyt in Cyt
+substanceOnly species c138_Cyt in Cyt
+substanceOnly species c139_Cyt in Cyt
+substanceOnly species c13_Cyt in Cyt
+substanceOnly species c140_Cyt in Cyt
+substanceOnly species c141_Cyt in Cyt
+substanceOnly species c142_Cyt in Cyt
+substanceOnly species c143_Cyt in Cyt
+substanceOnly species c144_Cyt in Cyt
+substanceOnly species c145_Cyt in Cyt
+substanceOnly species c146_Cyt in Cyt
+substanceOnly species c147_Cyt in Cyt
+substanceOnly species c148_Cyt in Cyt
+substanceOnly species c149_Cyt in Cyt
+substanceOnly species c14_Cyt in Cyt
+substanceOnly species c150_Cyt in Cyt
+substanceOnly species c151_Cyt in Cyt
+substanceOnly species c152_Cyt in Cyt
+substanceOnly species c153_Cyt in Cyt
+substanceOnly species c154_Cyt in Cyt
+substanceOnly species c155_Cyt in Cyt
+substanceOnly species c156_Cyt in Cyt
+substanceOnly species c157_Cyt in Cyt
+substanceOnly species c158_Cyt in Cyt
+substanceOnly species c159_Cyt in Cyt
+substanceOnly species c15_Cyt in Cyt
+substanceOnly species c160_Cyt in Cyt
+substanceOnly species c161_Cyt in Cyt
+substanceOnly species c162_Cyt in Cyt
+substanceOnly species c163_Cyt in Cyt
+substanceOnly species c164_Cyt in Cyt
+substanceOnly species c165_Cyt in Cyt
+substanceOnly species c166_Cyt in Cyt
+substanceOnly species c167_Cyt in Cyt
+substanceOnly species c168_Cyt in Cyt
+substanceOnly species c169_Cyt in Cyt
+substanceOnly species c16_Cyt in Cyt
+substanceOnly species c170_Cyt in Cyt
+substanceOnly species c171_Cyt in Cyt
+substanceOnly species c172_Cyt in Cyt
+substanceOnly species c173_Cyt in Cyt
+substanceOnly species c174_Cyt in Cyt
+substanceOnly species c175_Cyt in Cyt
+substanceOnly species c176_Cyt in Cyt
+substanceOnly species c17_Cyt in Cyt
+substanceOnly species c180_Cyt in Cyt
+substanceOnly species c181_Cyt in Cyt
+substanceOnly species c182_Cyt in Cyt
+substanceOnly species c183_Cyt in Cyt
+substanceOnly species c184_Cyt in Cyt
+substanceOnly species c185_Cyt in Cyt
+substanceOnly species c189_Cyt in Cyt
+substanceOnly species c18_Cyt in Cyt
+substanceOnly species c190_Cyt in Cyt
+substanceOnly species c191_Cyt in Cyt
+substanceOnly species c192_Cyt in Cyt
+substanceOnly species c193_Cyt in Cyt
+substanceOnly species c194_Cyt in Cyt
+substanceOnly species c195_Cyt in Cyt
+substanceOnly species c196_Cyt in Cyt
+substanceOnly species c197_Cyt in Cyt
+substanceOnly species c198_Cyt in Cyt
+substanceOnly species c199_Cyt in Cyt
+substanceOnly species c19_Cyt in Cyt
+substanceOnly species c200_Cyt in Cyt
+substanceOnly species c201_Cyt in Cyt
+substanceOnly species c202_Cyt in Cyt
+substanceOnly species c203_Cyt in Cyt
+substanceOnly species c204_Cyt in Cyt
+substanceOnly species c205_Cyt in Cyt
+substanceOnly species c206_Cyt in Cyt
+substanceOnly species c207_Cyt in Cyt
+substanceOnly species c208_Cyt in Cyt
+substanceOnly species c209_Cyt in Cyt
+substanceOnly species c20_Cyt in Cyt
+substanceOnly species c210_Cyt in Cyt
+substanceOnly species c211_Cyt in Cyt
+substanceOnly species c212_Cyt in Cyt
+substanceOnly species c213_Cyt in Cyt
+substanceOnly species c214_Cyt in Cyt
+substanceOnly species c215_Cyt in Cyt
+substanceOnly species c216_Cyt in Cyt
+substanceOnly species c217_Cyt in Cyt
+substanceOnly species c218_Cyt in Cyt
+substanceOnly species c219_Cyt in Cyt
+substanceOnly species c21_Cyt in Cyt
+substanceOnly species c220_Cyt in Cyt
+substanceOnly species c221_Cyt in Cyt
+substanceOnly species c222_Cyt in Cyt
+substanceOnly species c223_Cyt in Cyt
+substanceOnly species c224_Cyt in Cyt
+substanceOnly species c225_Cyt in Cyt
+substanceOnly species c226_Cyt in Cyt
+substanceOnly species c227_Cyt in Cyt
+substanceOnly species c228_Cyt in Cyt
+substanceOnly species c229_Cyt in Cyt
+substanceOnly species c22_Cyt in Cyt
+substanceOnly species c230_Cyt in Cyt
+substanceOnly species c231_Cyt in Cyt
+substanceOnly species c232_Cyt in Cyt
+substanceOnly species c233_Cyt in Cyt
+substanceOnly species c234_Cyt in Cyt
+substanceOnly species c235_Cyt in Cyt
+substanceOnly species c236_Cyt in Cyt
+substanceOnly species c237_Cyt in Cyt
+substanceOnly species c238_Cyt in Cyt
+substanceOnly species c239_Cyt in Cyt
+substanceOnly species c23_Cyt in Cyt
+substanceOnly species c240_Cyt in Cyt
+substanceOnly species c241_Cyt in Cyt
+substanceOnly species c242_Cyt in Cyt
+substanceOnly species c243_Cyt in Cyt
+substanceOnly species c244_Cyt in Cyt
+substanceOnly species c245_Cyt in Cyt
+substanceOnly species c246_Cyt in Cyt
+substanceOnly species c247_Cyt in Cyt
+substanceOnly species c248_Cyt in Cyt
+substanceOnly species c249_Cyt in Cyt
+substanceOnly species c24_Cyt in Cyt
+substanceOnly species c250_Cyt in Cyt
+substanceOnly species c251_Cyt in Cyt
+substanceOnly species c252_Cyt in Cyt
+substanceOnly species c253_Cyt in Cyt
+substanceOnly species c254_Cyt in Cyt
+substanceOnly species c255_Cyt in Cyt
+substanceOnly species c256_Cyt in Cyt
+substanceOnly species c257_Cyt in Cyt
+substanceOnly species c258_Cyt in Cyt
+substanceOnly species c259_Cyt in Cyt
+substanceOnly species c25_Cyt in Cyt
+substanceOnly species c260_Cyt in Cyt
+substanceOnly species c261_Cyt in Cyt
+substanceOnly species c262_Cyt in Cyt
+substanceOnly species c263_Cyt in Cyt
+substanceOnly species c264_Cyt in Cyt
+substanceOnly species c265_Cyt in Cyt
+substanceOnly species c266_Cyt in Cyt
+substanceOnly species c267_Cyt in Cyt
+substanceOnly species c268_Cyt in Cyt
+substanceOnly species c269_Cyt in Cyt
+substanceOnly species c26_Cyt in Cyt
+substanceOnly species c279_Cyt in Cyt
+substanceOnly species c27_Cyt in Cyt
+substanceOnly species c280_Cyt in Cyt
+substanceOnly species c281_Cyt in Cyt
+substanceOnly species c282_Cyt in Cyt
+substanceOnly species c283_Cyt in Cyt
+substanceOnly species c284_Cyt in Cyt
+substanceOnly species c286_Cyt in Cyt
+substanceOnly species c287_Cyt in Cyt
+substanceOnly species c288_Cyt in Cyt
+substanceOnly species c289_Cyt in Cyt
+substanceOnly species c28_Cyt in Cyt
+substanceOnly species c290_Cyt in Cyt
+substanceOnly species c291_Cyt in Cyt
+substanceOnly species c293_Cyt in Cyt
+substanceOnly species c294_Cyt in Cyt
+substanceOnly species c296_Cyt in Cyt
+substanceOnly species c297_Cyt in Cyt
+substanceOnly species c299_Cyt in Cyt
+substanceOnly species c29_Cyt in Cyt
+substanceOnly species c2_Cyt in Cyt
+substanceOnly species c300_Cyt in Cyt
+substanceOnly species c301_Cyt in Cyt
+substanceOnly species c302_Cyt in Cyt
+substanceOnly species c303_Cyt in Cyt
+substanceOnly species c304_Cyt in Cyt
+substanceOnly species c305_Cyt in Cyt
+substanceOnly species c306_Cyt in Cyt
+substanceOnly species c307_Cyt in Cyt
+substanceOnly species c308_Cyt in Cyt
+substanceOnly species c309_Cyt in Cyt
+substanceOnly species c30_Cyt in Cyt
+substanceOnly species c310_Cyt in Cyt
+substanceOnly species c311_Cyt in Cyt
+substanceOnly species c312_Cyt in Cyt
+substanceOnly species c313_Cyt in Cyt
+substanceOnly species c314_Cyt in Cyt
+substanceOnly species c315_Cyt in Cyt
+substanceOnly species c316_Cyt in Cyt
+substanceOnly species c317_Cyt in Cyt
+substanceOnly species c318_Cyt in Cyt
+substanceOnly species c319_Cyt in Cyt
+substanceOnly species c31_Cyt in Cyt
+substanceOnly species c320_Cyt in Cyt
+substanceOnly species c321_Cyt in Cyt
+substanceOnly species c322_Cyt in Cyt
+substanceOnly species c323_Cyt in Cyt
+substanceOnly species c324_Cyt in Cyt
+substanceOnly species c325_Cyt in Cyt
+substanceOnly species c32_Cyt in Cyt
+substanceOnly species c330_Cyt in Cyt
+substanceOnly species c331_Cyt in Cyt
+substanceOnly species c332_Cyt in Cyt
+substanceOnly species c335_Cyt in Cyt
+substanceOnly species c336_Cyt in Cyt
+substanceOnly species c337_Cyt in Cyt
+substanceOnly species c338_Cyt in Cyt
+substanceOnly species c339_Cyt in Cyt
+substanceOnly species c33_Cyt in Cyt
+substanceOnly species c340_Cyt in Cyt
+substanceOnly species c341_Cyt in Cyt
+substanceOnly species c343_Cyt in Cyt
+substanceOnly species c344_Cyt in Cyt
+substanceOnly species c345_Cyt in Cyt
+substanceOnly species c346_Cyt in Cyt
+substanceOnly species c347_Cyt in Cyt
+substanceOnly species c348_Cyt in Cyt
+substanceOnly species c349_Cyt in Cyt
+substanceOnly species c34_Cyt in Cyt
+substanceOnly species c350_Cyt in Cyt
+substanceOnly species c351_Cyt in Cyt
+substanceOnly species c353_Cyt in Cyt
+substanceOnly species c354_Cyt in Cyt
+substanceOnly species c355_Cyt in Cyt
+substanceOnly species c356_Cyt in Cyt
+substanceOnly species c357_Cyt in Cyt
+substanceOnly species c358_Cyt in Cyt
+substanceOnly species c359_Cyt in Cyt
+substanceOnly species c35_Cyt in Cyt
+substanceOnly species c360_Cyt in Cyt
+substanceOnly species c361_Cyt in Cyt
+substanceOnly species c362_Cyt in Cyt
+substanceOnly species c363_Cyt in Cyt
+substanceOnly species c364_Cyt in Cyt
+substanceOnly species c365_Cyt in Cyt
+substanceOnly species c366_Cyt in Cyt
+substanceOnly species c367_Cyt in Cyt
+substanceOnly species c368_Cyt in Cyt
+substanceOnly species c369_Cyt in Cyt
+substanceOnly species c36_Cyt in Cyt
+substanceOnly species c370_Cyt in Cyt
+substanceOnly species c371_Cyt in Cyt
+substanceOnly species c372_Cyt in Cyt
+substanceOnly species c373_Cyt in Cyt
+substanceOnly species c374_Cyt in Cyt
+substanceOnly species c375_Cyt in Cyt
+substanceOnly species c376_Cyt in Cyt
+substanceOnly species c377_Cyt in Cyt
+substanceOnly species c378_Cyt in Cyt
+substanceOnly species c379_Cyt in Cyt
+substanceOnly species c37_Cyt in Cyt
+substanceOnly species c380_Cyt in Cyt
+substanceOnly species c381_Cyt in Cyt
+substanceOnly species c382_Cyt in Cyt
+substanceOnly species c383_Cyt in Cyt
+substanceOnly species c384_Cyt in Cyt
+substanceOnly species c385_Cyt in Cyt
+substanceOnly species c386_Cyt in Cyt
+substanceOnly species c387_Cyt in Cyt
+substanceOnly species c388_Cyt in Cyt
+substanceOnly species c389_Cyt in Cyt
+substanceOnly species c38_Cyt in Cyt
+substanceOnly species c390_Cyt in Cyt
+substanceOnly species c391_Cyt in Cyt
+substanceOnly species c392_Cyt in Cyt
+substanceOnly species c393_Cyt in Cyt
+substanceOnly species c394_Cyt in Cyt
+substanceOnly species c395_Cyt in Cyt
+substanceOnly species c396_Cyt in Cyt
+substanceOnly species c397_Cyt in Cyt
+substanceOnly species c398_Cyt in Cyt
+substanceOnly species c399_Cyt in Cyt
+substanceOnly species c39_Cyt in Cyt
+substanceOnly species c3_Cyt in Cyt
+substanceOnly species c400_Cyt in Cyt
+substanceOnly species c401_Cyt in Cyt
+substanceOnly species c402_Cyt in Cyt
+substanceOnly species c403_Cyt in Cyt
+substanceOnly species c404_Cyt in Cyt
+substanceOnly species c405_Cyt in Cyt
+substanceOnly species c407_Cyt in Cyt
+substanceOnly species c408_Cyt in Cyt
+substanceOnly species c409_Cyt in Cyt
+substanceOnly species c40_Cyt in Cyt
+substanceOnly species c410_Cyt in Cyt
+substanceOnly species c411_Cyt in Cyt
+substanceOnly species c412_Cyt in Cyt
+substanceOnly species c415_Cyt in Cyt
+substanceOnly species c416_Cyt in Cyt
+substanceOnly species c417_Cyt in Cyt
+substanceOnly species c418_Cyt in Cyt
+substanceOnly species c419_Cyt in Cyt
+substanceOnly species c41_Cyt in Cyt
+substanceOnly species c420_Cyt in Cyt
+substanceOnly species c421_Cyt in Cyt
+substanceOnly species c422_Cyt in Cyt
+substanceOnly species c424_Cyt in Cyt
+substanceOnly species c425_Cyt in Cyt
+substanceOnly species c426_Cyt in Cyt
+substanceOnly species c427_Cyt in Cyt
+substanceOnly species c428_Cyt in Cyt
+substanceOnly species c429_Cyt in Cyt
+substanceOnly species c42_Cyt in Cyt
+substanceOnly species c430_Cyt in Cyt
+substanceOnly species c431_Cyt in Cyt
+substanceOnly species c432_Cyt in Cyt
+substanceOnly species c433_Cyt in Cyt
+substanceOnly species c434_Cyt in Cyt
+substanceOnly species c435_Cyt in Cyt
+substanceOnly species c436_Cyt in Cyt
+substanceOnly species c437_Cyt in Cyt
+substanceOnly species c438_Cyt in Cyt
+substanceOnly species c439_Cyt in Cyt
+substanceOnly species c43_Cyt in Cyt
+substanceOnly species c440_Cyt in Cyt
+substanceOnly species c442_Cyt in Cyt
+substanceOnly species c444_Cyt in Cyt
+substanceOnly species c445_Cyt in Cyt
+substanceOnly species c446_Cyt in Cyt
+substanceOnly species c447_Cyt in Cyt
+substanceOnly species c448_Cyt in Cyt
+substanceOnly species c449_Cyt in Cyt
+substanceOnly species c44_Cyt in Cyt
+substanceOnly species c450_Cyt in Cyt
+substanceOnly species c451_Cyt in Cyt
+substanceOnly species c452_Cyt in Cyt
+substanceOnly species c453_Cyt in Cyt
+substanceOnly species c454_Cyt in Cyt
+substanceOnly species c455_Cyt in Cyt
+substanceOnly species c456_Cyt in Cyt
+substanceOnly species c457_Cyt in Cyt
+substanceOnly species c45_Cyt in Cyt
+substanceOnly species c460_Cyt in Cyt
+substanceOnly species c461_Cyt in Cyt
+substanceOnly species c462_Cyt in Cyt
+substanceOnly species c463_Cyt in Cyt
+substanceOnly species c464_Cyt in Cyt
+substanceOnly species c465_Cyt in Cyt
+substanceOnly species c466_Cyt in Cyt
+substanceOnly species c467_Cyt in Cyt
+substanceOnly species c468_Cyt in Cyt
+substanceOnly species c469_Cyt in Cyt
+substanceOnly species c46_Cyt in Cyt
+substanceOnly species c470_Cyt in Cyt
+substanceOnly species c471_Cyt in Cyt
+substanceOnly species c472_Cyt in Cyt
+substanceOnly species c473_Cyt in Cyt
+substanceOnly species c474_Cyt in Cyt
+substanceOnly species c475_Cyt in Cyt
+substanceOnly species c476_Cyt in Cyt
+substanceOnly species c477_Cyt in Cyt
+substanceOnly species c478_Cyt in Cyt
+substanceOnly species c479_Cyt in Cyt
+substanceOnly species c47_Cyt in Cyt
+substanceOnly species c480_Cyt in Cyt
+substanceOnly species c481_Cyt in Cyt
+substanceOnly species c482_Cyt in Cyt
+substanceOnly species c483_Cyt in Cyt
+substanceOnly species c484_Cyt in Cyt
+substanceOnly species c485_Cyt in Cyt
+substanceOnly species c486_Cyt in Cyt
+substanceOnly species c487_Cyt in Cyt
+substanceOnly species c488_Cyt in Cyt
+substanceOnly species c489_Cyt in Cyt
+substanceOnly species c48_Cyt in Cyt
+substanceOnly species c490_Cyt in Cyt
+substanceOnly species c491_Cyt in Cyt
+substanceOnly species c492_Cyt in Cyt
+substanceOnly species c493_Cyt in Cyt
+substanceOnly species c494_Cyt in Cyt
+substanceOnly species c495_Cyt in Cyt
+substanceOnly species c496_Cyt in Cyt
+substanceOnly species c497_Cyt in Cyt
+substanceOnly species c498_Cyt in Cyt
+substanceOnly species c499_Cyt in Cyt
+substanceOnly species c49_Cyt in Cyt
+substanceOnly species c4_Cyt in Cyt
+substanceOnly species c500_Cyt in Cyt
+substanceOnly species c501_Cyt in Cyt
+substanceOnly species c502_Cyt in Cyt
+substanceOnly species c503_Cyt in Cyt
+substanceOnly species c504_Cyt in Cyt
+substanceOnly species c505_Cyt in Cyt
+substanceOnly species c506_Cyt in Cyt
+substanceOnly species c507_Cyt in Cyt
+substanceOnly species c508_Cyt in Cyt
+substanceOnly species c509_Cyt in Cyt
+substanceOnly species c50_Cyt in Cyt
+substanceOnly species c510_Cyt in Cyt
+substanceOnly species c511_Cyt in Cyt
+substanceOnly species c512_Cyt in Cyt
+substanceOnly species c513_Cyt in Cyt
+substanceOnly species c516_Cyt in Cyt
+substanceOnly species c517_Cyt in Cyt
+substanceOnly species c518_Cyt in Cyt
+substanceOnly species c519_Cyt in Cyt
+substanceOnly species c51_Cyt in Cyt
+substanceOnly species c520_Cyt in Cyt
+substanceOnly species c521_Cyt in Cyt
+substanceOnly species c522_Cyt in Cyt
+substanceOnly species c523_Cyt in Cyt
+substanceOnly species c524_Cyt in Cyt
+substanceOnly species c525_Cyt in Cyt
+substanceOnly species c526_Cyt in Cyt
+substanceOnly species c527_Cyt in Cyt
+substanceOnly species c528_Cyt in Cyt
+substanceOnly species c529_Cyt in Cyt
+substanceOnly species c52_Cyt in Cyt
+substanceOnly species c530_Cyt in Cyt
+substanceOnly species c531_Cyt in Cyt
+substanceOnly species c532_Cyt in Cyt
+substanceOnly species c53_Cyt in Cyt
+substanceOnly species c54_Cyt in Cyt
+substanceOnly species c550_Cyt in Cyt
+substanceOnly species c551_Cyt in Cyt
+substanceOnly species c552_Cyt in Cyt
+substanceOnly species c553_Cyt in Cyt
+substanceOnly species c554_Cyt in Cyt
+substanceOnly species c555_Cyt in Cyt
+substanceOnly species c556_Cyt in Cyt
+substanceOnly species c557_Cyt in Cyt
+substanceOnly species c558_Cyt in Cyt
+substanceOnly species c55_Cyt in Cyt
+substanceOnly species c56_Cyt in Cyt
+substanceOnly species c57_Cyt in Cyt
+substanceOnly species c58_Cyt in Cyt
+substanceOnly species c59_Cyt in Cyt
+substanceOnly species c5_Cyt in Cyt
+substanceOnly species c60_Cyt in Cyt
+substanceOnly species c61_Cyt in Cyt
+substanceOnly species c62_Cyt in Cyt
+substanceOnly species c63_Cyt in Cyt
+substanceOnly species c64_Cyt in Cyt
+substanceOnly species c65_Cyt in Cyt
+substanceOnly species c66_Cyt in Cyt
+substanceOnly species c67_Cyt in Cyt
+substanceOnly species c68_Cyt in Cyt
+substanceOnly species c69_Cyt in Cyt
+substanceOnly species c6_Cyt in Cyt
+substanceOnly species c70_Cyt in Cyt
+substanceOnly species c71_Cyt in Cyt
+substanceOnly species c72_Cyt in Cyt
+substanceOnly species c73_Cyt in Cyt
+substanceOnly species c74_Cyt in Cyt
+substanceOnly species c75_Cyt in Cyt
+substanceOnly species c76_Cyt in Cyt
+substanceOnly species c77_Cyt in Cyt
+substanceOnly species c78_Cyt in Cyt
+substanceOnly species c79_Cyt in Cyt
+substanceOnly species c7_Cyt in Cyt
+substanceOnly species c80_Cyt in Cyt
+substanceOnly species c81_Cyt in Cyt
+substanceOnly species c82_Cyt in Cyt
+substanceOnly species c83_Cyt in Cyt
+substanceOnly species c84_Cyt in Cyt
+substanceOnly species c85_Cyt in Cyt
+substanceOnly species c86_Cyt in Cyt
+substanceOnly species c87_Cyt in Cyt
+substanceOnly species c88_Cyt in Cyt
+substanceOnly species c89_Cyt in Cyt
+substanceOnly species c8_Cyt in Cyt
+substanceOnly species c90_Cyt in Cyt
+substanceOnly species c91_Cyt in Cyt
+substanceOnly species c92_Cyt in Cyt
+substanceOnly species c93_Cyt in Cyt
+substanceOnly species c94_Cyt in Cyt
+substanceOnly species c95_Cyt in Cyt
+substanceOnly species c96_Cyt in Cyt
+substanceOnly species c97_Cyt in Cyt
+substanceOnly species c98_Cyt in Cyt
+substanceOnly species c99_Cyt in Cyt
+substanceOnly species c9_Cyt in Cyt
+
+r1 : c2_Cyt -> c3_Cyt; V_Cyt * (c1*Step10Mio * (c2_Cyt/V_Cyt) - Step33 * (c3_Cyt/V_Cyt))
+r2 : c286_Cyt -> c499_Cyt; V_Cyt * (c1*Step10Mio * (c286_Cyt/V_Cyt) - Step33 * (c499_Cyt/V_Cyt))
+r3 : c525_Cyt -> c526_Cyt; V_Cyt * (c1*Step10Mio * (c525_Cyt/V_Cyt) - Step33 * (c526_Cyt/V_Cyt))
+r4 : c524_Cyt -> c529_Cyt; V_Cyt * (c1*Step10Mio * (c524_Cyt/V_Cyt) - Step33 * (c529_Cyt/V_Cyt))
+r5 : c288_Cyt -> c335_Cyt; V_Cyt * (c1*Step0 * (c288_Cyt/V_Cyt) - Step0 * (c335_Cyt/V_Cyt))
+r6 : c117_Cyt -> c336_Cyt; V_Cyt * (c1*k1d * (c117_Cyt/V_Cyt) - Step0 * (c336_Cyt/V_Cyt))
+r7 : c3_Cyt + c499_Cyt -> c500_Cyt; V_Cyt * (k2 * (c3_Cyt/V_Cyt) * (c499_Cyt/V_Cyt) - kd2 * (c500_Cyt/V_Cyt))
+r8 : c499_Cyt + c499_Cyt -> c501_Cyt; V_Cyt * (k2 * (c499_Cyt/V_Cyt)^2 - kd2 * (c501_Cyt/V_Cyt))
+r9 : c3_Cyt + c3_Cyt -> c4_Cyt; V_Cyt * (k2 * (c3_Cyt/V_Cyt)^2 - kd2 * (c4_Cyt/V_Cyt))
+r10 : c10_Cyt + c10_Cyt -> c11_Cyt; V_Cyt * (k2 * (c10_Cyt/V_Cyt)^2 - kd2 * (c11_Cyt/V_Cyt))
+r11 : c3_Cyt + c526_Cyt -> c527_Cyt; V_Cyt * (k2 * (c3_Cyt/V_Cyt) * (c526_Cyt/V_Cyt) - kd2 * (c527_Cyt/V_Cyt))
+r12 : c526_Cyt + c526_Cyt -> c528_Cyt; V_Cyt * (k2 * (c526_Cyt/V_Cyt)^2 - kd2 * (c528_Cyt/V_Cyt))
+r13 : c3_Cyt + c529_Cyt -> c550_Cyt; V_Cyt * (k2 * (c3_Cyt/V_Cyt) * (c529_Cyt/V_Cyt) - kd2 * (c550_Cyt/V_Cyt))
+r14 : c499_Cyt + c529_Cyt -> c551_Cyt; V_Cyt * (k2 * (c499_Cyt/V_Cyt) * (c529_Cyt/V_Cyt) - kd2 * (c551_Cyt/V_Cyt))
+r15 : c529_Cyt + c529_Cyt -> c552_Cyt; V_Cyt * (k2 * (c529_Cyt/V_Cyt)^2 - kd2 * (c552_Cyt/V_Cyt))
+r16 : c526_Cyt + c529_Cyt -> c553_Cyt; V_Cyt * (k2 * (c526_Cyt/V_Cyt) * (c529_Cyt/V_Cyt) - kd2 * (c553_Cyt/V_Cyt))
+r17 : c499_Cyt + c526_Cyt -> c554_Cyt; V_Cyt * (k2 * (c499_Cyt/V_Cyt) * (c526_Cyt/V_Cyt) - kd2 * (c554_Cyt/V_Cyt))
+r18 : c3_Cyt + c141_Cyt -> c145_Cyt; V_Cyt * (k2b * (c3_Cyt/V_Cyt) * (c141_Cyt/V_Cyt) - kd2b * (c145_Cyt/V_Cyt))
+r19 : c3_Cyt + c140_Cyt -> c146_Cyt; V_Cyt * (k2b * (c3_Cyt/V_Cyt) * (c140_Cyt/V_Cyt) - kd2b * (c146_Cyt/V_Cyt))
+r20 : c3_Cyt + c143_Cyt -> c147_Cyt; V_Cyt * (k2b * (c3_Cyt/V_Cyt) * (c143_Cyt/V_Cyt) - kd2b * (c147_Cyt/V_Cyt))
+r21 : c10_Cyt + c155_Cyt -> c159_Cyt; V_Cyt * (k2b * (c10_Cyt/V_Cyt) * (c155_Cyt/V_Cyt) - kd2b * (c159_Cyt/V_Cyt))
+r22 : c10_Cyt + c154_Cyt -> c160_Cyt; V_Cyt * (k2b * (c10_Cyt/V_Cyt) * (c154_Cyt/V_Cyt) - kd2b * (c160_Cyt/V_Cyt))
+r23 : c10_Cyt + c156_Cyt -> c161_Cyt; V_Cyt * (k2b * (c10_Cyt/V_Cyt) * (c156_Cyt/V_Cyt) - kd2b * (c161_Cyt/V_Cyt))
+r24 : c499_Cyt + c141_Cyt -> c492_Cyt; V_Cyt * (k2b * (c499_Cyt/V_Cyt) * (c141_Cyt/V_Cyt) - kd2b * (c492_Cyt/V_Cyt))
+r25 : c499_Cyt + c140_Cyt -> c493_Cyt; V_Cyt * (k2b * (c499_Cyt/V_Cyt) * (c140_Cyt/V_Cyt) - kd2b * (c493_Cyt/V_Cyt))
+r26 : c499_Cyt + c143_Cyt -> c494_Cyt; V_Cyt * (k2b * (c499_Cyt/V_Cyt) * (c143_Cyt/V_Cyt) - kd2b * (c494_Cyt/V_Cyt))
+r27 : c3_Cyt + c502_Cyt -> c504_Cyt; V_Cyt * (k2b * (c3_Cyt/V_Cyt) * (c502_Cyt/V_Cyt) - kd2b * (c504_Cyt/V_Cyt))
+r28 : c3_Cyt + c503_Cyt -> c505_Cyt; V_Cyt * (k2b * (c3_Cyt/V_Cyt) * (c503_Cyt/V_Cyt) - kd2b * (c505_Cyt/V_Cyt))
+r29 : c3_Cyt + c506_Cyt -> c507_Cyt; V_Cyt * (k2b * (c3_Cyt/V_Cyt) * (c506_Cyt/V_Cyt) - kd2b * (c507_Cyt/V_Cyt))
+r30 : c159_Cyt + c105_Cyt -> c123_Cyt; V_Cyt * (StepMini * (c159_Cyt/V_Cyt) * (c105_Cyt/V_Cyt) - Step1 * (c123_Cyt/V_Cyt))
+r31 : c160_Cyt + c105_Cyt -> c124_Cyt; V_Cyt * (StepMini * (c160_Cyt/V_Cyt) * (c105_Cyt/V_Cyt) - Step1 * (c124_Cyt/V_Cyt))
+r32 : c161_Cyt + c105_Cyt -> c125_Cyt; V_Cyt * (StepMini * (c161_Cyt/V_Cyt) * (c105_Cyt/V_Cyt) - Step1 * (c125_Cyt/V_Cyt))
+r33 : c11_Cyt + c105_Cyt -> c126_Cyt; V_Cyt * (StepMini * (c11_Cyt/V_Cyt) * (c105_Cyt/V_Cyt) - Step1 * (c126_Cyt/V_Cyt))
+r34 : c4_Cyt + c105_Cyt -> c116_Cyt; V_Cyt * (StepMini * (c4_Cyt/V_Cyt) * (c105_Cyt/V_Cyt) - Step1 * (c116_Cyt/V_Cyt))
+r35 : c145_Cyt + c105_Cyt -> c122_Cyt; V_Cyt * (StepMini * (c145_Cyt/V_Cyt) * (c105_Cyt/V_Cyt) - Step1 * (c122_Cyt/V_Cyt))
+r36 : c146_Cyt + c105_Cyt -> c127_Cyt; V_Cyt * (StepMini * (c146_Cyt/V_Cyt) * (c105_Cyt/V_Cyt) - Step1 * (c127_Cyt/V_Cyt))
+r37 : c147_Cyt + c105_Cyt -> c128_Cyt; V_Cyt * (StepMini * (c147_Cyt/V_Cyt) * (c105_Cyt/V_Cyt) - Step1 * (c128_Cyt/V_Cyt))
+r38 : c105_Cyt + c284_Cyt -> c129_Cyt; V_Cyt * (StepMini * (c105_Cyt/V_Cyt) * (c284_Cyt/V_Cyt) - Step1 * (c129_Cyt/V_Cyt))
+r39 : c105_Cyt + c427_Cyt -> c130_Cyt; V_Cyt * (StepMini * (c105_Cyt/V_Cyt) * (c427_Cyt/V_Cyt) - Step1 * (c130_Cyt/V_Cyt))
+r40 : c105_Cyt + c428_Cyt -> c131_Cyt; V_Cyt * (StepMini * (c105_Cyt/V_Cyt) * (c428_Cyt/V_Cyt) - Step1 * (c131_Cyt/V_Cyt))
+r41 : c105_Cyt + c429_Cyt -> c132_Cyt; V_Cyt * (StepMini * (c105_Cyt/V_Cyt) * (c429_Cyt/V_Cyt) - Step1 * (c132_Cyt/V_Cyt))
+r42 : c105_Cyt + c436_Cyt -> c133_Cyt; V_Cyt * (StepMini * (c105_Cyt/V_Cyt) * (c436_Cyt/V_Cyt) - Step1 * (c133_Cyt/V_Cyt))
+r43 : c105_Cyt + c439_Cyt -> c134_Cyt; V_Cyt * (StepMini * (c105_Cyt/V_Cyt) * (c439_Cyt/V_Cyt) - Step1 * (c134_Cyt/V_Cyt))
+r44 : c105_Cyt + c442_Cyt -> c135_Cyt; V_Cyt * (StepMini * (c105_Cyt/V_Cyt) * (c442_Cyt/V_Cyt) - Step1 * (c135_Cyt/V_Cyt))
+r45 : c105_Cyt + c483_Cyt -> c136_Cyt; V_Cyt * (StepMini * (c105_Cyt/V_Cyt) * (c483_Cyt/V_Cyt) - Step1 * (c136_Cyt/V_Cyt))
+r46 : c105_Cyt + c516_Cyt -> c137_Cyt; V_Cyt * (StepMini * (c105_Cyt/V_Cyt) * (c516_Cyt/V_Cyt) - Step1 * (c137_Cyt/V_Cyt))
+r47 : c105_Cyt + c517_Cyt -> c138_Cyt; V_Cyt * (StepMini * (c105_Cyt/V_Cyt) * (c517_Cyt/V_Cyt) - Step1 * (c138_Cyt/V_Cyt))
+r48 : c105_Cyt + c345_Cyt -> c139_Cyt; V_Cyt * (StepMini * (c105_Cyt/V_Cyt) * (c345_Cyt/V_Cyt) - Step1 * (c139_Cyt/V_Cyt))
+r49 : c105_Cyt + c355_Cyt -> c168_Cyt; V_Cyt * (StepMini * (c105_Cyt/V_Cyt) * (c355_Cyt/V_Cyt) - Step1 * (c168_Cyt/V_Cyt))
+r50 : c105_Cyt + c421_Cyt -> c169_Cyt; V_Cyt * (StepMini * (c105_Cyt/V_Cyt) * (c421_Cyt/V_Cyt) - Step1 * (c169_Cyt/V_Cyt))
+r51 : c105_Cyt + c422_Cyt -> c170_Cyt; V_Cyt * (StepMini * (c105_Cyt/V_Cyt) * (c422_Cyt/V_Cyt) - Step1 * (c170_Cyt/V_Cyt))
+r52 : c500_Cyt + c105_Cyt -> c115_Cyt; V_Cyt * (StepMini * (c500_Cyt/V_Cyt) * (c105_Cyt/V_Cyt) - Step1 * (c115_Cyt/V_Cyt))
+r53 : c105_Cyt + c527_Cyt -> c121_Cyt; V_Cyt * (StepMini * (c105_Cyt/V_Cyt) * (c527_Cyt/V_Cyt) - Step1 * (c121_Cyt/V_Cyt))
+r54 : c105_Cyt + c531_Cyt -> c2_Cyt; V_Cyt * (StepMini * (c105_Cyt/V_Cyt) * (c531_Cyt/V_Cyt) - Step1 * (c2_Cyt/V_Cyt))
+r55 : c105_Cyt + c532_Cyt -> c524_Cyt; V_Cyt * (StepMini * (c105_Cyt/V_Cyt) * (c532_Cyt/V_Cyt) - Step1 * (c524_Cyt/V_Cyt))
+r56 : c105_Cyt + c550_Cyt -> c555_Cyt; V_Cyt * (StepMini * (c105_Cyt/V_Cyt) * (c550_Cyt/V_Cyt) - Step1 * (c555_Cyt/V_Cyt))
+r57 : c105_Cyt + c551_Cyt -> c556_Cyt; V_Cyt * (StepMini * (c105_Cyt/V_Cyt) * (c551_Cyt/V_Cyt) - Step1 * (c556_Cyt/V_Cyt))
+r58 : c105_Cyt + c552_Cyt -> c557_Cyt; V_Cyt * (StepMini * (c105_Cyt/V_Cyt) * (c552_Cyt/V_Cyt) - Step1 * (c557_Cyt/V_Cyt))
+r59 : c105_Cyt + c553_Cyt -> c558_Cyt; V_Cyt * (StepMini * (c105_Cyt/V_Cyt) * (c553_Cyt/V_Cyt) - Step1 * (c558_Cyt/V_Cyt))
+r60 : c23_Cyt + c12_Cyt -> c7_Cyt; V_Cyt * (k4 * (c23_Cyt/V_Cyt) * (c12_Cyt/V_Cyt) - kd4 * (c7_Cyt/V_Cyt))
+r61 : c12_Cyt + c25_Cyt -> c88_Cyt; V_Cyt * (k4 * (c12_Cyt/V_Cyt) * (c25_Cyt/V_Cyt) - kd4 * (c88_Cyt/V_Cyt))
+r62 : c12_Cyt + c27_Cyt -> c89_Cyt; V_Cyt * (k4 * (c12_Cyt/V_Cyt) * (c27_Cyt/V_Cyt) - kd4 * (c89_Cyt/V_Cyt))
+r63 : c12_Cyt + c29_Cyt -> c90_Cyt; V_Cyt * (k4 * (c12_Cyt/V_Cyt) * (c29_Cyt/V_Cyt) - kd4 * (c90_Cyt/V_Cyt))
+r64 : c12_Cyt + c34_Cyt -> c91_Cyt; V_Cyt * (k4 * (c12_Cyt/V_Cyt) * (c34_Cyt/V_Cyt) - kd4 * (c91_Cyt/V_Cyt))
+r65 : c12_Cyt + c35_Cyt -> c92_Cyt; V_Cyt * (k4 * (c12_Cyt/V_Cyt) * (c35_Cyt/V_Cyt) - kd4 * (c92_Cyt/V_Cyt))
+r66 : c12_Cyt + c36_Cyt -> c93_Cyt; V_Cyt * (k4 * (c12_Cyt/V_Cyt) * (c36_Cyt/V_Cyt) - kd4 * (c93_Cyt/V_Cyt))
+r67 : c12_Cyt + c37_Cyt -> c94_Cyt; V_Cyt * (k4 * (c12_Cyt/V_Cyt) * (c37_Cyt/V_Cyt) - kd4 * (c94_Cyt/V_Cyt))
+r68 : c12_Cyt + c252_Cyt -> c258_Cyt; V_Cyt * (k4 * (c12_Cyt/V_Cyt) * (c252_Cyt/V_Cyt) - kd4 * (c258_Cyt/V_Cyt))
+r69 : c12_Cyt + c253_Cyt -> c259_Cyt; V_Cyt * (k4 * (c12_Cyt/V_Cyt) * (c253_Cyt/V_Cyt) - kd4 * (c259_Cyt/V_Cyt))
+r70 : c12_Cyt + c254_Cyt -> c260_Cyt; V_Cyt * (k4 * (c12_Cyt/V_Cyt) * (c254_Cyt/V_Cyt) - kd4 * (c260_Cyt/V_Cyt))
+r71 : c12_Cyt + c189_Cyt -> c195_Cyt; V_Cyt * (k4b * (c12_Cyt/V_Cyt) * (c189_Cyt/V_Cyt) - kd4 * (c195_Cyt/V_Cyt))
+r72 : c12_Cyt + c190_Cyt -> c196_Cyt; V_Cyt * (k4b * (c12_Cyt/V_Cyt) * (c190_Cyt/V_Cyt) - kd4 * (c196_Cyt/V_Cyt))
+r73 : c12_Cyt + c191_Cyt -> c197_Cyt; V_Cyt * (k4b * (c12_Cyt/V_Cyt) * (c191_Cyt/V_Cyt) - kd4 * (c197_Cyt/V_Cyt))
+r74 : c12_Cyt + c198_Cyt -> c204_Cyt; V_Cyt * (k4b * (c12_Cyt/V_Cyt) * (c198_Cyt/V_Cyt) - kd4 * (c204_Cyt/V_Cyt))
+r75 : c12_Cyt + c199_Cyt -> c205_Cyt; V_Cyt * (k4b * (c12_Cyt/V_Cyt) * (c199_Cyt/V_Cyt) - kd4 * (c205_Cyt/V_Cyt))
+r76 : c12_Cyt + c200_Cyt -> c206_Cyt; V_Cyt * (k4b * (c12_Cyt/V_Cyt) * (c200_Cyt/V_Cyt) - kd4 * (c206_Cyt/V_Cyt))
+r77 : c12_Cyt + c207_Cyt -> c213_Cyt; V_Cyt * (k4b * (c12_Cyt/V_Cyt) * (c207_Cyt/V_Cyt) - kd4 * (c213_Cyt/V_Cyt))
+r78 : c12_Cyt + c208_Cyt -> c214_Cyt; V_Cyt * (k4b * (c12_Cyt/V_Cyt) * (c208_Cyt/V_Cyt) - kd4 * (c214_Cyt/V_Cyt))
+r79 : c12_Cyt + c209_Cyt -> c215_Cyt; V_Cyt * (k4b * (c12_Cyt/V_Cyt) * (c209_Cyt/V_Cyt) - kd4 * (c215_Cyt/V_Cyt))
+r80 : c12_Cyt + c216_Cyt -> c222_Cyt; V_Cyt * (k4b * (c12_Cyt/V_Cyt) * (c216_Cyt/V_Cyt) - kd4 * (c222_Cyt/V_Cyt))
+r81 : c12_Cyt + c217_Cyt -> c223_Cyt; V_Cyt * (k4b * (c12_Cyt/V_Cyt) * (c217_Cyt/V_Cyt) - kd4 * (c223_Cyt/V_Cyt))
+r82 : c12_Cyt + c218_Cyt -> c224_Cyt; V_Cyt * (k4b * (c12_Cyt/V_Cyt) * (c218_Cyt/V_Cyt) - kd4 * (c224_Cyt/V_Cyt))
+r83 : c12_Cyt + c225_Cyt -> c231_Cyt; V_Cyt * (k4b * (c12_Cyt/V_Cyt) * (c225_Cyt/V_Cyt) - kd4 * (c231_Cyt/V_Cyt))
+r84 : c12_Cyt + c226_Cyt -> c232_Cyt; V_Cyt * (k4b * (c12_Cyt/V_Cyt) * (c226_Cyt/V_Cyt) - kd4 * (c232_Cyt/V_Cyt))
+r85 : c12_Cyt + c227_Cyt -> c233_Cyt; V_Cyt * (k4b * (c12_Cyt/V_Cyt) * (c227_Cyt/V_Cyt) - kd4 * (c233_Cyt/V_Cyt))
+r86 : c12_Cyt + c243_Cyt -> c249_Cyt; V_Cyt * (k4b * (c12_Cyt/V_Cyt) * (c243_Cyt/V_Cyt) - kd4 * (c249_Cyt/V_Cyt))
+r87 : c12_Cyt + c244_Cyt -> c250_Cyt; V_Cyt * (k4b * (c12_Cyt/V_Cyt) * (c244_Cyt/V_Cyt) - kd4 * (c250_Cyt/V_Cyt))
+r88 : c12_Cyt + c245_Cyt -> c251_Cyt; V_Cyt * (k4b * (c12_Cyt/V_Cyt) * (c245_Cyt/V_Cyt) - kd4 * (c251_Cyt/V_Cyt))
+r89 : c12_Cyt + c234_Cyt -> c240_Cyt; V_Cyt * (k4b * (c12_Cyt/V_Cyt) * (c234_Cyt/V_Cyt) - kd4 * (c240_Cyt/V_Cyt))
+r90 : c12_Cyt + c235_Cyt -> c241_Cyt; V_Cyt * (k4b * (c12_Cyt/V_Cyt) * (c235_Cyt/V_Cyt) - kd4 * (c241_Cyt/V_Cyt))
+r91 : c12_Cyt + c236_Cyt -> c242_Cyt; V_Cyt * (k4b * (c12_Cyt/V_Cyt) * (c236_Cyt/V_Cyt) - kd4 * (c242_Cyt/V_Cyt))
+r92 : c12_Cyt + c300_Cyt -> c301_Cyt; V_Cyt * (k4b * (c12_Cyt/V_Cyt) * (c300_Cyt/V_Cyt) - kd4 * (c301_Cyt/V_Cyt))
+r93 : c12_Cyt + c303_Cyt -> c304_Cyt; V_Cyt * (k4b * (c12_Cyt/V_Cyt) * (c303_Cyt/V_Cyt) - kd4 * (c304_Cyt/V_Cyt))
+r94 : c12_Cyt + c306_Cyt -> c307_Cyt; V_Cyt * (k4b * (c12_Cyt/V_Cyt) * (c306_Cyt/V_Cyt) - kd4 * (c307_Cyt/V_Cyt))
+r95 : c12_Cyt + c309_Cyt -> c310_Cyt; V_Cyt * (k4b * (c12_Cyt/V_Cyt) * (c309_Cyt/V_Cyt) - kd4 * (c310_Cyt/V_Cyt))
+r96 : c12_Cyt + c312_Cyt -> c313_Cyt; V_Cyt * (k4b * (c12_Cyt/V_Cyt) * (c312_Cyt/V_Cyt) - kd4 * (c313_Cyt/V_Cyt))
+r97 : c12_Cyt + c315_Cyt -> c316_Cyt; V_Cyt * (k4b * (c12_Cyt/V_Cyt) * (c315_Cyt/V_Cyt) - kd4 * (c316_Cyt/V_Cyt))
+r98 : c12_Cyt + c318_Cyt -> c319_Cyt; V_Cyt * (k4b * (c12_Cyt/V_Cyt) * (c318_Cyt/V_Cyt) - kd4 * (c319_Cyt/V_Cyt))
+r99 : c12_Cyt + c321_Cyt -> c322_Cyt; V_Cyt * (k4b * (c12_Cyt/V_Cyt) * (c321_Cyt/V_Cyt) - kd4 * (c322_Cyt/V_Cyt))
+r100 : c12_Cyt + c357_Cyt -> c358_Cyt; V_Cyt * (k4b * (c12_Cyt/V_Cyt) * (c357_Cyt/V_Cyt) - kd4 * (c358_Cyt/V_Cyt))
+r101 : c12_Cyt + c360_Cyt -> c361_Cyt; V_Cyt * (k4b * (c12_Cyt/V_Cyt) * (c360_Cyt/V_Cyt) - kd4 * (c361_Cyt/V_Cyt))
+r102 : c12_Cyt + c366_Cyt -> c367_Cyt; V_Cyt * (k4b * (c12_Cyt/V_Cyt) * (c366_Cyt/V_Cyt) - kd4 * (c367_Cyt/V_Cyt))
+r103 : c12_Cyt + c369_Cyt -> c370_Cyt; V_Cyt * (k4b * (c12_Cyt/V_Cyt) * (c369_Cyt/V_Cyt) - kd4 * (c370_Cyt/V_Cyt))
+r104 : c12_Cyt + c372_Cyt -> c373_Cyt; V_Cyt * (k4b * (c12_Cyt/V_Cyt) * (c372_Cyt/V_Cyt) - kd4 * (c373_Cyt/V_Cyt))
+r105 : c12_Cyt + c375_Cyt -> c376_Cyt; V_Cyt * (k4b * (c12_Cyt/V_Cyt) * (c375_Cyt/V_Cyt) - kd4 * (c376_Cyt/V_Cyt))
+r106 : c12_Cyt + c378_Cyt -> c379_Cyt; V_Cyt * (k4b * (c12_Cyt/V_Cyt) * (c378_Cyt/V_Cyt) - kd4 * (c379_Cyt/V_Cyt))
+r107 : c12_Cyt + c381_Cyt -> c382_Cyt; V_Cyt * (k4b * (c12_Cyt/V_Cyt) * (c381_Cyt/V_Cyt) - kd4 * (c382_Cyt/V_Cyt))
+r108 : c12_Cyt + c363_Cyt -> c364_Cyt; V_Cyt * (k4b * (c12_Cyt/V_Cyt) * (c363_Cyt/V_Cyt) - kd4 * (c364_Cyt/V_Cyt))
+r109 : c12_Cyt + c384_Cyt -> c385_Cyt; V_Cyt * (k4b * (c12_Cyt/V_Cyt) * (c384_Cyt/V_Cyt) - kd4 * (c385_Cyt/V_Cyt))
+r110 : c12_Cyt + c387_Cyt -> c388_Cyt; V_Cyt * (k4b * (c12_Cyt/V_Cyt) * (c387_Cyt/V_Cyt) - kd4 * (c388_Cyt/V_Cyt))
+r111 : c12_Cyt + c390_Cyt -> c391_Cyt; V_Cyt * (k4b * (c12_Cyt/V_Cyt) * (c390_Cyt/V_Cyt) - kd4 * (c391_Cyt/V_Cyt))
+r112 : c12_Cyt + c393_Cyt -> c394_Cyt; V_Cyt * (k4b * (c12_Cyt/V_Cyt) * (c393_Cyt/V_Cyt) - kd4 * (c394_Cyt/V_Cyt))
+r113 : c12_Cyt + c396_Cyt -> c397_Cyt; V_Cyt * (k4b * (c12_Cyt/V_Cyt) * (c396_Cyt/V_Cyt) - kd4 * (c397_Cyt/V_Cyt))
+r114 : c12_Cyt + c399_Cyt -> c400_Cyt; V_Cyt * (k4b * (c12_Cyt/V_Cyt) * (c399_Cyt/V_Cyt) - kd4 * (c400_Cyt/V_Cyt))
+r115 : c12_Cyt + c402_Cyt -> c403_Cyt; V_Cyt * (k4b * (c12_Cyt/V_Cyt) * (c402_Cyt/V_Cyt) - kd4 * (c403_Cyt/V_Cyt))
+r116 : c9_Cyt + c404_Cyt -> c403_Cyt; V_Cyt * (k5b * (c9_Cyt/V_Cyt) * (c404_Cyt/V_Cyt) - kd5b * (c403_Cyt/V_Cyt))
+r117 : c9_Cyt + c401_Cyt -> c400_Cyt; V_Cyt * (k5b * (c9_Cyt/V_Cyt) * (c401_Cyt/V_Cyt) - kd5b * (c400_Cyt/V_Cyt))
+r118 : c9_Cyt + c398_Cyt -> c397_Cyt; V_Cyt * (k5b * (c9_Cyt/V_Cyt) * (c398_Cyt/V_Cyt) - kd5b * (c397_Cyt/V_Cyt))
+r119 : c9_Cyt + c395_Cyt -> c394_Cyt; V_Cyt * (k5b * (c9_Cyt/V_Cyt) * (c395_Cyt/V_Cyt) - kd5b * (c394_Cyt/V_Cyt))
+r120 : c9_Cyt + c392_Cyt -> c391_Cyt; V_Cyt * (k5b * (c9_Cyt/V_Cyt) * (c392_Cyt/V_Cyt) - kd5b * (c391_Cyt/V_Cyt))
+r121 : c9_Cyt + c389_Cyt -> c388_Cyt; V_Cyt * (k5b * (c9_Cyt/V_Cyt) * (c389_Cyt/V_Cyt) - kd5b * (c388_Cyt/V_Cyt))
+r122 : c9_Cyt + c386_Cyt -> c385_Cyt; V_Cyt * (k5b * (c9_Cyt/V_Cyt) * (c386_Cyt/V_Cyt) - kd5b * (c385_Cyt/V_Cyt))
+r123 : c9_Cyt + c365_Cyt -> c364_Cyt; V_Cyt * (k5b * (c9_Cyt/V_Cyt) * (c365_Cyt/V_Cyt) - kd5b * (c364_Cyt/V_Cyt))
+r124 : c9_Cyt + c383_Cyt -> c382_Cyt; V_Cyt * (k5b * (c9_Cyt/V_Cyt) * (c383_Cyt/V_Cyt) - kd5b * (c382_Cyt/V_Cyt))
+r125 : c9_Cyt + c380_Cyt -> c379_Cyt; V_Cyt * (k5b * (c9_Cyt/V_Cyt) * (c380_Cyt/V_Cyt) - kd5b * (c379_Cyt/V_Cyt))
+r126 : c9_Cyt + c377_Cyt -> c376_Cyt; V_Cyt * (k5b * (c9_Cyt/V_Cyt) * (c377_Cyt/V_Cyt) - kd5b * (c376_Cyt/V_Cyt))
+r127 : c9_Cyt + c374_Cyt -> c373_Cyt; V_Cyt * (k5b * (c9_Cyt/V_Cyt) * (c374_Cyt/V_Cyt) - kd5b * (c373_Cyt/V_Cyt))
+r128 : c9_Cyt + c371_Cyt -> c370_Cyt; V_Cyt * (k5b * (c9_Cyt/V_Cyt) * (c371_Cyt/V_Cyt) - kd5b * (c370_Cyt/V_Cyt))
+r129 : c9_Cyt + c368_Cyt -> c367_Cyt; V_Cyt * (k5b * (c9_Cyt/V_Cyt) * (c368_Cyt/V_Cyt) - kd5b * (c367_Cyt/V_Cyt))
+r130 : c9_Cyt + c362_Cyt -> c361_Cyt; V_Cyt * (k5b * (c9_Cyt/V_Cyt) * (c362_Cyt/V_Cyt) - kd5b * (c361_Cyt/V_Cyt))
+r131 : c9_Cyt + c359_Cyt -> c358_Cyt; V_Cyt * (k5b * (c9_Cyt/V_Cyt) * (c359_Cyt/V_Cyt) - kd5b * (c358_Cyt/V_Cyt))
+r132 : c9_Cyt + c323_Cyt -> c322_Cyt; V_Cyt * (k5 * (c9_Cyt/V_Cyt) * (c323_Cyt/V_Cyt) - kd5b * (c322_Cyt/V_Cyt))
+r133 : c9_Cyt + c320_Cyt -> c319_Cyt; V_Cyt * (k5 * (c9_Cyt/V_Cyt) * (c320_Cyt/V_Cyt) - kd5b * (c319_Cyt/V_Cyt))
+r134 : c9_Cyt + c317_Cyt -> c316_Cyt; V_Cyt * (k5 * (c9_Cyt/V_Cyt) * (c317_Cyt/V_Cyt) - kd5b * (c316_Cyt/V_Cyt))
+r135 : c9_Cyt + c314_Cyt -> c313_Cyt; V_Cyt * (k5 * (c9_Cyt/V_Cyt) * (c314_Cyt/V_Cyt) - kd5b * (c313_Cyt/V_Cyt))
+r136 : c9_Cyt + c311_Cyt -> c310_Cyt; V_Cyt * (k5 * (c9_Cyt/V_Cyt) * (c311_Cyt/V_Cyt) - kd5b * (c310_Cyt/V_Cyt))
+r137 : c9_Cyt + c308_Cyt -> c307_Cyt; V_Cyt * (k5 * (c9_Cyt/V_Cyt) * (c308_Cyt/V_Cyt) - kd5b * (c307_Cyt/V_Cyt))
+r138 : c9_Cyt + c305_Cyt -> c304_Cyt; V_Cyt * (k5 * (c9_Cyt/V_Cyt) * (c305_Cyt/V_Cyt) - kd5b * (c304_Cyt/V_Cyt))
+r139 : c9_Cyt + c302_Cyt -> c301_Cyt; V_Cyt * (k5 * (c9_Cyt/V_Cyt) * (c302_Cyt/V_Cyt) - kd5b * (c301_Cyt/V_Cyt))
+r140 : c9_Cyt + c239_Cyt -> c242_Cyt; V_Cyt * (k5 * (c9_Cyt/V_Cyt) * (c239_Cyt/V_Cyt) - kd5b * (c242_Cyt/V_Cyt))
+r141 : c9_Cyt + c238_Cyt -> c241_Cyt; V_Cyt * (k5 * (c9_Cyt/V_Cyt) * (c238_Cyt/V_Cyt) - kd5b * (c241_Cyt/V_Cyt))
+r142 : c9_Cyt + c237_Cyt -> c240_Cyt; V_Cyt * (k5 * (c9_Cyt/V_Cyt) * (c237_Cyt/V_Cyt) - kd5b * (c240_Cyt/V_Cyt))
+r143 : c9_Cyt + c257_Cyt -> c260_Cyt; V_Cyt * (k5 * (c9_Cyt/V_Cyt) * (c257_Cyt/V_Cyt) - kd5b * (c260_Cyt/V_Cyt))
+r144 : c9_Cyt + c256_Cyt -> c259_Cyt; V_Cyt * (k5 * (c9_Cyt/V_Cyt) * (c256_Cyt/V_Cyt) - kd5b * (c259_Cyt/V_Cyt))
+r145 : c9_Cyt + c255_Cyt -> c258_Cyt; V_Cyt * (k5 * (c9_Cyt/V_Cyt) * (c255_Cyt/V_Cyt) - kd5b * (c258_Cyt/V_Cyt))
+r146 : c9_Cyt + c248_Cyt -> c251_Cyt; V_Cyt * (k5 * (c9_Cyt/V_Cyt) * (c248_Cyt/V_Cyt) - kd5b * (c251_Cyt/V_Cyt))
+r147 : c9_Cyt + c247_Cyt -> c250_Cyt; V_Cyt * (k5 * (c9_Cyt/V_Cyt) * (c247_Cyt/V_Cyt) - kd5b * (c250_Cyt/V_Cyt))
+r148 : c9_Cyt + c246_Cyt -> c249_Cyt; V_Cyt * (k5 * (c9_Cyt/V_Cyt) * (c246_Cyt/V_Cyt) - kd5b * (c249_Cyt/V_Cyt))
+r149 : c9_Cyt + c230_Cyt -> c233_Cyt; V_Cyt * (k5 * (c9_Cyt/V_Cyt) * (c230_Cyt/V_Cyt) - kd5b * (c233_Cyt/V_Cyt))
+r150 : c9_Cyt + c229_Cyt -> c232_Cyt; V_Cyt * (k5 * (c9_Cyt/V_Cyt) * (c229_Cyt/V_Cyt) - kd5b * (c232_Cyt/V_Cyt))
+r151 : c9_Cyt + c228_Cyt -> c231_Cyt; V_Cyt * (k5 * (c9_Cyt/V_Cyt) * (c228_Cyt/V_Cyt) - kd5b * (c231_Cyt/V_Cyt))
+r152 : c9_Cyt + c221_Cyt -> c224_Cyt; V_Cyt * (k5 * (c9_Cyt/V_Cyt) * (c221_Cyt/V_Cyt) - kd5b * (c224_Cyt/V_Cyt))
+r153 : c9_Cyt + c220_Cyt -> c223_Cyt; V_Cyt * (k5 * (c9_Cyt/V_Cyt) * (c220_Cyt/V_Cyt) - kd5b * (c223_Cyt/V_Cyt))
+r154 : c9_Cyt + c219_Cyt -> c222_Cyt; V_Cyt * (k5 * (c9_Cyt/V_Cyt) * (c219_Cyt/V_Cyt) - kd5b * (c222_Cyt/V_Cyt))
+r155 : c9_Cyt + c212_Cyt -> c215_Cyt; V_Cyt * (k5 * (c9_Cyt/V_Cyt) * (c212_Cyt/V_Cyt) - kd5b * (c215_Cyt/V_Cyt))
+r156 : c9_Cyt + c211_Cyt -> c214_Cyt; V_Cyt * (k5 * (c9_Cyt/V_Cyt) * (c211_Cyt/V_Cyt) - kd5b * (c214_Cyt/V_Cyt))
+r157 : c9_Cyt + c210_Cyt -> c213_Cyt; V_Cyt * (k5 * (c9_Cyt/V_Cyt) * (c210_Cyt/V_Cyt) - kd5b * (c213_Cyt/V_Cyt))
+r158 : c9_Cyt + c203_Cyt -> c206_Cyt; V_Cyt * (k5 * (c9_Cyt/V_Cyt) * (c203_Cyt/V_Cyt) - kd5b * (c206_Cyt/V_Cyt))
+r159 : c9_Cyt + c202_Cyt -> c205_Cyt; V_Cyt * (k5 * (c9_Cyt/V_Cyt) * (c202_Cyt/V_Cyt) - kd5b * (c205_Cyt/V_Cyt))
+r160 : c9_Cyt + c201_Cyt -> c204_Cyt; V_Cyt * (k5 * (c9_Cyt/V_Cyt) * (c201_Cyt/V_Cyt) - kd5b * (c204_Cyt/V_Cyt))
+r161 : c9_Cyt + c194_Cyt -> c197_Cyt; V_Cyt * (k5 * (c9_Cyt/V_Cyt) * (c194_Cyt/V_Cyt) - kd5b * (c197_Cyt/V_Cyt))
+r162 : c9_Cyt + c193_Cyt -> c196_Cyt; V_Cyt * (k5 * (c9_Cyt/V_Cyt) * (c193_Cyt/V_Cyt) - kd5b * (c196_Cyt/V_Cyt))
+r163 : c9_Cyt + c192_Cyt -> c195_Cyt; V_Cyt * (k5 * (c9_Cyt/V_Cyt) * (c192_Cyt/V_Cyt) - kd5b * (c195_Cyt/V_Cyt))
+r164 : c9_Cyt + c68_Cyt -> c94_Cyt; V_Cyt * (k5 * (c9_Cyt/V_Cyt) * (c68_Cyt/V_Cyt) - kd5 * (c94_Cyt/V_Cyt))
+r165 : c9_Cyt + c67_Cyt -> c93_Cyt; V_Cyt * (k5 * (c9_Cyt/V_Cyt) * (c67_Cyt/V_Cyt) - kd5 * (c93_Cyt/V_Cyt))
+r166 : c9_Cyt + c66_Cyt -> c92_Cyt; V_Cyt * (k5 * (c9_Cyt/V_Cyt) * (c66_Cyt/V_Cyt) - kd5 * (c92_Cyt/V_Cyt))
+r167 : c9_Cyt + c65_Cyt -> c91_Cyt; V_Cyt * (k5 * (c9_Cyt/V_Cyt) * (c65_Cyt/V_Cyt) - kd5 * (c91_Cyt/V_Cyt))
+r168 : c9_Cyt + c21_Cyt -> c90_Cyt; V_Cyt * (k5 * (c9_Cyt/V_Cyt) * (c21_Cyt/V_Cyt) - kd5 * (c90_Cyt/V_Cyt))
+r169 : c9_Cyt + c20_Cyt -> c89_Cyt; V_Cyt * (k5 * (c9_Cyt/V_Cyt) * (c20_Cyt/V_Cyt) - kd5 * (c89_Cyt/V_Cyt))
+r170 : c9_Cyt + c18_Cyt -> c7_Cyt; V_Cyt * (k5 * (c9_Cyt/V_Cyt) * (c18_Cyt/V_Cyt) - kd5 * (c7_Cyt/V_Cyt))
+r171 : c9_Cyt + c19_Cyt -> c88_Cyt; V_Cyt * (k5 * (c9_Cyt/V_Cyt) * (c19_Cyt/V_Cyt) - kd5 * (c88_Cyt/V_Cyt))
+r172 : c27_Cyt -> c20_Cyt; V_Cyt * (k6 * (c27_Cyt/V_Cyt) - Step5 * (c20_Cyt/V_Cyt))
+r173 : c2_Cyt -> c6_Cyt; V_Cyt * (k6 * (c2_Cyt/V_Cyt) - Step5 * (c6_Cyt/V_Cyt))
+r174 : c5_Cyt -> c8_Cyt; V_Cyt * (k6 * (c5_Cyt/V_Cyt) - Step5 * (c8_Cyt/V_Cyt))
+r175 : c15_Cyt -> c17_Cyt; V_Cyt * (k6 * (c15_Cyt/V_Cyt) - Step5 * (c17_Cyt/V_Cyt))
+r176 : c32_Cyt -> c63_Cyt; V_Cyt * (k6 * (c32_Cyt/V_Cyt) - Step5 * (c63_Cyt/V_Cyt))
+r177 : c33_Cyt -> c64_Cyt; V_Cyt * (k6 * (c33_Cyt/V_Cyt) - Step5 * (c64_Cyt/V_Cyt))
+r178 : c25_Cyt -> c19_Cyt; V_Cyt * (k6 * (c25_Cyt/V_Cyt) - Step5 * (c19_Cyt/V_Cyt))
+r179 : c29_Cyt -> c21_Cyt; V_Cyt * (k6 * (c29_Cyt/V_Cyt) - Step5 * (c21_Cyt/V_Cyt))
+r180 : c34_Cyt -> c65_Cyt; V_Cyt * (k6 * (c34_Cyt/V_Cyt) - Step5 * (c65_Cyt/V_Cyt))
+r181 : c35_Cyt -> c66_Cyt; V_Cyt * (k6 * (c35_Cyt/V_Cyt) - Step5 * (c66_Cyt/V_Cyt))
+r182 : c36_Cyt -> c67_Cyt; V_Cyt * (k6 * (c36_Cyt/V_Cyt) - Step5 * (c67_Cyt/V_Cyt))
+r183 : c37_Cyt -> c68_Cyt; V_Cyt * (k6 * (c37_Cyt/V_Cyt) - Step5 * (c68_Cyt/V_Cyt))
+r184 : c23_Cyt -> c18_Cyt; V_Cyt * (k6 * (c23_Cyt/V_Cyt) - Step5 * (c18_Cyt/V_Cyt))
+r185 : c348_Cyt -> c350_Cyt; V_Cyt * (k6 * (c348_Cyt/V_Cyt) - Step5 * (c350_Cyt/V_Cyt))
+r186 : c524_Cyt -> c530_Cyt; V_Cyt * (k6 * (c524_Cyt/V_Cyt) - Step5 * (c530_Cyt/V_Cyt))
+r187 : c140_Cyt -> c154_Cyt; V_Cyt * (k6b * (c140_Cyt/V_Cyt) - kd6b * (c154_Cyt/V_Cyt))
+r188 : c141_Cyt -> c155_Cyt; V_Cyt * (k6b * (c141_Cyt/V_Cyt) - kd6b * (c155_Cyt/V_Cyt))
+r189 : c143_Cyt -> c156_Cyt; V_Cyt * (k6b * (c143_Cyt/V_Cyt) - kd6b * (c156_Cyt/V_Cyt))
+r190 : c347_Cyt -> c349_Cyt; V_Cyt * (k6b * (c347_Cyt/V_Cyt) - kd6b * (c349_Cyt/V_Cyt))
+r191 : c351_Cyt -> c353_Cyt; V_Cyt * (k6b * (c351_Cyt/V_Cyt) - kd6b * (c353_Cyt/V_Cyt))
+r192 : c502_Cyt -> c508_Cyt; V_Cyt * (k6b * (c502_Cyt/V_Cyt) - kd6b * (c508_Cyt/V_Cyt))
+r193 : c503_Cyt -> c512_Cyt; V_Cyt * (k6b * (c503_Cyt/V_Cyt) - kd6b * (c512_Cyt/V_Cyt))
+r194 : c354_Cyt -> c356_Cyt; V_Cyt * (k6b * (c354_Cyt/V_Cyt) - kd6b * (c356_Cyt/V_Cyt))
+r195 : c148_Cyt -> c162_Cyt; V_Cyt * (k7 * (c148_Cyt/V_Cyt) - kd7 * (c162_Cyt/V_Cyt))
+r196 : c149_Cyt -> c163_Cyt; V_Cyt * (k7 * (c149_Cyt/V_Cyt) - kd7 * (c163_Cyt/V_Cyt))
+r197 : c150_Cyt -> c164_Cyt; V_Cyt * (k7 * (c150_Cyt/V_Cyt) - kd7 * (c164_Cyt/V_Cyt))
+r198 : c289_Cyt -> c290_Cyt; V_Cyt * (k7 * (c289_Cyt/V_Cyt) - kd7 * (c290_Cyt/V_Cyt))
+r199 : c335_Cyt -> c337_Cyt; V_Cyt * (k7 * (c335_Cyt/V_Cyt) - kd7 * (c337_Cyt/V_Cyt))
+r200 : c336_Cyt -> c338_Cyt; V_Cyt * (k7 * (c336_Cyt/V_Cyt) - kd7 * (c338_Cyt/V_Cyt))
+r201 : c291_Cyt -> c293_Cyt; V_Cyt * (k7 * (c291_Cyt/V_Cyt) - kd7 * (c293_Cyt/V_Cyt))
+r202 : c294_Cyt -> c296_Cyt; V_Cyt * (k7 * (c294_Cyt/V_Cyt) - kd7 * (c296_Cyt/V_Cyt))
+r203 : c297_Cyt -> c299_Cyt; V_Cyt * (k7 * (c297_Cyt/V_Cyt) - kd7 * (c299_Cyt/V_Cyt))
+r204 : c162_Cyt + c14_Cyt -> c165_Cyt; V_Cyt * (k8b * (c162_Cyt/V_Cyt) * (c14_Cyt/V_Cyt) - kd8b * (c165_Cyt/V_Cyt))
+r205 : c163_Cyt + c14_Cyt -> c166_Cyt; V_Cyt * (k8b * (c163_Cyt/V_Cyt) * (c14_Cyt/V_Cyt) - kd8b * (c166_Cyt/V_Cyt))
+r206 : c164_Cyt + c14_Cyt -> c167_Cyt; V_Cyt * (k8b * (c164_Cyt/V_Cyt) * (c14_Cyt/V_Cyt) - kd8b * (c167_Cyt/V_Cyt))
+r207 : c149_Cyt + c14_Cyt -> c152_Cyt; V_Cyt * (k8b * (c149_Cyt/V_Cyt) * (c14_Cyt/V_Cyt) - kd8b * (c152_Cyt/V_Cyt))
+r208 : c150_Cyt + c14_Cyt -> c153_Cyt; V_Cyt * (k8b * (c150_Cyt/V_Cyt) * (c14_Cyt/V_Cyt) - kd8b * (c153_Cyt/V_Cyt))
+r209 : c8_Cyt + c14_Cyt -> c17_Cyt; V_Cyt * (k8 * (c8_Cyt/V_Cyt) * (c14_Cyt/V_Cyt) - kd8 * (c17_Cyt/V_Cyt))
+r210 : c5_Cyt + c14_Cyt -> c15_Cyt; V_Cyt * (k8 * (c5_Cyt/V_Cyt) * (c14_Cyt/V_Cyt) - kd8 * (c15_Cyt/V_Cyt))
+r211 : c148_Cyt + c14_Cyt -> c151_Cyt; V_Cyt * (k8 * (c148_Cyt/V_Cyt) * (c14_Cyt/V_Cyt) - kd8 * (c151_Cyt/V_Cyt))
+r212 : c335_Cyt + c14_Cyt -> c341_Cyt; V_Cyt * (k8 * (c335_Cyt/V_Cyt) * (c14_Cyt/V_Cyt) - kd8 * (c341_Cyt/V_Cyt))
+r213 : c336_Cyt + c14_Cyt -> c344_Cyt; V_Cyt * (k8 * (c336_Cyt/V_Cyt) * (c14_Cyt/V_Cyt) - kd8 * (c344_Cyt/V_Cyt))
+r214 : c337_Cyt + c14_Cyt -> c343_Cyt; V_Cyt * (k8 * (c337_Cyt/V_Cyt) * (c14_Cyt/V_Cyt) - kd8 * (c343_Cyt/V_Cyt))
+r215 : c338_Cyt + c14_Cyt -> c346_Cyt; V_Cyt * (k8 * (c338_Cyt/V_Cyt) * (c14_Cyt/V_Cyt) - kd8 * (c346_Cyt/V_Cyt))
+r216 : c290_Cyt + c14_Cyt -> c293_Cyt; V_Cyt * (k8 * (c290_Cyt/V_Cyt) * (c14_Cyt/V_Cyt) - kd8 * (c293_Cyt/V_Cyt))
+r217 : c289_Cyt + c14_Cyt -> c291_Cyt; V_Cyt * (k8 * (c289_Cyt/V_Cyt) * (c14_Cyt/V_Cyt) - kd8 * (c291_Cyt/V_Cyt))
+r218 : c6_Cyt + c16_Cyt -> c10_Cyt; V_Cyt * (k10b * (c6_Cyt/V_Cyt) * (c16_Cyt/V_Cyt) - kd10 * (c10_Cyt/V_Cyt))
+r219 : c16_Cyt + c530_Cyt -> c10_Cyt; V_Cyt * (k10b * (c16_Cyt/V_Cyt) * (c530_Cyt/V_Cyt) - kd10 * (c10_Cyt/V_Cyt))
+r220 : c9_Cyt -> c12_Cyt; V_Cyt * (k15 * (c9_Cyt/V_Cyt) - kd15 * (c12_Cyt/V_Cyt))
+r221 : c15_Cyt + c22_Cyt -> c23_Cyt; V_Cyt * (k16 * (c15_Cyt/V_Cyt) * (c22_Cyt/V_Cyt) - kd63 * (c23_Cyt/V_Cyt))
+r222 : c17_Cyt + c22_Cyt -> c18_Cyt; V_Cyt * (k16 * (c17_Cyt/V_Cyt) * (c22_Cyt/V_Cyt) - kd63 * (c18_Cyt/V_Cyt))
+r223 : c291_Cyt + c22_Cyt -> c312_Cyt; V_Cyt * (k16 * (c291_Cyt/V_Cyt) * (c22_Cyt/V_Cyt) - kd63 * (c312_Cyt/V_Cyt))
+r224 : c293_Cyt + c22_Cyt -> c314_Cyt; V_Cyt * (k16 * (c293_Cyt/V_Cyt) * (c22_Cyt/V_Cyt) - kd63 * (c314_Cyt/V_Cyt))
+r225 : c341_Cyt + c22_Cyt -> c381_Cyt; V_Cyt * (k16 * (c341_Cyt/V_Cyt) * (c22_Cyt/V_Cyt) - kd63 * (c381_Cyt/V_Cyt))
+r226 : c346_Cyt + c22_Cyt -> c386_Cyt; V_Cyt * (k16 * (c346_Cyt/V_Cyt) * (c22_Cyt/V_Cyt) - kd63 * (c386_Cyt/V_Cyt))
+r227 : c22_Cyt + c40_Cyt -> c39_Cyt; V_Cyt * (k16 * (c22_Cyt/V_Cyt) * (c40_Cyt/V_Cyt) - kd24 * (c39_Cyt/V_Cyt))
+r228 : c33_Cyt + c22_Cyt -> c34_Cyt; V_Cyt * (k16 * (c33_Cyt/V_Cyt) * (c22_Cyt/V_Cyt) - kd24 * (c34_Cyt/V_Cyt))
+r229 : c64_Cyt + c22_Cyt -> c65_Cyt; V_Cyt * (k16 * (c64_Cyt/V_Cyt) * (c22_Cyt/V_Cyt) - kd24 * (c65_Cyt/V_Cyt))
+r230 : c151_Cyt + c22_Cyt -> c225_Cyt; V_Cyt * (k16 * (c151_Cyt/V_Cyt) * (c22_Cyt/V_Cyt) - kd24 * (c225_Cyt/V_Cyt))
+r231 : c152_Cyt + c22_Cyt -> c226_Cyt; V_Cyt * (k16 * (c152_Cyt/V_Cyt) * (c22_Cyt/V_Cyt) - kd24 * (c226_Cyt/V_Cyt))
+r232 : c153_Cyt + c22_Cyt -> c227_Cyt; V_Cyt * (k16 * (c153_Cyt/V_Cyt) * (c22_Cyt/V_Cyt) - kd24 * (c227_Cyt/V_Cyt))
+r233 : c165_Cyt + c22_Cyt -> c228_Cyt; V_Cyt * (k16 * (c165_Cyt/V_Cyt) * (c22_Cyt/V_Cyt) - kd24 * (c228_Cyt/V_Cyt))
+r234 : c166_Cyt + c22_Cyt -> c229_Cyt; V_Cyt * (k16 * (c166_Cyt/V_Cyt) * (c22_Cyt/V_Cyt) - kd24 * (c229_Cyt/V_Cyt))
+r235 : c167_Cyt + c22_Cyt -> c230_Cyt; V_Cyt * (k16 * (c167_Cyt/V_Cyt) * (c22_Cyt/V_Cyt) - kd24 * (c230_Cyt/V_Cyt))
+r236 : c22_Cyt + c180_Cyt -> c189_Cyt; V_Cyt * (k16 * (c22_Cyt/V_Cyt) * (c180_Cyt/V_Cyt) - kd24 * (c189_Cyt/V_Cyt))
+r237 : c22_Cyt + c181_Cyt -> c190_Cyt; V_Cyt * (k16 * (c22_Cyt/V_Cyt) * (c181_Cyt/V_Cyt) - kd24 * (c190_Cyt/V_Cyt))
+r238 : c22_Cyt + c182_Cyt -> c191_Cyt; V_Cyt * (k16 * (c22_Cyt/V_Cyt) * (c182_Cyt/V_Cyt) - kd24 * (c191_Cyt/V_Cyt))
+r239 : c22_Cyt + c183_Cyt -> c192_Cyt; V_Cyt * (k16 * (c22_Cyt/V_Cyt) * (c183_Cyt/V_Cyt) - kd24 * (c192_Cyt/V_Cyt))
+r240 : c22_Cyt + c184_Cyt -> c193_Cyt; V_Cyt * (k16 * (c22_Cyt/V_Cyt) * (c184_Cyt/V_Cyt) - kd24 * (c193_Cyt/V_Cyt))
+r241 : c22_Cyt + c185_Cyt -> c194_Cyt; V_Cyt * (k16 * (c22_Cyt/V_Cyt) * (c185_Cyt/V_Cyt) - kd24 * (c194_Cyt/V_Cyt))
+r242 : c297_Cyt + c22_Cyt -> c300_Cyt; V_Cyt * (k16 * (c297_Cyt/V_Cyt) * (c22_Cyt/V_Cyt) - kd24 * (c300_Cyt/V_Cyt))
+r243 : c299_Cyt + c22_Cyt -> c302_Cyt; V_Cyt * (k16 * (c299_Cyt/V_Cyt) * (c22_Cyt/V_Cyt) - kd24 * (c302_Cyt/V_Cyt))
+r244 : c351_Cyt + c22_Cyt -> c357_Cyt; V_Cyt * (k16 * (c351_Cyt/V_Cyt) * (c22_Cyt/V_Cyt) - kd24 * (c357_Cyt/V_Cyt))
+r245 : c353_Cyt + c22_Cyt -> c359_Cyt; V_Cyt * (k16 * (c353_Cyt/V_Cyt) * (c22_Cyt/V_Cyt) - kd24 * (c359_Cyt/V_Cyt))
+r246 : c354_Cyt + c22_Cyt -> c360_Cyt; V_Cyt * (k16 * (c354_Cyt/V_Cyt) * (c22_Cyt/V_Cyt) - kd24 * (c360_Cyt/V_Cyt))
+r247 : c356_Cyt + c22_Cyt -> c362_Cyt; V_Cyt * (k16 * (c356_Cyt/V_Cyt) * (c22_Cyt/V_Cyt) - kd24 * (c362_Cyt/V_Cyt))
+r248 : c343_Cyt + c22_Cyt -> c383_Cyt; V_Cyt * (k16 * (c343_Cyt/V_Cyt) * (c22_Cyt/V_Cyt) - kd24 * (c383_Cyt/V_Cyt))
+r249 : c344_Cyt + c22_Cyt -> c384_Cyt; V_Cyt * (k16 * (c344_Cyt/V_Cyt) * (c22_Cyt/V_Cyt) - kd24 * (c384_Cyt/V_Cyt))
+r250 : c381_Cyt + c24_Cyt -> c387_Cyt; V_Cyt * (k17 * (c381_Cyt/V_Cyt) * (c24_Cyt/V_Cyt) - kd17 * (c387_Cyt/V_Cyt))
+r251 : c383_Cyt + c24_Cyt -> c389_Cyt; V_Cyt * (k17 * (c383_Cyt/V_Cyt) * (c24_Cyt/V_Cyt) - kd17 * (c389_Cyt/V_Cyt))
+r252 : c384_Cyt + c24_Cyt -> c390_Cyt; V_Cyt * (k17 * (c384_Cyt/V_Cyt) * (c24_Cyt/V_Cyt) - kd17 * (c390_Cyt/V_Cyt))
+r253 : c386_Cyt + c24_Cyt -> c392_Cyt; V_Cyt * (k17 * (c386_Cyt/V_Cyt) * (c24_Cyt/V_Cyt) - kd17 * (c392_Cyt/V_Cyt))
+r254 : c312_Cyt + c24_Cyt -> c315_Cyt; V_Cyt * (k17 * (c312_Cyt/V_Cyt) * (c24_Cyt/V_Cyt) - kd17 * (c315_Cyt/V_Cyt))
+r255 : c314_Cyt + c24_Cyt -> c317_Cyt; V_Cyt * (k17 * (c314_Cyt/V_Cyt) * (c24_Cyt/V_Cyt) - kd17 * (c317_Cyt/V_Cyt))
+r256 : c18_Cyt + c24_Cyt -> c19_Cyt; V_Cyt * (k17 * (c18_Cyt/V_Cyt) * (c24_Cyt/V_Cyt) - kd17 * (c19_Cyt/V_Cyt))
+r257 : c23_Cyt + c24_Cyt -> c25_Cyt; V_Cyt * (k17 * (c23_Cyt/V_Cyt) * (c24_Cyt/V_Cyt) - kd17 * (c25_Cyt/V_Cyt))
+r258 : c225_Cyt + c24_Cyt -> c234_Cyt; V_Cyt * (k17 * (c225_Cyt/V_Cyt) * (c24_Cyt/V_Cyt) - kd17 * (c234_Cyt/V_Cyt))
+r259 : c226_Cyt + c24_Cyt -> c235_Cyt; V_Cyt * (k17 * (c226_Cyt/V_Cyt) * (c24_Cyt/V_Cyt) - kd17 * (c235_Cyt/V_Cyt))
+r260 : c227_Cyt + c24_Cyt -> c236_Cyt; V_Cyt * (k17 * (c227_Cyt/V_Cyt) * (c24_Cyt/V_Cyt) - kd17 * (c236_Cyt/V_Cyt))
+r261 : c228_Cyt + c24_Cyt -> c237_Cyt; V_Cyt * (k17 * (c228_Cyt/V_Cyt) * (c24_Cyt/V_Cyt) - kd17 * (c237_Cyt/V_Cyt))
+r262 : c229_Cyt + c24_Cyt -> c238_Cyt; V_Cyt * (k17 * (c229_Cyt/V_Cyt) * (c24_Cyt/V_Cyt) - kd17 * (c238_Cyt/V_Cyt))
+r263 : c230_Cyt + c24_Cyt -> c239_Cyt; V_Cyt * (k17 * (c230_Cyt/V_Cyt) * (c24_Cyt/V_Cyt) - kd17 * (c239_Cyt/V_Cyt))
+r264 : c25_Cyt + c26_Cyt -> c27_Cyt; V_Cyt * (k18 * (c25_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd18 * (c27_Cyt/V_Cyt))
+r265 : c35_Cyt + c26_Cyt -> c36_Cyt; V_Cyt * (k18 * (c35_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd18 * (c36_Cyt/V_Cyt))
+r266 : c19_Cyt + c26_Cyt -> c20_Cyt; V_Cyt * (k18 * (c19_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd18 * (c20_Cyt/V_Cyt))
+r267 : c66_Cyt + c26_Cyt -> c67_Cyt; V_Cyt * (k18 * (c66_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd18 * (c67_Cyt/V_Cyt))
+r268 : c198_Cyt + c26_Cyt -> c207_Cyt; V_Cyt * (k18 * (c198_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd18 * (c207_Cyt/V_Cyt))
+r269 : c199_Cyt + c26_Cyt -> c208_Cyt; V_Cyt * (k18 * (c199_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd18 * (c208_Cyt/V_Cyt))
+r270 : c200_Cyt + c26_Cyt -> c209_Cyt; V_Cyt * (k18 * (c200_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd18 * (c209_Cyt/V_Cyt))
+r271 : c201_Cyt + c26_Cyt -> c210_Cyt; V_Cyt * (k18 * (c201_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd18 * (c210_Cyt/V_Cyt))
+r272 : c202_Cyt + c26_Cyt -> c211_Cyt; V_Cyt * (k18 * (c202_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd18 * (c211_Cyt/V_Cyt))
+r273 : c203_Cyt + c26_Cyt -> c212_Cyt; V_Cyt * (k18 * (c203_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd18 * (c212_Cyt/V_Cyt))
+r274 : c234_Cyt + c26_Cyt -> c243_Cyt; V_Cyt * (k18 * (c234_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd18 * (c243_Cyt/V_Cyt))
+r275 : c235_Cyt + c26_Cyt -> c244_Cyt; V_Cyt * (k18 * (c235_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd18 * (c244_Cyt/V_Cyt))
+r276 : c236_Cyt + c26_Cyt -> c245_Cyt; V_Cyt * (k18 * (c236_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd18 * (c245_Cyt/V_Cyt))
+r277 : c237_Cyt + c26_Cyt -> c246_Cyt; V_Cyt * (k18 * (c237_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd18 * (c246_Cyt/V_Cyt))
+r278 : c238_Cyt + c26_Cyt -> c247_Cyt; V_Cyt * (k18 * (c238_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd18 * (c247_Cyt/V_Cyt))
+r279 : c239_Cyt + c26_Cyt -> c248_Cyt; V_Cyt * (k18 * (c239_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd18 * (c248_Cyt/V_Cyt))
+r280 : c303_Cyt + c26_Cyt -> c306_Cyt; V_Cyt * (k18 * (c303_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd18 * (c306_Cyt/V_Cyt))
+r281 : c305_Cyt + c26_Cyt -> c308_Cyt; V_Cyt * (k18 * (c305_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd18 * (c308_Cyt/V_Cyt))
+r282 : c315_Cyt + c26_Cyt -> c318_Cyt; V_Cyt * (k18 * (c315_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd18 * (c318_Cyt/V_Cyt))
+r283 : c317_Cyt + c26_Cyt -> c320_Cyt; V_Cyt * (k18 * (c317_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd18 * (c320_Cyt/V_Cyt))
+r284 : c366_Cyt + c26_Cyt -> c372_Cyt; V_Cyt * (k18 * (c366_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd18 * (c372_Cyt/V_Cyt))
+r285 : c368_Cyt + c26_Cyt -> c374_Cyt; V_Cyt * (k18 * (c368_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd18 * (c374_Cyt/V_Cyt))
+r286 : c363_Cyt + c26_Cyt -> c369_Cyt; V_Cyt * (k18 * (c363_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd18 * (c369_Cyt/V_Cyt))
+r287 : c365_Cyt + c26_Cyt -> c371_Cyt; V_Cyt * (k18 * (c365_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd18 * (c371_Cyt/V_Cyt))
+r288 : c390_Cyt + c26_Cyt -> c396_Cyt; V_Cyt * (k18 * (c390_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd18 * (c396_Cyt/V_Cyt))
+r289 : c392_Cyt + c26_Cyt -> c398_Cyt; V_Cyt * (k18 * (c392_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd18 * (c398_Cyt/V_Cyt))
+r290 : c387_Cyt + c26_Cyt -> c393_Cyt; V_Cyt * (k18 * (c387_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd18 * (c393_Cyt/V_Cyt))
+r291 : c389_Cyt + c26_Cyt -> c395_Cyt; V_Cyt * (k18 * (c389_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd18 * (c395_Cyt/V_Cyt))
+r292 : c387_Cyt + c28_Cyt -> c393_Cyt; V_Cyt * (k19 * (c387_Cyt/V_Cyt) * (c28_Cyt/V_Cyt) - kd19 * (c393_Cyt/V_Cyt))
+r293 : c389_Cyt + c69_Cyt -> c395_Cyt; V_Cyt * (k19 * (c389_Cyt/V_Cyt) * (c69_Cyt/V_Cyt) - kd19 * (c395_Cyt/V_Cyt))
+r294 : c390_Cyt + c28_Cyt -> c396_Cyt; V_Cyt * (k19 * (c390_Cyt/V_Cyt) * (c28_Cyt/V_Cyt) - kd19 * (c396_Cyt/V_Cyt))
+r295 : c392_Cyt + c69_Cyt -> c398_Cyt; V_Cyt * (k19 * (c392_Cyt/V_Cyt) * (c69_Cyt/V_Cyt) - kd19 * (c398_Cyt/V_Cyt))
+r296 : c315_Cyt + c28_Cyt -> c318_Cyt; V_Cyt * (k19 * (c315_Cyt/V_Cyt) * (c28_Cyt/V_Cyt) - kd19 * (c318_Cyt/V_Cyt))
+r297 : c317_Cyt + c69_Cyt -> c320_Cyt; V_Cyt * (k19 * (c317_Cyt/V_Cyt) * (c69_Cyt/V_Cyt) - kd19 * (c320_Cyt/V_Cyt))
+r298 : c303_Cyt + c28_Cyt -> c306_Cyt; V_Cyt * (k19 * (c303_Cyt/V_Cyt) * (c28_Cyt/V_Cyt) - kd19 * (c306_Cyt/V_Cyt))
+r299 : c305_Cyt + c69_Cyt -> c308_Cyt; V_Cyt * (k19 * (c305_Cyt/V_Cyt) * (c69_Cyt/V_Cyt) - kd19 * (c308_Cyt/V_Cyt))
+r300 : c66_Cyt + c69_Cyt -> c67_Cyt; V_Cyt * (k19 * (c66_Cyt/V_Cyt) * (c69_Cyt/V_Cyt) - kd19 * (c67_Cyt/V_Cyt))
+r301 : c19_Cyt + c69_Cyt -> c20_Cyt; V_Cyt * (k19 * (c19_Cyt/V_Cyt) * (c69_Cyt/V_Cyt) - kd19 * (c20_Cyt/V_Cyt))
+r302 : c35_Cyt + c28_Cyt -> c36_Cyt; V_Cyt * (k19 * (c35_Cyt/V_Cyt) * (c28_Cyt/V_Cyt) - kd19 * (c36_Cyt/V_Cyt))
+r303 : c25_Cyt + c28_Cyt -> c27_Cyt; V_Cyt * (k19 * (c25_Cyt/V_Cyt) * (c28_Cyt/V_Cyt) - kd19 * (c27_Cyt/V_Cyt))
+r304 : c198_Cyt + c28_Cyt -> c207_Cyt; V_Cyt * (k19 * (c198_Cyt/V_Cyt) * (c28_Cyt/V_Cyt) - kd19 * (c207_Cyt/V_Cyt))
+r305 : c199_Cyt + c28_Cyt -> c208_Cyt; V_Cyt * (k19 * (c199_Cyt/V_Cyt) * (c28_Cyt/V_Cyt) - kd19 * (c208_Cyt/V_Cyt))
+r306 : c200_Cyt + c28_Cyt -> c209_Cyt; V_Cyt * (k19 * (c200_Cyt/V_Cyt) * (c28_Cyt/V_Cyt) - kd19 * (c209_Cyt/V_Cyt))
+r307 : c201_Cyt + c69_Cyt -> c210_Cyt; V_Cyt * (k19 * (c201_Cyt/V_Cyt) * (c69_Cyt/V_Cyt) - kd19 * (c210_Cyt/V_Cyt))
+r308 : c202_Cyt + c69_Cyt -> c211_Cyt; V_Cyt * (k19 * (c202_Cyt/V_Cyt) * (c69_Cyt/V_Cyt) - kd19 * (c211_Cyt/V_Cyt))
+r309 : c203_Cyt + c69_Cyt -> c212_Cyt; V_Cyt * (k19 * (c203_Cyt/V_Cyt) * (c69_Cyt/V_Cyt) - kd19 * (c212_Cyt/V_Cyt))
+r310 : c234_Cyt + c28_Cyt -> c243_Cyt; V_Cyt * (k19 * (c234_Cyt/V_Cyt) * (c28_Cyt/V_Cyt) - kd19 * (c243_Cyt/V_Cyt))
+r311 : c235_Cyt + c28_Cyt -> c244_Cyt; V_Cyt * (k19 * (c235_Cyt/V_Cyt) * (c28_Cyt/V_Cyt) - kd19 * (c244_Cyt/V_Cyt))
+r312 : c236_Cyt + c28_Cyt -> c245_Cyt; V_Cyt * (k19 * (c236_Cyt/V_Cyt) * (c28_Cyt/V_Cyt) - kd19 * (c245_Cyt/V_Cyt))
+r313 : c237_Cyt + c69_Cyt -> c246_Cyt; V_Cyt * (k19 * (c237_Cyt/V_Cyt) * (c69_Cyt/V_Cyt) - kd19 * (c246_Cyt/V_Cyt))
+r314 : c238_Cyt + c69_Cyt -> c247_Cyt; V_Cyt * (k19 * (c238_Cyt/V_Cyt) * (c69_Cyt/V_Cyt) - kd19 * (c247_Cyt/V_Cyt))
+r315 : c239_Cyt + c69_Cyt -> c248_Cyt; V_Cyt * (k19 * (c239_Cyt/V_Cyt) * (c69_Cyt/V_Cyt) - kd19 * (c248_Cyt/V_Cyt))
+r316 : c363_Cyt + c28_Cyt -> c369_Cyt; V_Cyt * (k19 * (c363_Cyt/V_Cyt) * (c28_Cyt/V_Cyt) - kd19 * (c369_Cyt/V_Cyt))
+r317 : c365_Cyt + c69_Cyt -> c371_Cyt; V_Cyt * (k19 * (c365_Cyt/V_Cyt) * (c69_Cyt/V_Cyt) - kd19 * (c371_Cyt/V_Cyt))
+r318 : c366_Cyt + c28_Cyt -> c372_Cyt; V_Cyt * (k19 * (c366_Cyt/V_Cyt) * (c28_Cyt/V_Cyt) - kd19 * (c372_Cyt/V_Cyt))
+r319 : c368_Cyt + c69_Cyt -> c374_Cyt; V_Cyt * (k19 * (c368_Cyt/V_Cyt) * (c69_Cyt/V_Cyt) - kd19 * (c374_Cyt/V_Cyt))
+r320 : c366_Cyt + c43_Cyt -> c378_Cyt; V_Cyt * (k20 * (c366_Cyt/V_Cyt) * (c43_Cyt/V_Cyt) - kd20 * (c378_Cyt/V_Cyt))
+r321 : c368_Cyt + c71_Cyt -> c380_Cyt; V_Cyt * (k20 * (c368_Cyt/V_Cyt) * (c71_Cyt/V_Cyt) - kd20 * (c380_Cyt/V_Cyt))
+r322 : c363_Cyt + c43_Cyt -> c375_Cyt; V_Cyt * (k20 * (c363_Cyt/V_Cyt) * (c43_Cyt/V_Cyt) - kd20 * (c375_Cyt/V_Cyt))
+r323 : c365_Cyt + c71_Cyt -> c377_Cyt; V_Cyt * (k20 * (c365_Cyt/V_Cyt) * (c71_Cyt/V_Cyt) - kd20 * (c377_Cyt/V_Cyt))
+r324 : c234_Cyt + c43_Cyt -> c252_Cyt; V_Cyt * (k20 * (c234_Cyt/V_Cyt) * (c43_Cyt/V_Cyt) - kd20 * (c252_Cyt/V_Cyt))
+r325 : c235_Cyt + c43_Cyt -> c253_Cyt; V_Cyt * (k20 * (c235_Cyt/V_Cyt) * (c43_Cyt/V_Cyt) - kd20 * (c253_Cyt/V_Cyt))
+r326 : c236_Cyt + c43_Cyt -> c254_Cyt; V_Cyt * (k20 * (c236_Cyt/V_Cyt) * (c43_Cyt/V_Cyt) - kd20 * (c254_Cyt/V_Cyt))
+r327 : c237_Cyt + c71_Cyt -> c255_Cyt; V_Cyt * (k20 * (c237_Cyt/V_Cyt) * (c71_Cyt/V_Cyt) - kd20 * (c255_Cyt/V_Cyt))
+r328 : c238_Cyt + c71_Cyt -> c256_Cyt; V_Cyt * (k20 * (c238_Cyt/V_Cyt) * (c71_Cyt/V_Cyt) - kd20 * (c256_Cyt/V_Cyt))
+r329 : c239_Cyt + c71_Cyt -> c257_Cyt; V_Cyt * (k20 * (c239_Cyt/V_Cyt) * (c71_Cyt/V_Cyt) - kd20 * (c257_Cyt/V_Cyt))
+r330 : c25_Cyt + c43_Cyt -> c29_Cyt; V_Cyt * (k20 * (c25_Cyt/V_Cyt) * (c43_Cyt/V_Cyt) - kd20 * (c29_Cyt/V_Cyt))
+r331 : c35_Cyt + c43_Cyt -> c37_Cyt; V_Cyt * (k20 * (c35_Cyt/V_Cyt) * (c43_Cyt/V_Cyt) - kd20 * (c37_Cyt/V_Cyt))
+r332 : c19_Cyt + c71_Cyt -> c21_Cyt; V_Cyt * (k20 * (c19_Cyt/V_Cyt) * (c71_Cyt/V_Cyt) - kd20 * (c21_Cyt/V_Cyt))
+r333 : c66_Cyt + c71_Cyt -> c68_Cyt; V_Cyt * (k20 * (c66_Cyt/V_Cyt) * (c71_Cyt/V_Cyt) - kd20 * (c68_Cyt/V_Cyt))
+r334 : c198_Cyt + c43_Cyt -> c216_Cyt; V_Cyt * (k20 * (c198_Cyt/V_Cyt) * (c43_Cyt/V_Cyt) - kd20 * (c216_Cyt/V_Cyt))
+r335 : c199_Cyt + c43_Cyt -> c217_Cyt; V_Cyt * (k20 * (c199_Cyt/V_Cyt) * (c43_Cyt/V_Cyt) - kd20 * (c217_Cyt/V_Cyt))
+r336 : c200_Cyt + c43_Cyt -> c218_Cyt; V_Cyt * (k20 * (c200_Cyt/V_Cyt) * (c43_Cyt/V_Cyt) - kd20 * (c218_Cyt/V_Cyt))
+r337 : c201_Cyt + c71_Cyt -> c219_Cyt; V_Cyt * (k20 * (c201_Cyt/V_Cyt) * (c71_Cyt/V_Cyt) - kd20 * (c219_Cyt/V_Cyt))
+r338 : c202_Cyt + c71_Cyt -> c220_Cyt; V_Cyt * (k20 * (c202_Cyt/V_Cyt) * (c71_Cyt/V_Cyt) - kd20 * (c220_Cyt/V_Cyt))
+r339 : c203_Cyt + c71_Cyt -> c221_Cyt; V_Cyt * (k20 * (c203_Cyt/V_Cyt) * (c71_Cyt/V_Cyt) - kd20 * (c221_Cyt/V_Cyt))
+r340 : c303_Cyt + c43_Cyt -> c309_Cyt; V_Cyt * (k20 * (c303_Cyt/V_Cyt) * (c43_Cyt/V_Cyt) - kd20 * (c309_Cyt/V_Cyt))
+r341 : c305_Cyt + c71_Cyt -> c311_Cyt; V_Cyt * (k20 * (c305_Cyt/V_Cyt) * (c71_Cyt/V_Cyt) - kd20 * (c311_Cyt/V_Cyt))
+r342 : c315_Cyt + c43_Cyt -> c321_Cyt; V_Cyt * (k20 * (c315_Cyt/V_Cyt) * (c43_Cyt/V_Cyt) - kd20 * (c321_Cyt/V_Cyt))
+r343 : c317_Cyt + c71_Cyt -> c323_Cyt; V_Cyt * (k20 * (c317_Cyt/V_Cyt) * (c71_Cyt/V_Cyt) - kd20 * (c323_Cyt/V_Cyt))
+r344 : c390_Cyt + c43_Cyt -> c402_Cyt; V_Cyt * (k20 * (c390_Cyt/V_Cyt) * (c43_Cyt/V_Cyt) - kd20 * (c402_Cyt/V_Cyt))
+r345 : c392_Cyt + c71_Cyt -> c404_Cyt; V_Cyt * (k20 * (c392_Cyt/V_Cyt) * (c71_Cyt/V_Cyt) - kd20 * (c404_Cyt/V_Cyt))
+r346 : c387_Cyt + c43_Cyt -> c399_Cyt; V_Cyt * (k20 * (c387_Cyt/V_Cyt) * (c43_Cyt/V_Cyt) - kd20 * (c399_Cyt/V_Cyt))
+r347 : c389_Cyt + c71_Cyt -> c401_Cyt; V_Cyt * (k20 * (c389_Cyt/V_Cyt) * (c71_Cyt/V_Cyt) - kd20 * (c401_Cyt/V_Cyt))
+r348 : c315_Cyt + c26_Cyt -> c321_Cyt; V_Cyt * (k21 * (c315_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd21 * (c321_Cyt/V_Cyt))
+r349 : c317_Cyt + c26_Cyt -> c323_Cyt; V_Cyt * (k21 * (c317_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd21 * (c323_Cyt/V_Cyt))
+r350 : c303_Cyt + c26_Cyt -> c309_Cyt; V_Cyt * (k21 * (c303_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd21 * (c309_Cyt/V_Cyt))
+r351 : c305_Cyt + c26_Cyt -> c311_Cyt; V_Cyt * (k21 * (c305_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd21 * (c311_Cyt/V_Cyt))
+r352 : c66_Cyt + c26_Cyt -> c68_Cyt; V_Cyt * (k21 * (c66_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd21 * (c68_Cyt/V_Cyt))
+r353 : c19_Cyt + c26_Cyt -> c21_Cyt; V_Cyt * (k21 * (c19_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd21 * (c21_Cyt/V_Cyt))
+r354 : c35_Cyt + c26_Cyt -> c37_Cyt; V_Cyt * (k21 * (c35_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd21 * (c37_Cyt/V_Cyt))
+r355 : c25_Cyt + c26_Cyt -> c29_Cyt; V_Cyt * (k21 * (c25_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd21 * (c29_Cyt/V_Cyt))
+r356 : c198_Cyt + c26_Cyt -> c216_Cyt; V_Cyt * (k21 * (c198_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd21 * (c216_Cyt/V_Cyt))
+r357 : c199_Cyt + c26_Cyt -> c217_Cyt; V_Cyt * (k21 * (c199_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd21 * (c217_Cyt/V_Cyt))
+r358 : c200_Cyt + c26_Cyt -> c218_Cyt; V_Cyt * (k21 * (c200_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd21 * (c218_Cyt/V_Cyt))
+r359 : c201_Cyt + c26_Cyt -> c219_Cyt; V_Cyt * (k21 * (c201_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd21 * (c219_Cyt/V_Cyt))
+r360 : c202_Cyt + c26_Cyt -> c220_Cyt; V_Cyt * (k21 * (c202_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd21 * (c220_Cyt/V_Cyt))
+r361 : c203_Cyt + c26_Cyt -> c221_Cyt; V_Cyt * (k21 * (c203_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd21 * (c221_Cyt/V_Cyt))
+r362 : c234_Cyt + c26_Cyt -> c252_Cyt; V_Cyt * (k21 * (c234_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd21 * (c252_Cyt/V_Cyt))
+r363 : c235_Cyt + c26_Cyt -> c253_Cyt; V_Cyt * (k21 * (c235_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd21 * (c253_Cyt/V_Cyt))
+r364 : c236_Cyt + c26_Cyt -> c254_Cyt; V_Cyt * (k21 * (c236_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd21 * (c254_Cyt/V_Cyt))
+r365 : c237_Cyt + c26_Cyt -> c255_Cyt; V_Cyt * (k21 * (c237_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd21 * (c255_Cyt/V_Cyt))
+r366 : c238_Cyt + c26_Cyt -> c256_Cyt; V_Cyt * (k21 * (c238_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd21 * (c256_Cyt/V_Cyt))
+r367 : c239_Cyt + c26_Cyt -> c257_Cyt; V_Cyt * (k21 * (c239_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd21 * (c257_Cyt/V_Cyt))
+r368 : c363_Cyt + c26_Cyt -> c375_Cyt; V_Cyt * (k21 * (c363_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd21 * (c375_Cyt/V_Cyt))
+r369 : c365_Cyt + c26_Cyt -> c377_Cyt; V_Cyt * (k21 * (c365_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd21 * (c377_Cyt/V_Cyt))
+r370 : c366_Cyt + c26_Cyt -> c378_Cyt; V_Cyt * (k21 * (c366_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd21 * (c378_Cyt/V_Cyt))
+r371 : c368_Cyt + c26_Cyt -> c380_Cyt; V_Cyt * (k21 * (c368_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd21 * (c380_Cyt/V_Cyt))
+r372 : c387_Cyt + c26_Cyt -> c399_Cyt; V_Cyt * (k21 * (c387_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd21 * (c399_Cyt/V_Cyt))
+r373 : c389_Cyt + c26_Cyt -> c401_Cyt; V_Cyt * (k21 * (c389_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd21 * (c401_Cyt/V_Cyt))
+r374 : c390_Cyt + c26_Cyt -> c402_Cyt; V_Cyt * (k21 * (c390_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd21 * (c402_Cyt/V_Cyt))
+r375 : c392_Cyt + c26_Cyt -> c404_Cyt; V_Cyt * (k21 * (c392_Cyt/V_Cyt) * (c26_Cyt/V_Cyt) - kd21 * (c404_Cyt/V_Cyt))
+r376 : c15_Cyt + c31_Cyt -> c32_Cyt; V_Cyt * (k22 * (c15_Cyt/V_Cyt) * (c31_Cyt/V_Cyt) - kd22 * (c32_Cyt/V_Cyt))
+r377 : c17_Cyt + c31_Cyt -> c63_Cyt; V_Cyt * (k22 * (c17_Cyt/V_Cyt) * (c31_Cyt/V_Cyt) - kd22 * (c63_Cyt/V_Cyt))
+r378 : c344_Cyt + c31_Cyt -> c348_Cyt; V_Cyt * (k22 * (c344_Cyt/V_Cyt) * (c31_Cyt/V_Cyt) - kd22 * (c348_Cyt/V_Cyt))
+r379 : c346_Cyt + c31_Cyt -> c350_Cyt; V_Cyt * (k22 * (c346_Cyt/V_Cyt) * (c31_Cyt/V_Cyt) - kd22 * (c350_Cyt/V_Cyt))
+r380 : c151_Cyt + c31_Cyt -> c171_Cyt; V_Cyt * (k22 * (c151_Cyt/V_Cyt) * (c31_Cyt/V_Cyt) - kd22b * (c171_Cyt/V_Cyt))
+r381 : c152_Cyt + c31_Cyt -> c172_Cyt; V_Cyt * (k22 * (c152_Cyt/V_Cyt) * (c31_Cyt/V_Cyt) - kd22b * (c172_Cyt/V_Cyt))
+r382 : c153_Cyt + c31_Cyt -> c173_Cyt; V_Cyt * (k22 * (c153_Cyt/V_Cyt) * (c31_Cyt/V_Cyt) - kd22b * (c173_Cyt/V_Cyt))
+r383 : c165_Cyt + c31_Cyt -> c174_Cyt; V_Cyt * (k22 * (c165_Cyt/V_Cyt) * (c31_Cyt/V_Cyt) - kd22b * (c174_Cyt/V_Cyt))
+r384 : c166_Cyt + c31_Cyt -> c175_Cyt; V_Cyt * (k22 * (c166_Cyt/V_Cyt) * (c31_Cyt/V_Cyt) - kd22b * (c175_Cyt/V_Cyt))
+r385 : c167_Cyt + c31_Cyt -> c176_Cyt; V_Cyt * (k22 * (c167_Cyt/V_Cyt) * (c31_Cyt/V_Cyt) - kd22b * (c176_Cyt/V_Cyt))
+r386 : c291_Cyt + c31_Cyt -> c294_Cyt; V_Cyt * (k22 * (c291_Cyt/V_Cyt) * (c31_Cyt/V_Cyt) - kd22b * (c294_Cyt/V_Cyt))
+r387 : c293_Cyt + c31_Cyt -> c296_Cyt; V_Cyt * (k22 * (c293_Cyt/V_Cyt) * (c31_Cyt/V_Cyt) - kd22b * (c296_Cyt/V_Cyt))
+r388 : c341_Cyt + c31_Cyt -> c347_Cyt; V_Cyt * (k22 * (c341_Cyt/V_Cyt) * (c31_Cyt/V_Cyt) - kd22b * (c347_Cyt/V_Cyt))
+r389 : c343_Cyt + c31_Cyt -> c349_Cyt; V_Cyt * (k22 * (c343_Cyt/V_Cyt) * (c31_Cyt/V_Cyt) - kd22b * (c349_Cyt/V_Cyt))
+r390 : c347_Cyt -> c351_Cyt; V_Cyt * (k23 * (c347_Cyt/V_Cyt) - kd23 * (c351_Cyt/V_Cyt))
+r391 : c349_Cyt -> c353_Cyt; V_Cyt * (k23 * (c349_Cyt/V_Cyt) - kd23 * (c353_Cyt/V_Cyt))
+r392 : c348_Cyt -> c354_Cyt; V_Cyt * (k23 * (c348_Cyt/V_Cyt) - kd23 * (c354_Cyt/V_Cyt))
+r393 : c350_Cyt -> c356_Cyt; V_Cyt * (k23 * (c350_Cyt/V_Cyt) - kd23 * (c356_Cyt/V_Cyt))
+r394 : c294_Cyt -> c297_Cyt; V_Cyt * (k23 * (c294_Cyt/V_Cyt) - kd23 * (c297_Cyt/V_Cyt))
+r395 : c296_Cyt -> c299_Cyt; V_Cyt * (k23 * (c296_Cyt/V_Cyt) - kd23 * (c299_Cyt/V_Cyt))
+r396 : c63_Cyt -> c64_Cyt; V_Cyt * (k23 * (c63_Cyt/V_Cyt) - kd23 * (c64_Cyt/V_Cyt))
+r397 : c32_Cyt -> c33_Cyt; V_Cyt * (k23 * (c32_Cyt/V_Cyt) - kd23 * (c33_Cyt/V_Cyt))
+r398 : c171_Cyt -> c180_Cyt; V_Cyt * (k23 * (c171_Cyt/V_Cyt) - kd23 * (c180_Cyt/V_Cyt))
+r399 : c172_Cyt -> c181_Cyt; V_Cyt * (k23 * (c172_Cyt/V_Cyt) - kd23 * (c181_Cyt/V_Cyt))
+r400 : c173_Cyt -> c182_Cyt; V_Cyt * (k23 * (c173_Cyt/V_Cyt) - kd23 * (c182_Cyt/V_Cyt))
+r401 : c174_Cyt -> c183_Cyt; V_Cyt * (k23 * (c174_Cyt/V_Cyt) - kd23 * (c183_Cyt/V_Cyt))
+r402 : c175_Cyt -> c184_Cyt; V_Cyt * (k23 * (c175_Cyt/V_Cyt) - kd23 * (c184_Cyt/V_Cyt))
+r403 : c176_Cyt -> c185_Cyt; V_Cyt * (k23 * (c176_Cyt/V_Cyt) - kd23 * (c185_Cyt/V_Cyt))
+r404 : c34_Cyt + c24_Cyt -> c35_Cyt; V_Cyt * (k25 * (c34_Cyt/V_Cyt) * (c24_Cyt/V_Cyt) - kd25 * (c35_Cyt/V_Cyt))
+r405 : c65_Cyt + c24_Cyt -> c66_Cyt; V_Cyt * (k25 * (c65_Cyt/V_Cyt) * (c24_Cyt/V_Cyt) - kd25 * (c66_Cyt/V_Cyt))
+r406 : c189_Cyt + c24_Cyt -> c198_Cyt; V_Cyt * (k25 * (c189_Cyt/V_Cyt) * (c24_Cyt/V_Cyt) - kd25 * (c198_Cyt/V_Cyt))
+r407 : c190_Cyt + c24_Cyt -> c199_Cyt; V_Cyt * (k25 * (c190_Cyt/V_Cyt) * (c24_Cyt/V_Cyt) - kd25 * (c199_Cyt/V_Cyt))
+r408 : c191_Cyt + c24_Cyt -> c200_Cyt; V_Cyt * (k25 * (c191_Cyt/V_Cyt) * (c24_Cyt/V_Cyt) - kd25 * (c200_Cyt/V_Cyt))
+r409 : c192_Cyt + c24_Cyt -> c201_Cyt; V_Cyt * (k25 * (c192_Cyt/V_Cyt) * (c24_Cyt/V_Cyt) - kd25 * (c201_Cyt/V_Cyt))
+r410 : c193_Cyt + c24_Cyt -> c202_Cyt; V_Cyt * (k25 * (c193_Cyt/V_Cyt) * (c24_Cyt/V_Cyt) - kd25 * (c202_Cyt/V_Cyt))
+r411 : c194_Cyt + c24_Cyt -> c203_Cyt; V_Cyt * (k25 * (c194_Cyt/V_Cyt) * (c24_Cyt/V_Cyt) - kd25 * (c203_Cyt/V_Cyt))
+r412 : c300_Cyt + c24_Cyt -> c303_Cyt; V_Cyt * (k25 * (c300_Cyt/V_Cyt) * (c24_Cyt/V_Cyt) - kd25 * (c303_Cyt/V_Cyt))
+r413 : c302_Cyt + c24_Cyt -> c305_Cyt; V_Cyt * (k25 * (c302_Cyt/V_Cyt) * (c24_Cyt/V_Cyt) - kd25 * (c305_Cyt/V_Cyt))
+r414 : c360_Cyt + c24_Cyt -> c366_Cyt; V_Cyt * (k25 * (c360_Cyt/V_Cyt) * (c24_Cyt/V_Cyt) - kd25 * (c366_Cyt/V_Cyt))
+r415 : c362_Cyt + c24_Cyt -> c368_Cyt; V_Cyt * (k25 * (c362_Cyt/V_Cyt) * (c24_Cyt/V_Cyt) - kd25 * (c368_Cyt/V_Cyt))
+r416 : c357_Cyt + c24_Cyt -> c363_Cyt; V_Cyt * (k25 * (c357_Cyt/V_Cyt) * (c24_Cyt/V_Cyt) - kd25 * (c363_Cyt/V_Cyt))
+r417 : c359_Cyt + c24_Cyt -> c365_Cyt; V_Cyt * (k25 * (c359_Cyt/V_Cyt) * (c24_Cyt/V_Cyt) - kd25 * (c365_Cyt/V_Cyt))
+r418 : c28_Cyt + c41_Cyt -> c42_Cyt; V_Cyt * (k28 * (c28_Cyt/V_Cyt) * (c41_Cyt/V_Cyt) - kd28 * (c42_Cyt/V_Cyt))
+r419 : c69_Cyt + c41_Cyt -> c70_Cyt; V_Cyt * (k28 * (c69_Cyt/V_Cyt) * (c41_Cyt/V_Cyt) - kd28 * (c70_Cyt/V_Cyt))
+r420 : c71_Cyt + c72_Cyt -> c70_Cyt; V_Cyt * (k29 * (c71_Cyt/V_Cyt) * (c72_Cyt/V_Cyt) - kd29 * (c70_Cyt/V_Cyt))
+r421 : c43_Cyt + c45_Cyt -> c42_Cyt; V_Cyt * (k29 * (c43_Cyt/V_Cyt) * (c45_Cyt/V_Cyt) - kd29 * (c42_Cyt/V_Cyt))
+r422 : c15_Cyt + c38_Cyt -> c35_Cyt; V_Cyt * (k32 * (c15_Cyt/V_Cyt) * (c38_Cyt/V_Cyt) - kd32 * (c35_Cyt/V_Cyt))
+r423 : c17_Cyt + c38_Cyt -> c66_Cyt; V_Cyt * (k32 * (c17_Cyt/V_Cyt) * (c38_Cyt/V_Cyt) - kd32 * (c66_Cyt/V_Cyt))
+r424 : c151_Cyt + c38_Cyt -> c198_Cyt; V_Cyt * (k32 * (c151_Cyt/V_Cyt) * (c38_Cyt/V_Cyt) - kd32 * (c198_Cyt/V_Cyt))
+r425 : c152_Cyt + c38_Cyt -> c199_Cyt; V_Cyt * (k32 * (c152_Cyt/V_Cyt) * (c38_Cyt/V_Cyt) - kd32 * (c199_Cyt/V_Cyt))
+r426 : c153_Cyt + c38_Cyt -> c200_Cyt; V_Cyt * (k32 * (c153_Cyt/V_Cyt) * (c38_Cyt/V_Cyt) - kd32 * (c200_Cyt/V_Cyt))
+r427 : c165_Cyt + c38_Cyt -> c201_Cyt; V_Cyt * (k32 * (c165_Cyt/V_Cyt) * (c38_Cyt/V_Cyt) - kd32 * (c201_Cyt/V_Cyt))
+r428 : c166_Cyt + c38_Cyt -> c202_Cyt; V_Cyt * (k32 * (c166_Cyt/V_Cyt) * (c38_Cyt/V_Cyt) - kd32 * (c202_Cyt/V_Cyt))
+r429 : c167_Cyt + c38_Cyt -> c203_Cyt; V_Cyt * (k32 * (c167_Cyt/V_Cyt) * (c38_Cyt/V_Cyt) - kd32 * (c203_Cyt/V_Cyt))
+r430 : c291_Cyt + c38_Cyt -> c303_Cyt; V_Cyt * (k32 * (c291_Cyt/V_Cyt) * (c38_Cyt/V_Cyt) - kd32 * (c303_Cyt/V_Cyt))
+r431 : c293_Cyt + c38_Cyt -> c305_Cyt; V_Cyt * (k32 * (c293_Cyt/V_Cyt) * (c38_Cyt/V_Cyt) - kd32 * (c305_Cyt/V_Cyt))
+r432 : c341_Cyt + c38_Cyt -> c363_Cyt; V_Cyt * (k32 * (c341_Cyt/V_Cyt) * (c38_Cyt/V_Cyt) - kd32 * (c363_Cyt/V_Cyt))
+r433 : c343_Cyt + c38_Cyt -> c365_Cyt; V_Cyt * (k32 * (c343_Cyt/V_Cyt) * (c38_Cyt/V_Cyt) - kd32 * (c365_Cyt/V_Cyt))
+r434 : c344_Cyt + c38_Cyt -> c366_Cyt; V_Cyt * (k32 * (c344_Cyt/V_Cyt) * (c38_Cyt/V_Cyt) - kd32 * (c366_Cyt/V_Cyt))
+r435 : c346_Cyt + c38_Cyt -> c368_Cyt; V_Cyt * (k32 * (c346_Cyt/V_Cyt) * (c38_Cyt/V_Cyt) - kd32 * (c368_Cyt/V_Cyt))
+r436 : c40_Cyt + c30_Cyt -> c38_Cyt; V_Cyt * (k33 * (c40_Cyt/V_Cyt) * (c30_Cyt/V_Cyt) - kd33 * (c38_Cyt/V_Cyt))
+r437 : c15_Cyt + c30_Cyt -> c25_Cyt; V_Cyt * (k34 * (c15_Cyt/V_Cyt) * (c30_Cyt/V_Cyt) - kd34 * (c25_Cyt/V_Cyt))
+r438 : c17_Cyt + c30_Cyt -> c19_Cyt; V_Cyt * (k34 * (c17_Cyt/V_Cyt) * (c30_Cyt/V_Cyt) - kd34 * (c19_Cyt/V_Cyt))
+r439 : c151_Cyt + c30_Cyt -> c234_Cyt; V_Cyt * (k34 * (c151_Cyt/V_Cyt) * (c30_Cyt/V_Cyt) - kd34 * (c234_Cyt/V_Cyt))
+r440 : c152_Cyt + c30_Cyt -> c235_Cyt; V_Cyt * (k34 * (c152_Cyt/V_Cyt) * (c30_Cyt/V_Cyt) - kd34 * (c235_Cyt/V_Cyt))
+r441 : c153_Cyt + c30_Cyt -> c236_Cyt; V_Cyt * (k34 * (c153_Cyt/V_Cyt) * (c30_Cyt/V_Cyt) - kd34 * (c236_Cyt/V_Cyt))
+r442 : c165_Cyt + c30_Cyt -> c237_Cyt; V_Cyt * (k34 * (c165_Cyt/V_Cyt) * (c30_Cyt/V_Cyt) - kd34 * (c237_Cyt/V_Cyt))
+r443 : c166_Cyt + c30_Cyt -> c238_Cyt; V_Cyt * (k34 * (c166_Cyt/V_Cyt) * (c30_Cyt/V_Cyt) - kd34 * (c238_Cyt/V_Cyt))
+r444 : c167_Cyt + c30_Cyt -> c239_Cyt; V_Cyt * (k34 * (c167_Cyt/V_Cyt) * (c30_Cyt/V_Cyt) - kd34 * (c239_Cyt/V_Cyt))
+r445 : c291_Cyt + c30_Cyt -> c315_Cyt; V_Cyt * (k34 * (c291_Cyt/V_Cyt) * (c30_Cyt/V_Cyt) - kd34 * (c315_Cyt/V_Cyt))
+r446 : c293_Cyt + c30_Cyt -> c317_Cyt; V_Cyt * (k34 * (c293_Cyt/V_Cyt) * (c30_Cyt/V_Cyt) - kd34 * (c317_Cyt/V_Cyt))
+r447 : c341_Cyt + c30_Cyt -> c387_Cyt; V_Cyt * (k34 * (c341_Cyt/V_Cyt) * (c30_Cyt/V_Cyt) - kd34 * (c387_Cyt/V_Cyt))
+r448 : c343_Cyt + c30_Cyt -> c389_Cyt; V_Cyt * (k34 * (c343_Cyt/V_Cyt) * (c30_Cyt/V_Cyt) - kd34 * (c389_Cyt/V_Cyt))
+r449 : c344_Cyt + c30_Cyt -> c390_Cyt; V_Cyt * (k34 * (c344_Cyt/V_Cyt) * (c30_Cyt/V_Cyt) - kd34 * (c390_Cyt/V_Cyt))
+r450 : c346_Cyt + c30_Cyt -> c392_Cyt; V_Cyt * (k34 * (c346_Cyt/V_Cyt) * (c30_Cyt/V_Cyt) - kd34 * (c392_Cyt/V_Cyt))
+r451 : c22_Cyt + c24_Cyt -> c30_Cyt; V_Cyt * (k35 * (c22_Cyt/V_Cyt) * (c24_Cyt/V_Cyt) - kd35 * (c30_Cyt/V_Cyt))
+r452 : c40_Cyt -> c31_Cyt; V_Cyt * (k36 * (c40_Cyt/V_Cyt) - kd36 * (c31_Cyt/V_Cyt))
+r453 : c15_Cyt + c40_Cyt -> c33_Cyt; V_Cyt * (k37 * (c15_Cyt/V_Cyt) * (c40_Cyt/V_Cyt) - kd37 * (c33_Cyt/V_Cyt))
+r454 : c15_Cyt + c39_Cyt -> c34_Cyt; V_Cyt * (k37 * (c15_Cyt/V_Cyt) * (c39_Cyt/V_Cyt) - kd37 * (c34_Cyt/V_Cyt))
+r455 : c17_Cyt + c40_Cyt -> c64_Cyt; V_Cyt * (k37 * (c17_Cyt/V_Cyt) * (c40_Cyt/V_Cyt) - kd37 * (c64_Cyt/V_Cyt))
+r456 : c17_Cyt + c39_Cyt -> c65_Cyt; V_Cyt * (k37 * (c17_Cyt/V_Cyt) * (c39_Cyt/V_Cyt) - kd37 * (c65_Cyt/V_Cyt))
+r457 : c151_Cyt + c40_Cyt -> c180_Cyt; V_Cyt * (k37 * (c151_Cyt/V_Cyt) * (c40_Cyt/V_Cyt) - kd37 * (c180_Cyt/V_Cyt))
+r458 : c152_Cyt + c40_Cyt -> c181_Cyt; V_Cyt * (k37 * (c152_Cyt/V_Cyt) * (c40_Cyt/V_Cyt) - kd37 * (c181_Cyt/V_Cyt))
+r459 : c153_Cyt + c40_Cyt -> c182_Cyt; V_Cyt * (k37 * (c153_Cyt/V_Cyt) * (c40_Cyt/V_Cyt) - kd37 * (c182_Cyt/V_Cyt))
+r460 : c165_Cyt + c40_Cyt -> c183_Cyt; V_Cyt * (k37 * (c165_Cyt/V_Cyt) * (c40_Cyt/V_Cyt) - kd37 * (c183_Cyt/V_Cyt))
+r461 : c166_Cyt + c40_Cyt -> c184_Cyt; V_Cyt * (k37 * (c166_Cyt/V_Cyt) * (c40_Cyt/V_Cyt) - kd37 * (c184_Cyt/V_Cyt))
+r462 : c167_Cyt + c40_Cyt -> c185_Cyt; V_Cyt * (k37 * (c167_Cyt/V_Cyt) * (c40_Cyt/V_Cyt) - kd37 * (c185_Cyt/V_Cyt))
+r463 : c151_Cyt + c39_Cyt -> c189_Cyt; V_Cyt * (k37 * (c151_Cyt/V_Cyt) * (c39_Cyt/V_Cyt) - kd37 * (c189_Cyt/V_Cyt))
+r464 : c152_Cyt + c39_Cyt -> c190_Cyt; V_Cyt * (k37 * (c152_Cyt/V_Cyt) * (c39_Cyt/V_Cyt) - kd37 * (c190_Cyt/V_Cyt))
+r465 : c153_Cyt + c39_Cyt -> c191_Cyt; V_Cyt * (k37 * (c153_Cyt/V_Cyt) * (c39_Cyt/V_Cyt) - kd37 * (c191_Cyt/V_Cyt))
+r466 : c165_Cyt + c39_Cyt -> c192_Cyt; V_Cyt * (k37 * (c165_Cyt/V_Cyt) * (c39_Cyt/V_Cyt) - kd37 * (c192_Cyt/V_Cyt))
+r467 : c166_Cyt + c39_Cyt -> c193_Cyt; V_Cyt * (k37 * (c166_Cyt/V_Cyt) * (c39_Cyt/V_Cyt) - kd37 * (c193_Cyt/V_Cyt))
+r468 : c167_Cyt + c39_Cyt -> c194_Cyt; V_Cyt * (k37 * (c167_Cyt/V_Cyt) * (c39_Cyt/V_Cyt) - kd37 * (c194_Cyt/V_Cyt))
+r469 : c291_Cyt + c40_Cyt -> c297_Cyt; V_Cyt * (k37 * (c291_Cyt/V_Cyt) * (c40_Cyt/V_Cyt) - kd37 * (c297_Cyt/V_Cyt))
+r470 : c293_Cyt + c40_Cyt -> c299_Cyt; V_Cyt * (k37 * (c293_Cyt/V_Cyt) * (c40_Cyt/V_Cyt) - kd37 * (c299_Cyt/V_Cyt))
+r471 : c291_Cyt + c39_Cyt -> c300_Cyt; V_Cyt * (k37 * (c291_Cyt/V_Cyt) * (c39_Cyt/V_Cyt) - kd37 * (c300_Cyt/V_Cyt))
+r472 : c293_Cyt + c39_Cyt -> c302_Cyt; V_Cyt * (k37 * (c293_Cyt/V_Cyt) * (c39_Cyt/V_Cyt) - kd37 * (c302_Cyt/V_Cyt))
+r473 : c341_Cyt + c40_Cyt -> c351_Cyt; V_Cyt * (k37 * (c341_Cyt/V_Cyt) * (c40_Cyt/V_Cyt) - kd37 * (c351_Cyt/V_Cyt))
+r474 : c343_Cyt + c40_Cyt -> c353_Cyt; V_Cyt * (k37 * (c343_Cyt/V_Cyt) * (c40_Cyt/V_Cyt) - kd37 * (c353_Cyt/V_Cyt))
+r475 : c344_Cyt + c40_Cyt -> c354_Cyt; V_Cyt * (k37 * (c344_Cyt/V_Cyt) * (c40_Cyt/V_Cyt) - kd37 * (c354_Cyt/V_Cyt))
+r476 : c346_Cyt + c40_Cyt -> c356_Cyt; V_Cyt * (k37 * (c346_Cyt/V_Cyt) * (c40_Cyt/V_Cyt) - kd37 * (c356_Cyt/V_Cyt))
+r477 : c341_Cyt + c39_Cyt -> c357_Cyt; V_Cyt * (k37 * (c341_Cyt/V_Cyt) * (c39_Cyt/V_Cyt) - kd37 * (c357_Cyt/V_Cyt))
+r478 : c343_Cyt + c39_Cyt -> c359_Cyt; V_Cyt * (k37 * (c343_Cyt/V_Cyt) * (c39_Cyt/V_Cyt) - kd37 * (c359_Cyt/V_Cyt))
+r479 : c344_Cyt + c39_Cyt -> c360_Cyt; V_Cyt * (k37 * (c344_Cyt/V_Cyt) * (c39_Cyt/V_Cyt) - kd37 * (c360_Cyt/V_Cyt))
+r480 : c346_Cyt + c39_Cyt -> c362_Cyt; V_Cyt * (k37 * (c346_Cyt/V_Cyt) * (c39_Cyt/V_Cyt) - kd37 * (c362_Cyt/V_Cyt))
+r481 : c39_Cyt + c24_Cyt -> c38_Cyt; V_Cyt * (k40 * (c39_Cyt/V_Cyt) * (c24_Cyt/V_Cyt) - kd40 * (c38_Cyt/V_Cyt))
+r482 : c33_Cyt + c30_Cyt -> c35_Cyt; V_Cyt * (k41 * (c33_Cyt/V_Cyt) * (c30_Cyt/V_Cyt) - kd41 * (c35_Cyt/V_Cyt))
+r483 : c64_Cyt + c30_Cyt -> c66_Cyt; V_Cyt * (k41 * (c64_Cyt/V_Cyt) * (c30_Cyt/V_Cyt) - kd41 * (c66_Cyt/V_Cyt))
+r484 : c180_Cyt + c30_Cyt -> c198_Cyt; V_Cyt * (k41 * (c180_Cyt/V_Cyt) * (c30_Cyt/V_Cyt) - kd41 * (c198_Cyt/V_Cyt))
+r485 : c181_Cyt + c30_Cyt -> c199_Cyt; V_Cyt * (k41 * (c181_Cyt/V_Cyt) * (c30_Cyt/V_Cyt) - kd41 * (c199_Cyt/V_Cyt))
+r486 : c182_Cyt + c30_Cyt -> c200_Cyt; V_Cyt * (k41 * (c182_Cyt/V_Cyt) * (c30_Cyt/V_Cyt) - kd41 * (c200_Cyt/V_Cyt))
+r487 : c183_Cyt + c30_Cyt -> c201_Cyt; V_Cyt * (k41 * (c183_Cyt/V_Cyt) * (c30_Cyt/V_Cyt) - kd41 * (c201_Cyt/V_Cyt))
+r488 : c184_Cyt + c30_Cyt -> c202_Cyt; V_Cyt * (k41 * (c184_Cyt/V_Cyt) * (c30_Cyt/V_Cyt) - kd41 * (c202_Cyt/V_Cyt))
+r489 : c185_Cyt + c30_Cyt -> c203_Cyt; V_Cyt * (k41 * (c185_Cyt/V_Cyt) * (c30_Cyt/V_Cyt) - kd41 * (c203_Cyt/V_Cyt))
+r490 : c297_Cyt + c30_Cyt -> c303_Cyt; V_Cyt * (k41 * (c297_Cyt/V_Cyt) * (c30_Cyt/V_Cyt) - kd41 * (c303_Cyt/V_Cyt))
+r491 : c299_Cyt + c30_Cyt -> c305_Cyt; V_Cyt * (k41 * (c299_Cyt/V_Cyt) * (c30_Cyt/V_Cyt) - kd41 * (c305_Cyt/V_Cyt))
+r492 : c351_Cyt + c30_Cyt -> c363_Cyt; V_Cyt * (k41 * (c351_Cyt/V_Cyt) * (c30_Cyt/V_Cyt) - kd41 * (c363_Cyt/V_Cyt))
+r493 : c353_Cyt + c30_Cyt -> c365_Cyt; V_Cyt * (k41 * (c353_Cyt/V_Cyt) * (c30_Cyt/V_Cyt) - kd41 * (c365_Cyt/V_Cyt))
+r494 : c354_Cyt + c30_Cyt -> c366_Cyt; V_Cyt * (k41 * (c354_Cyt/V_Cyt) * (c30_Cyt/V_Cyt) - kd41 * (c366_Cyt/V_Cyt))
+r495 : c356_Cyt + c30_Cyt -> c368_Cyt; V_Cyt * (k41 * (c356_Cyt/V_Cyt) * (c30_Cyt/V_Cyt) - kd41 * (c368_Cyt/V_Cyt))
+r496 : c72_Cyt + c44_Cyt -> c73_Cyt; V_Cyt * (k42 * (c72_Cyt/V_Cyt) * (c44_Cyt/V_Cyt) - kd42 * (c73_Cyt/V_Cyt))
+r497 : c45_Cyt + c44_Cyt -> c46_Cyt; V_Cyt * (k42 * (c45_Cyt/V_Cyt) * (c44_Cyt/V_Cyt) - kd42 * (c46_Cyt/V_Cyt))
+r498 : c41_Cyt + c44_Cyt -> c46_Cyt; V_Cyt * (k43 * (c41_Cyt/V_Cyt) * (c44_Cyt/V_Cyt) - kd43 * (c46_Cyt/V_Cyt))
+r499 : c41_Cyt + c44_Cyt -> c73_Cyt; V_Cyt * (k43 * (c41_Cyt/V_Cyt) * (c44_Cyt/V_Cyt) - kd43 * (c73_Cyt/V_Cyt))
+r500 : c72_Cyt + c75_Cyt -> c76_Cyt; V_Cyt * (k44 * (c72_Cyt/V_Cyt) * (c75_Cyt/V_Cyt) - kd52 * (c76_Cyt/V_Cyt))
+r501 : c72_Cyt + c47_Cyt -> c74_Cyt; V_Cyt * (k44 * (c72_Cyt/V_Cyt) * (c47_Cyt/V_Cyt) - kd52 * (c74_Cyt/V_Cyt))
+r502 : c45_Cyt + c47_Cyt -> c48_Cyt; V_Cyt * (k44 * (c45_Cyt/V_Cyt) * (c47_Cyt/V_Cyt) - kd52 * (c48_Cyt/V_Cyt))
+r503 : c45_Cyt + c49_Cyt -> c50_Cyt; V_Cyt * (k44 * (c45_Cyt/V_Cyt) * (c49_Cyt/V_Cyt) - kd52 * (c50_Cyt/V_Cyt))
+r504 : c45_Cyt + c49_Cyt -> c48_Cyt; V_Cyt * (k45 * (c45_Cyt/V_Cyt) * (c49_Cyt/V_Cyt) - kd45 * (c48_Cyt/V_Cyt))
+r505 : c72_Cyt + c75_Cyt -> c74_Cyt; V_Cyt * (k45 * (c72_Cyt/V_Cyt) * (c75_Cyt/V_Cyt) - kd45 * (c74_Cyt/V_Cyt))
+r506 : c45_Cyt + c51_Cyt -> c50_Cyt; V_Cyt * (k47 * (c45_Cyt/V_Cyt) * (c51_Cyt/V_Cyt) - kd47 * (c50_Cyt/V_Cyt))
+r507 : c72_Cyt + c77_Cyt -> c76_Cyt; V_Cyt * (k47 * (c72_Cyt/V_Cyt) * (c77_Cyt/V_Cyt) - kd47 * (c76_Cyt/V_Cyt))
+r508 : c77_Cyt + c53_Cyt -> c78_Cyt; V_Cyt * (k48 * (c77_Cyt/V_Cyt) * (c53_Cyt/V_Cyt) - kd48 * (c78_Cyt/V_Cyt))
+r509 : c51_Cyt + c53_Cyt -> c52_Cyt; V_Cyt * (k48 * (c51_Cyt/V_Cyt) * (c53_Cyt/V_Cyt) - kd48 * (c52_Cyt/V_Cyt))
+r510 : c49_Cyt + c53_Cyt -> c52_Cyt; V_Cyt * (k49 * (c49_Cyt/V_Cyt) * (c53_Cyt/V_Cyt) - kd49 * (c52_Cyt/V_Cyt))
+r511 : c47_Cyt + c53_Cyt -> c54_Cyt; V_Cyt * (k49 * (c47_Cyt/V_Cyt) * (c53_Cyt/V_Cyt) - kd49 * (c54_Cyt/V_Cyt))
+r512 : c47_Cyt + c53_Cyt -> c79_Cyt; V_Cyt * (k49 * (c47_Cyt/V_Cyt) * (c53_Cyt/V_Cyt) - kd49 * (c79_Cyt/V_Cyt))
+r513 : c75_Cyt + c53_Cyt -> c78_Cyt; V_Cyt * (k49 * (c75_Cyt/V_Cyt) * (c53_Cyt/V_Cyt) - kd49 * (c78_Cyt/V_Cyt))
+r514 : c75_Cyt + c53_Cyt -> c79_Cyt; V_Cyt * (k50 * (c75_Cyt/V_Cyt) * (c53_Cyt/V_Cyt) - kd50 * (c79_Cyt/V_Cyt))
+r515 : c49_Cyt + c53_Cyt -> c54_Cyt; V_Cyt * (k50 * (c49_Cyt/V_Cyt) * (c53_Cyt/V_Cyt) - kd50 * (c54_Cyt/V_Cyt))
+r516 : c51_Cyt + c55_Cyt -> c56_Cyt; V_Cyt * (k52 * (c51_Cyt/V_Cyt) * (c55_Cyt/V_Cyt) - kd44 * (c56_Cyt/V_Cyt))
+r517 : c51_Cyt + c57_Cyt -> c58_Cyt; V_Cyt * (k52 * (c51_Cyt/V_Cyt) * (c57_Cyt/V_Cyt) - kd44 * (c58_Cyt/V_Cyt))
+r518 : c77_Cyt + c55_Cyt -> c80_Cyt; V_Cyt * (k52 * (c77_Cyt/V_Cyt) * (c55_Cyt/V_Cyt) - kd44 * (c80_Cyt/V_Cyt))
+r519 : c77_Cyt + c81_Cyt -> c82_Cyt; V_Cyt * (k52 * (c77_Cyt/V_Cyt) * (c81_Cyt/V_Cyt) - kd44 * (c82_Cyt/V_Cyt))
+r520 : c77_Cyt + c81_Cyt -> c80_Cyt; V_Cyt * (k53 * (c77_Cyt/V_Cyt) * (c81_Cyt/V_Cyt) - kd53 * (c80_Cyt/V_Cyt))
+r521 : c51_Cyt + c57_Cyt -> c56_Cyt; V_Cyt * (k53 * (c51_Cyt/V_Cyt) * (c57_Cyt/V_Cyt) - kd53 * (c56_Cyt/V_Cyt))
+r522 : c51_Cyt + c59_Cyt -> c58_Cyt; V_Cyt * (k55 * (c51_Cyt/V_Cyt) * (c59_Cyt/V_Cyt) - kd55 * (c58_Cyt/V_Cyt))
+r523 : c77_Cyt + c83_Cyt -> c82_Cyt; V_Cyt * (k55 * (c77_Cyt/V_Cyt) * (c83_Cyt/V_Cyt) - kd55 * (c82_Cyt/V_Cyt))
+r524 : c59_Cyt + c60_Cyt -> c61_Cyt; V_Cyt * (k56 * (c59_Cyt/V_Cyt) * (c60_Cyt/V_Cyt) - kd56 * (c61_Cyt/V_Cyt))
+r525 : c83_Cyt + c60_Cyt -> c84_Cyt; V_Cyt * (k56 * (c83_Cyt/V_Cyt) * (c60_Cyt/V_Cyt) - kd56 * (c84_Cyt/V_Cyt))
+r526 : c81_Cyt + c60_Cyt -> c84_Cyt; V_Cyt * (k57 * (c81_Cyt/V_Cyt) * (c60_Cyt/V_Cyt) - kd57 * (c84_Cyt/V_Cyt))
+r527 : c57_Cyt + c60_Cyt -> c61_Cyt; V_Cyt * (k57 * (c57_Cyt/V_Cyt) * (c60_Cyt/V_Cyt) - kd57 * (c61_Cyt/V_Cyt))
+r528 : c55_Cyt + c60_Cyt -> c62_Cyt; V_Cyt * (k57 * (c55_Cyt/V_Cyt) * (c60_Cyt/V_Cyt) - kd57 * (c62_Cyt/V_Cyt))
+r529 : c55_Cyt + c60_Cyt -> c85_Cyt; V_Cyt * (k57 * (c55_Cyt/V_Cyt) * (c60_Cyt/V_Cyt) - kd57 * (c85_Cyt/V_Cyt))
+r530 : c57_Cyt + c60_Cyt -> c62_Cyt; V_Cyt * (k58 * (c57_Cyt/V_Cyt) * (c60_Cyt/V_Cyt) - kd58 * (c62_Cyt/V_Cyt))
+r531 : c81_Cyt + c60_Cyt -> c85_Cyt; V_Cyt * (k58 * (c81_Cyt/V_Cyt) * (c60_Cyt/V_Cyt) - kd58 * (c85_Cyt/V_Cyt))
+r532 : c6_Cyt -> c86_Cyt; V_Cyt * (k60 * (c6_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r533 : c11_Cyt -> c86_Cyt; V_Cyt * (k60 * (c11_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r534 : c17_Cyt -> c86_Cyt; V_Cyt * (k60 * (c17_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r535 : c18_Cyt -> c86_Cyt; V_Cyt * (k60 * (c18_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r536 : c19_Cyt -> c86_Cyt; V_Cyt * (k60 * (c19_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r537 : c20_Cyt -> c86_Cyt; V_Cyt * (k60 * (c20_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r538 : c21_Cyt -> c86_Cyt; V_Cyt * (k60 * (c21_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r539 : c63_Cyt -> c86_Cyt; V_Cyt * (k60 * (c63_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r540 : c64_Cyt -> c86_Cyt; V_Cyt * (k60 * (c64_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r541 : c65_Cyt -> c86_Cyt; V_Cyt * (k60 * (c65_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r542 : c66_Cyt -> c86_Cyt; V_Cyt * (k60 * (c66_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r543 : c67_Cyt -> c86_Cyt; V_Cyt * (k60 * (c67_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r544 : c68_Cyt -> c86_Cyt; V_Cyt * (k60 * (c68_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r545 : c154_Cyt -> c86_Cyt; V_Cyt * (k60b * (c154_Cyt/V_Cyt) - kd60b * (c86_Cyt/V_Cyt))
+r546 : c155_Cyt -> c86_Cyt; V_Cyt * (k60b * (c155_Cyt/V_Cyt) - kd60b * (c86_Cyt/V_Cyt))
+r547 : c156_Cyt -> c86_Cyt; V_Cyt * (k60b * (c156_Cyt/V_Cyt) - kd60b * (c86_Cyt/V_Cyt))
+r548 : c192_Cyt -> c86_Cyt; V_Cyt * (k60b * (c192_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r549 : c193_Cyt -> c86_Cyt; V_Cyt * (k60b * (c193_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r550 : c194_Cyt -> c86_Cyt; V_Cyt * (k60b * (c194_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r551 : c201_Cyt -> c86_Cyt; V_Cyt * (k60b * (c201_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r552 : c202_Cyt -> c86_Cyt; V_Cyt * (k60b * (c202_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r553 : c203_Cyt -> c86_Cyt; V_Cyt * (k60b * (c203_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r554 : c210_Cyt -> c86_Cyt; V_Cyt * (k60b * (c210_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r555 : c211_Cyt -> c86_Cyt; V_Cyt * (k60b * (c211_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r556 : c212_Cyt -> c86_Cyt; V_Cyt * (k60b * (c212_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r557 : c219_Cyt -> c86_Cyt; V_Cyt * (k60b * (c219_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r558 : c220_Cyt -> c86_Cyt; V_Cyt * (k60b * (c220_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r559 : c221_Cyt -> c86_Cyt; V_Cyt * (k60b * (c221_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r560 : c228_Cyt -> c86_Cyt; V_Cyt * (k60b * (c228_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r561 : c229_Cyt -> c86_Cyt; V_Cyt * (k60b * (c229_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r562 : c230_Cyt -> c86_Cyt; V_Cyt * (k60b * (c230_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r563 : c246_Cyt -> c86_Cyt; V_Cyt * (k60b * (c246_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r564 : c247_Cyt -> c86_Cyt; V_Cyt * (k60b * (c247_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r565 : c248_Cyt -> c86_Cyt; V_Cyt * (k60b * (c248_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r566 : c255_Cyt -> c86_Cyt; V_Cyt * (k60b * (c255_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r567 : c256_Cyt -> c86_Cyt; V_Cyt * (k60b * (c256_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r568 : c257_Cyt -> c86_Cyt; V_Cyt * (k60b * (c257_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r569 : c237_Cyt -> c86_Cyt; V_Cyt * (k60b * (c237_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r570 : c238_Cyt -> c86_Cyt; V_Cyt * (k60b * (c238_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r571 : c239_Cyt -> c86_Cyt; V_Cyt * (k60b * (c239_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r572 : c425_Cyt -> c86_Cyt; V_Cyt * (k60b * (c425_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r573 : c293_Cyt -> c86_Cyt; V_Cyt * (k60b * (c293_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r574 : c296_Cyt -> c86_Cyt; V_Cyt * (k60b * (c296_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r575 : c299_Cyt -> c86_Cyt; V_Cyt * (k60b * (c299_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r576 : c302_Cyt -> c86_Cyt; V_Cyt * (k60b * (c302_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r577 : c308_Cyt -> c86_Cyt; V_Cyt * (k60b * (c308_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r578 : c311_Cyt -> c86_Cyt; V_Cyt * (k60b * (c311_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r579 : c314_Cyt -> c86_Cyt; V_Cyt * (k60b * (c314_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r580 : c317_Cyt -> c86_Cyt; V_Cyt * (k60b * (c317_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r581 : c320_Cyt -> c86_Cyt; V_Cyt * (k60b * (c320_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r582 : c323_Cyt -> c86_Cyt; V_Cyt * (k60b * (c323_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r583 : c349_Cyt -> c86_Cyt; V_Cyt * (k60c * (c349_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r584 : c350_Cyt -> c86_Cyt; V_Cyt * (k60c * (c350_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r585 : c353_Cyt -> c86_Cyt; V_Cyt * (k60c * (c353_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r586 : c356_Cyt -> c86_Cyt; V_Cyt * (k60c * (c356_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r587 : c359_Cyt -> c86_Cyt; V_Cyt * (k60c * (c359_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r588 : c368_Cyt -> c86_Cyt; V_Cyt * (k60c * (c368_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r589 : c362_Cyt -> c86_Cyt; V_Cyt * (k60c * (c362_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r590 : c365_Cyt -> c86_Cyt; V_Cyt * (k60c * (c365_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r591 : c377_Cyt -> c86_Cyt; V_Cyt * (k60c * (c377_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r592 : c380_Cyt -> c86_Cyt; V_Cyt * (k60c * (c380_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r593 : c386_Cyt -> c86_Cyt; V_Cyt * (k60c * (c386_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r594 : c383_Cyt -> c86_Cyt; V_Cyt * (k60c * (c383_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r595 : c389_Cyt -> c86_Cyt; V_Cyt * (k60c * (c389_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r596 : c392_Cyt -> c86_Cyt; V_Cyt * (k60c * (c392_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r597 : c371_Cyt -> c86_Cyt; V_Cyt * (k60c * (c371_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r598 : c374_Cyt -> c86_Cyt; V_Cyt * (k60c * (c374_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r599 : c395_Cyt -> c86_Cyt; V_Cyt * (k60c * (c395_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r600 : c398_Cyt -> c86_Cyt; V_Cyt * (k60c * (c398_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r601 : c401_Cyt -> c86_Cyt; V_Cyt * (k60c * (c401_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r602 : c404_Cyt -> c86_Cyt; V_Cyt * (k60c * (c404_Cyt/V_Cyt) - kd60 * (c86_Cyt/V_Cyt))
+r603 : c16_Cyt -> c13_Cyt; V_Cyt * (k61 * (c16_Cyt/V_Cyt) - kd61 * (c13_Cyt/V_Cyt))
+r604 : c159_Cyt -> c86_Cyt; V_Cyt * (k62b * (c159_Cyt/V_Cyt) - kd60b * (c86_Cyt/V_Cyt))
+r605 : c160_Cyt -> c86_Cyt; V_Cyt * (k62b * (c160_Cyt/V_Cyt) - kd60b * (c86_Cyt/V_Cyt))
+r606 : c161_Cyt -> c86_Cyt; V_Cyt * (k62b * (c161_Cyt/V_Cyt) - kd60b * (c86_Cyt/V_Cyt))
+r607 : c518_Cyt -> c86_Cyt; V_Cyt * (k62b * (c518_Cyt/V_Cyt) - kd60b * (c86_Cyt/V_Cyt))
+r608 : c519_Cyt -> c86_Cyt; V_Cyt * (k62b * (c519_Cyt/V_Cyt) - kd60b * (c86_Cyt/V_Cyt))
+r609 : c421_Cyt -> c86_Cyt; V_Cyt * (k62b * (c421_Cyt/V_Cyt) - kd60b * (c86_Cyt/V_Cyt))
+r610 : c422_Cyt -> c86_Cyt; V_Cyt * (k62b * (c422_Cyt/V_Cyt) - kd60b * (c86_Cyt/V_Cyt))
+r611 : c339_Cyt -> c86_Cyt; V_Cyt * (k62b * (c339_Cyt/V_Cyt) - kd60b * (c86_Cyt/V_Cyt))
+r612 : c340_Cyt -> c86_Cyt; V_Cyt * (k62b * (c340_Cyt/V_Cyt) - kd60b * (c86_Cyt/V_Cyt))
+r613 : c25_Cyt + c59_Cyt -> c95_Cyt; V_Cyt * (k64 * (c25_Cyt/V_Cyt) * (c59_Cyt/V_Cyt) - kd64 * (c95_Cyt/V_Cyt))
+r614 : c19_Cyt + c83_Cyt -> c96_Cyt; V_Cyt * (k64 * (c19_Cyt/V_Cyt) * (c83_Cyt/V_Cyt) - kd64 * (c96_Cyt/V_Cyt))
+r615 : c35_Cyt + c59_Cyt -> c97_Cyt; V_Cyt * (k64 * (c35_Cyt/V_Cyt) * (c59_Cyt/V_Cyt) - kd64 * (c97_Cyt/V_Cyt))
+r616 : c66_Cyt + c83_Cyt -> c98_Cyt; V_Cyt * (k64 * (c66_Cyt/V_Cyt) * (c83_Cyt/V_Cyt) - kd64 * (c98_Cyt/V_Cyt))
+r617 : c24_Cyt + c59_Cyt -> c101_Cyt; V_Cyt * (k64 * (c24_Cyt/V_Cyt) * (c59_Cyt/V_Cyt) - kd64 * (c101_Cyt/V_Cyt))
+r618 : c24_Cyt + c83_Cyt -> c102_Cyt; V_Cyt * (k64 * (c24_Cyt/V_Cyt) * (c83_Cyt/V_Cyt) - kd64 * (c102_Cyt/V_Cyt))
+r619 : c59_Cyt + c99_Cyt -> c95_Cyt; V_Cyt * (k65 * (c59_Cyt/V_Cyt) * (c99_Cyt/V_Cyt) - kd65 * (c95_Cyt/V_Cyt))
+r620 : c59_Cyt + c419_Cyt -> c97_Cyt; V_Cyt * (k65 * (c59_Cyt/V_Cyt) * (c419_Cyt/V_Cyt) - kd65 * (c97_Cyt/V_Cyt))
+r621 : c59_Cyt + c103_Cyt -> c101_Cyt; V_Cyt * (k65 * (c59_Cyt/V_Cyt) * (c103_Cyt/V_Cyt) - kd65 * (c101_Cyt/V_Cyt))
+r622 : c83_Cyt + c100_Cyt -> c96_Cyt; V_Cyt * (k65 * (c83_Cyt/V_Cyt) * (c100_Cyt/V_Cyt) - kd65 * (c96_Cyt/V_Cyt))
+r623 : c83_Cyt + c420_Cyt -> c98_Cyt; V_Cyt * (k65 * (c83_Cyt/V_Cyt) * (c420_Cyt/V_Cyt) - kd65 * (c98_Cyt/V_Cyt))
+r624 : c83_Cyt + c103_Cyt -> c102_Cyt; V_Cyt * (k65 * (c83_Cyt/V_Cyt) * (c103_Cyt/V_Cyt) - kd65 * (c102_Cyt/V_Cyt))
+r625 : c287_Cyt + c486_Cyt -> c104_Cyt; V_Cyt * (k66 * (c287_Cyt/V_Cyt) * (c486_Cyt/V_Cyt) - kd66 * (c104_Cyt/V_Cyt))
+r626 : c287_Cyt + c447_Cyt -> c263_Cyt; V_Cyt * (k66 * (c287_Cyt/V_Cyt) * (c447_Cyt/V_Cyt) - kd66 * (c263_Cyt/V_Cyt))
+r627 : c287_Cyt + c445_Cyt -> c261_Cyt; V_Cyt * (k66 * (c287_Cyt/V_Cyt) * (c445_Cyt/V_Cyt) - kd66 * (c261_Cyt/V_Cyt))
+r628 : c287_Cyt + c460_Cyt -> c408_Cyt; V_Cyt * (k66 * (c287_Cyt/V_Cyt) * (c460_Cyt/V_Cyt) - kd66 * (c408_Cyt/V_Cyt))
+r629 : c287_Cyt + c446_Cyt -> c262_Cyt; V_Cyt * (k67 * (c287_Cyt/V_Cyt) * (c446_Cyt/V_Cyt) - kd67 * (c262_Cyt/V_Cyt))
+r630 : c287_Cyt + c454_Cyt -> c324_Cyt; V_Cyt * (k67 * (c287_Cyt/V_Cyt) * (c454_Cyt/V_Cyt) - kd67 * (c324_Cyt/V_Cyt))
+r631 : c287_Cyt + c457_Cyt -> c405_Cyt; V_Cyt * (k67 * (c287_Cyt/V_Cyt) * (c457_Cyt/V_Cyt) - kd67 * (c405_Cyt/V_Cyt))
+r632 : c405_Cyt + c106_Cyt -> c453_Cyt; V_Cyt * (k68 * (c405_Cyt/V_Cyt) * (c106_Cyt/V_Cyt) - kd68b * (c453_Cyt/V_Cyt))
+r633 : c106_Cyt + c453_Cyt -> c467_Cyt; V_Cyt * (k68 * (c106_Cyt/V_Cyt) * (c453_Cyt/V_Cyt) - kd68b * (c467_Cyt/V_Cyt))
+r634 : c106_Cyt + c467_Cyt -> c468_Cyt; V_Cyt * (k68 * (c106_Cyt/V_Cyt) * (c467_Cyt/V_Cyt) - kd68b * (c468_Cyt/V_Cyt))
+r635 : c106_Cyt + c468_Cyt -> c469_Cyt; V_Cyt * (k68 * (c106_Cyt/V_Cyt) * (c468_Cyt/V_Cyt) - kd68b * (c469_Cyt/V_Cyt))
+r636 : c106_Cyt + c469_Cyt -> c470_Cyt; V_Cyt * (k68 * (c106_Cyt/V_Cyt) * (c469_Cyt/V_Cyt) - kd68b * (c470_Cyt/V_Cyt))
+r637 : c106_Cyt + c470_Cyt -> c471_Cyt; V_Cyt * (k68 * (c106_Cyt/V_Cyt) * (c470_Cyt/V_Cyt) - kd68b * (c471_Cyt/V_Cyt))
+r638 : c324_Cyt + c106_Cyt -> c452_Cyt; V_Cyt * (k68 * (c324_Cyt/V_Cyt) * (c106_Cyt/V_Cyt) - kd68 * (c452_Cyt/V_Cyt))
+r639 : c104_Cyt + c106_Cyt -> c448_Cyt; V_Cyt * (k68 * (c104_Cyt/V_Cyt) * (c106_Cyt/V_Cyt) - kd68 * (c448_Cyt/V_Cyt))
+r640 : c261_Cyt + c106_Cyt -> c449_Cyt; V_Cyt * (k68 * (c261_Cyt/V_Cyt) * (c106_Cyt/V_Cyt) - kd68 * (c449_Cyt/V_Cyt))
+r641 : c262_Cyt + c106_Cyt -> c450_Cyt; V_Cyt * (k68 * (c262_Cyt/V_Cyt) * (c106_Cyt/V_Cyt) - kd68 * (c450_Cyt/V_Cyt))
+r642 : c263_Cyt + c106_Cyt -> c451_Cyt; V_Cyt * (k68 * (c263_Cyt/V_Cyt) * (c106_Cyt/V_Cyt) - kd68 * (c451_Cyt/V_Cyt))
+r643 : c106_Cyt + c107_Cyt -> c108_Cyt; V_Cyt * (k69 * (c106_Cyt/V_Cyt) * (c107_Cyt/V_Cyt) - kd69 * (c108_Cyt/V_Cyt))
+r644 : c106_Cyt + c112_Cyt -> c495_Cyt; V_Cyt * (k69 * (c106_Cyt/V_Cyt) * (c112_Cyt/V_Cyt) - kd69 * (c495_Cyt/V_Cyt))
+r645 : c495_Cyt + c109_Cyt -> c496_Cyt; V_Cyt * (k70 * (c495_Cyt/V_Cyt) * (c109_Cyt/V_Cyt) - kd70 * (c496_Cyt/V_Cyt))
+r646 : c108_Cyt + c109_Cyt -> c110_Cyt; V_Cyt * (k70 * (c108_Cyt/V_Cyt) * (c109_Cyt/V_Cyt) - kd70 * (c110_Cyt/V_Cyt))
+r647 : c112_Cyt + c111_Cyt -> c110_Cyt; V_Cyt * (k71 * (c112_Cyt/V_Cyt) * (c111_Cyt/V_Cyt) - kd71 * (c110_Cyt/V_Cyt))
+r648 : c111_Cyt + c497_Cyt -> c496_Cyt; V_Cyt * (k72 * (c111_Cyt/V_Cyt) * (c497_Cyt/V_Cyt) - kd72 * (c496_Cyt/V_Cyt))
+r649 : c497_Cyt + c113_Cyt -> c498_Cyt; V_Cyt * (k74 * (c497_Cyt/V_Cyt) * (c113_Cyt/V_Cyt) - kd74 * (c498_Cyt/V_Cyt))
+r650 : c112_Cyt + c113_Cyt -> c114_Cyt; V_Cyt * (k73 * (c112_Cyt/V_Cyt) * (c113_Cyt/V_Cyt) - kd73 * (c114_Cyt/V_Cyt))
+r651 : c107_Cyt + c113_Cyt -> c114_Cyt; V_Cyt * (k75 * (c107_Cyt/V_Cyt) * (c113_Cyt/V_Cyt) - kd75 * (c114_Cyt/V_Cyt))
+r652 : c112_Cyt + c113_Cyt -> c498_Cyt; V_Cyt * (k75 * (c112_Cyt/V_Cyt) * (c113_Cyt/V_Cyt) - kd75 * (c498_Cyt/V_Cyt))
+r653 : c106_Cyt + c109_Cyt -> c111_Cyt; V_Cyt * (k76 * (c106_Cyt/V_Cyt) * (c109_Cyt/V_Cyt) - kd76 * (c111_Cyt/V_Cyt))
+r654 : c163_Cyt + c280_Cyt -> c281_Cyt; V_Cyt * (k94b * (c163_Cyt/V_Cyt) * (c280_Cyt/V_Cyt) - kd94 * (c281_Cyt/V_Cyt))
+r655 : c164_Cyt + c280_Cyt -> c282_Cyt; V_Cyt * (k94b * (c164_Cyt/V_Cyt) * (c280_Cyt/V_Cyt) - kd94 * (c282_Cyt/V_Cyt))
+r656 : c8_Cyt + c280_Cyt -> c415_Cyt; V_Cyt * (k94 * (c8_Cyt/V_Cyt) * (c280_Cyt/V_Cyt) - kd94 * (c415_Cyt/V_Cyt))
+r657 : c290_Cyt + c280_Cyt -> c283_Cyt; V_Cyt * (k94 * (c290_Cyt/V_Cyt) * (c280_Cyt/V_Cyt) - kd94 * (c283_Cyt/V_Cyt))
+r658 : c337_Cyt + c280_Cyt -> c417_Cyt; V_Cyt * (k94 * (c337_Cyt/V_Cyt) * (c280_Cyt/V_Cyt) - kd94 * (c417_Cyt/V_Cyt))
+r659 : c338_Cyt + c280_Cyt -> c418_Cyt; V_Cyt * (k94 * (c338_Cyt/V_Cyt) * (c280_Cyt/V_Cyt) - kd94 * (c418_Cyt/V_Cyt))
+r660 : c162_Cyt + c280_Cyt -> c416_Cyt; V_Cyt * (k94 * (c162_Cyt/V_Cyt) * (c280_Cyt/V_Cyt) - kd94 * (c416_Cyt/V_Cyt))
+r661 : c159_Cyt + c280_Cyt -> c416_Cyt; V_Cyt * (k95 * (c159_Cyt/V_Cyt) * (c280_Cyt/V_Cyt) - kd95 * (c416_Cyt/V_Cyt))
+r662 : c160_Cyt + c280_Cyt -> c281_Cyt; V_Cyt * (k95 * (c160_Cyt/V_Cyt) * (c280_Cyt/V_Cyt) - kd95 * (c281_Cyt/V_Cyt))
+r663 : c161_Cyt + c280_Cyt -> c282_Cyt; V_Cyt * (k95 * (c161_Cyt/V_Cyt) * (c280_Cyt/V_Cyt) - kd95 * (c282_Cyt/V_Cyt))
+r664 : c11_Cyt + c280_Cyt -> c415_Cyt; V_Cyt * (k95 * (c11_Cyt/V_Cyt) * (c280_Cyt/V_Cyt) - kd95 * (c415_Cyt/V_Cyt))
+r665 : c425_Cyt + c280_Cyt -> c283_Cyt; V_Cyt * (k95 * (c425_Cyt/V_Cyt) * (c280_Cyt/V_Cyt) - kd95 * (c283_Cyt/V_Cyt))
+r666 : c339_Cyt + c280_Cyt -> c417_Cyt; V_Cyt * (k95 * (c339_Cyt/V_Cyt) * (c280_Cyt/V_Cyt) - kd95 * (c417_Cyt/V_Cyt))
+r667 : c340_Cyt + c280_Cyt -> c418_Cyt; V_Cyt * (k95 * (c340_Cyt/V_Cyt) * (c280_Cyt/V_Cyt) - kd95 * (c418_Cyt/V_Cyt))
+r668 : c87_Cyt + c87_Cyt -> c289_Cyt; V_Cyt * (k96 * (c87_Cyt/V_Cyt)^2 - kd96 * (c289_Cyt/V_Cyt))
+r669 : c23_Cyt + c103_Cyt -> c99_Cyt; V_Cyt * (k101 * (c23_Cyt/V_Cyt) * (c103_Cyt/V_Cyt) - kd101 * (c99_Cyt/V_Cyt))
+r670 : c18_Cyt + c103_Cyt -> c100_Cyt; V_Cyt * (k101 * (c18_Cyt/V_Cyt) * (c103_Cyt/V_Cyt) - kd101 * (c100_Cyt/V_Cyt))
+r671 : c34_Cyt + c103_Cyt -> c419_Cyt; V_Cyt * (k101 * (c34_Cyt/V_Cyt) * (c103_Cyt/V_Cyt) - kd101 * (c419_Cyt/V_Cyt))
+r672 : c65_Cyt + c103_Cyt -> c420_Cyt; V_Cyt * (k101 * (c65_Cyt/V_Cyt) * (c103_Cyt/V_Cyt) - kd101 * (c420_Cyt/V_Cyt))
+r673 : c330_Cyt + c330_Cyt -> c5_Cyt; V_Cyt * (k102 * (c330_Cyt/V_Cyt)^2 - kd102 * (c5_Cyt/V_Cyt))
+r674 : c87_Cyt + c330_Cyt -> c148_Cyt; V_Cyt * (k102 * (c87_Cyt/V_Cyt) * (c330_Cyt/V_Cyt) - kd102 * (c148_Cyt/V_Cyt))
+r675 : c330_Cyt + c331_Cyt -> c149_Cyt; V_Cyt * (k102 * (c330_Cyt/V_Cyt) * (c331_Cyt/V_Cyt) - kd102 * (c149_Cyt/V_Cyt))
+r676 : c330_Cyt + c332_Cyt -> c150_Cyt; V_Cyt * (k102 * (c330_Cyt/V_Cyt) * (c332_Cyt/V_Cyt) - kd102 * (c150_Cyt/V_Cyt))
+r677 : c141_Cyt + c87_Cyt -> c284_Cyt; V_Cyt * (k103 * (c141_Cyt/V_Cyt) * (c87_Cyt/V_Cyt) - kd103 * (c284_Cyt/V_Cyt))
+r678 : c141_Cyt + c140_Cyt -> c288_Cyt; V_Cyt * (k103 * (c141_Cyt/V_Cyt) * (c140_Cyt/V_Cyt) - kd103 * (c288_Cyt/V_Cyt))
+r679 : c141_Cyt + c143_Cyt -> c117_Cyt; V_Cyt * (k103 * (c141_Cyt/V_Cyt) * (c143_Cyt/V_Cyt) - kd103 * (c117_Cyt/V_Cyt))
+r680 : c87_Cyt + c331_Cyt -> c335_Cyt; V_Cyt * (k103 * (c87_Cyt/V_Cyt) * (c331_Cyt/V_Cyt) - kd103 * (c335_Cyt/V_Cyt))
+r681 : c87_Cyt + c332_Cyt -> c336_Cyt; V_Cyt * (k103 * (c87_Cyt/V_Cyt) * (c332_Cyt/V_Cyt) - kd103 * (c336_Cyt/V_Cyt))
+r682 : c502_Cyt + c87_Cyt -> c509_Cyt; V_Cyt * (k103 * (c502_Cyt/V_Cyt) * (c87_Cyt/V_Cyt) - kd103 * (c509_Cyt/V_Cyt))
+r683 : c140_Cyt + c502_Cyt -> c510_Cyt; V_Cyt * (k103 * (c140_Cyt/V_Cyt) * (c502_Cyt/V_Cyt) - kd103 * (c510_Cyt/V_Cyt))
+r684 : c143_Cyt + c502_Cyt -> c511_Cyt; V_Cyt * (k103 * (c143_Cyt/V_Cyt) * (c502_Cyt/V_Cyt) - kd103 * (c511_Cyt/V_Cyt))
+r685 : c141_Cyt + c503_Cyt -> c513_Cyt; V_Cyt * (k103 * (c141_Cyt/V_Cyt) * (c503_Cyt/V_Cyt) - kd103 * (c513_Cyt/V_Cyt))
+r686 : c461_Cyt + c444_Cyt -> c462_Cyt; V_Cyt * (k104 * (c461_Cyt/V_Cyt) * (c444_Cyt/V_Cyt) - kd104 * (c462_Cyt/V_Cyt))
+r687 : c444_Cyt + c279_Cyt -> c482_Cyt; V_Cyt * (k104 * (c444_Cyt/V_Cyt) * (c279_Cyt/V_Cyt) - kd104 * (c482_Cyt/V_Cyt))
+r688 : c23_Cyt + c426_Cyt -> c483_Cyt; V_Cyt * (k105 * (c23_Cyt/V_Cyt) * (c426_Cyt/V_Cyt) - kd105 * (c483_Cyt/V_Cyt))
+r689 : c225_Cyt + c426_Cyt -> c427_Cyt; V_Cyt * (k105 * (c225_Cyt/V_Cyt) * (c426_Cyt/V_Cyt) - kd105 * (c427_Cyt/V_Cyt))
+r690 : c226_Cyt + c426_Cyt -> c428_Cyt; V_Cyt * (k105 * (c226_Cyt/V_Cyt) * (c426_Cyt/V_Cyt) - kd105 * (c428_Cyt/V_Cyt))
+r691 : c227_Cyt + c426_Cyt -> c429_Cyt; V_Cyt * (k105 * (c227_Cyt/V_Cyt) * (c426_Cyt/V_Cyt) - kd105 * (c429_Cyt/V_Cyt))
+r692 : c312_Cyt + c426_Cyt -> c436_Cyt; V_Cyt * (k105 * (c312_Cyt/V_Cyt) * (c426_Cyt/V_Cyt) - kd105 * (c436_Cyt/V_Cyt))
+r693 : c381_Cyt + c426_Cyt -> c439_Cyt; V_Cyt * (k105 * (c381_Cyt/V_Cyt) * (c426_Cyt/V_Cyt) - kd105 * (c439_Cyt/V_Cyt))
+r694 : c384_Cyt + c426_Cyt -> c442_Cyt; V_Cyt * (k105 * (c384_Cyt/V_Cyt) * (c426_Cyt/V_Cyt) - kd105 * (c442_Cyt/V_Cyt))
+r695 : c104_Cyt + c444_Cyt -> c448_Cyt; V_Cyt * (k106b * (c104_Cyt/V_Cyt) * (c444_Cyt/V_Cyt) - kd106b * (c448_Cyt/V_Cyt))
+r696 : c261_Cyt + c444_Cyt -> c449_Cyt; V_Cyt * (k106b * (c261_Cyt/V_Cyt) * (c444_Cyt/V_Cyt) - kd106b * (c449_Cyt/V_Cyt))
+r697 : c262_Cyt + c444_Cyt -> c450_Cyt; V_Cyt * (k106b * (c262_Cyt/V_Cyt) * (c444_Cyt/V_Cyt) - kd106b * (c450_Cyt/V_Cyt))
+r698 : c263_Cyt + c444_Cyt -> c451_Cyt; V_Cyt * (k106b * (c263_Cyt/V_Cyt) * (c444_Cyt/V_Cyt) - kd106b * (c451_Cyt/V_Cyt))
+r699 : c324_Cyt + c444_Cyt -> c452_Cyt; V_Cyt * (k106 * (c324_Cyt/V_Cyt) * (c444_Cyt/V_Cyt) - kd106 * (c452_Cyt/V_Cyt))
+r700 : c405_Cyt + c444_Cyt -> c453_Cyt; V_Cyt * (k106 * (c405_Cyt/V_Cyt) * (c444_Cyt/V_Cyt) - kd106 * (c453_Cyt/V_Cyt))
+r701 : c408_Cyt + c444_Cyt -> c455_Cyt; V_Cyt * (k106 * (c408_Cyt/V_Cyt) * (c444_Cyt/V_Cyt) - kd106 * (c455_Cyt/V_Cyt))
+r702 : c453_Cyt + c444_Cyt -> c467_Cyt; V_Cyt * (k106 * (c453_Cyt/V_Cyt) * (c444_Cyt/V_Cyt) - kd106 * (c467_Cyt/V_Cyt))
+r703 : c467_Cyt + c444_Cyt -> c468_Cyt; V_Cyt * (k106 * (c467_Cyt/V_Cyt) * (c444_Cyt/V_Cyt) - kd106 * (c468_Cyt/V_Cyt))
+r704 : c468_Cyt + c444_Cyt -> c469_Cyt; V_Cyt * (k106 * (c468_Cyt/V_Cyt) * (c444_Cyt/V_Cyt) - kd106 * (c469_Cyt/V_Cyt))
+r705 : c469_Cyt + c444_Cyt -> c470_Cyt; V_Cyt * (k106 * (c469_Cyt/V_Cyt) * (c444_Cyt/V_Cyt) - kd106 * (c470_Cyt/V_Cyt))
+r706 : c470_Cyt + c444_Cyt -> c471_Cyt; V_Cyt * (k106 * (c470_Cyt/V_Cyt) * (c444_Cyt/V_Cyt) - kd106 * (c471_Cyt/V_Cyt))
+r707 : c445_Cyt + c463_Cyt -> c464_Cyt; V_Cyt * (k107 * (c445_Cyt/V_Cyt) * (c463_Cyt/V_Cyt) - kd107 * (c464_Cyt/V_Cyt))
+r708 : c446_Cyt + c463_Cyt -> c465_Cyt; V_Cyt * (k107 * (c446_Cyt/V_Cyt) * (c463_Cyt/V_Cyt) - kd107 * (c465_Cyt/V_Cyt))
+r709 : c447_Cyt + c463_Cyt -> c466_Cyt; V_Cyt * (k107 * (c447_Cyt/V_Cyt) * (c463_Cyt/V_Cyt) - kd107 * (c466_Cyt/V_Cyt))
+r710 : c454_Cyt + c463_Cyt -> c473_Cyt; V_Cyt * (k107 * (c454_Cyt/V_Cyt) * (c463_Cyt/V_Cyt) - kd107 * (c473_Cyt/V_Cyt))
+r711 : c457_Cyt + c463_Cyt -> c476_Cyt; V_Cyt * (k107 * (c457_Cyt/V_Cyt) * (c463_Cyt/V_Cyt) - kd107 * (c476_Cyt/V_Cyt))
+r712 : c460_Cyt + c463_Cyt -> c479_Cyt; V_Cyt * (k107 * (c460_Cyt/V_Cyt) * (c463_Cyt/V_Cyt) - kd107 * (c479_Cyt/V_Cyt))
+r713 : c486_Cyt + c463_Cyt -> c489_Cyt; V_Cyt * (k107 * (c486_Cyt/V_Cyt) * (c463_Cyt/V_Cyt) - kd107 * (c489_Cyt/V_Cyt))
+r714 : c427_Cyt + c463_Cyt -> c464_Cyt; V_Cyt * (k108 * (c427_Cyt/V_Cyt) * (c463_Cyt/V_Cyt) - kd108 * (c464_Cyt/V_Cyt))
+r715 : c428_Cyt + c463_Cyt -> c465_Cyt; V_Cyt * (k108 * (c428_Cyt/V_Cyt) * (c463_Cyt/V_Cyt) - kd108 * (c465_Cyt/V_Cyt))
+r716 : c429_Cyt + c463_Cyt -> c466_Cyt; V_Cyt * (k108 * (c429_Cyt/V_Cyt) * (c463_Cyt/V_Cyt) - kd108 * (c466_Cyt/V_Cyt))
+r717 : c436_Cyt + c463_Cyt -> c473_Cyt; V_Cyt * (k108 * (c436_Cyt/V_Cyt) * (c463_Cyt/V_Cyt) - kd108 * (c473_Cyt/V_Cyt))
+r718 : c439_Cyt + c463_Cyt -> c476_Cyt; V_Cyt * (k108 * (c439_Cyt/V_Cyt) * (c463_Cyt/V_Cyt) - kd108 * (c476_Cyt/V_Cyt))
+r719 : c442_Cyt + c463_Cyt -> c479_Cyt; V_Cyt * (k108 * (c442_Cyt/V_Cyt) * (c463_Cyt/V_Cyt) - kd108 * (c479_Cyt/V_Cyt))
+r720 : c483_Cyt + c463_Cyt -> c489_Cyt; V_Cyt * (k108 * (c483_Cyt/V_Cyt) * (c463_Cyt/V_Cyt) - kd108 * (c489_Cyt/V_Cyt))
+r721 : c106_Cyt + c279_Cyt -> c482_Cyt; V_Cyt * (k109 * (c106_Cyt/V_Cyt) * (c279_Cyt/V_Cyt) - kd109 * (c482_Cyt/V_Cyt))
+r722 : c106_Cyt + c461_Cyt -> c462_Cyt; V_Cyt * (k109 * (c106_Cyt/V_Cyt) * (c461_Cyt/V_Cyt) - kd109 * (c462_Cyt/V_Cyt))
+r723 : c59_Cyt + c486_Cyt -> c431_Cyt; V_Cyt * (k110 * (c59_Cyt/V_Cyt) * (c486_Cyt/V_Cyt) - kd110 * (c431_Cyt/V_Cyt))
+r724 : c83_Cyt + c486_Cyt -> c432_Cyt; V_Cyt * (k110 * (c83_Cyt/V_Cyt) * (c486_Cyt/V_Cyt) - kd110 * (c432_Cyt/V_Cyt))
+r725 : c59_Cyt + c445_Cyt -> c433_Cyt; V_Cyt * (k110 * (c59_Cyt/V_Cyt) * (c445_Cyt/V_Cyt) - kd110 * (c433_Cyt/V_Cyt))
+r726 : c83_Cyt + c445_Cyt -> c434_Cyt; V_Cyt * (k110 * (c83_Cyt/V_Cyt) * (c445_Cyt/V_Cyt) - kd110 * (c434_Cyt/V_Cyt))
+r727 : c59_Cyt + c446_Cyt -> c435_Cyt; V_Cyt * (k110 * (c59_Cyt/V_Cyt) * (c446_Cyt/V_Cyt) - kd110 * (c435_Cyt/V_Cyt))
+r728 : c83_Cyt + c446_Cyt -> c437_Cyt; V_Cyt * (k110 * (c83_Cyt/V_Cyt) * (c446_Cyt/V_Cyt) - kd110 * (c437_Cyt/V_Cyt))
+r729 : c59_Cyt + c447_Cyt -> c438_Cyt; V_Cyt * (k110 * (c59_Cyt/V_Cyt) * (c447_Cyt/V_Cyt) - kd110 * (c438_Cyt/V_Cyt))
+r730 : c83_Cyt + c447_Cyt -> c440_Cyt; V_Cyt * (k110 * (c83_Cyt/V_Cyt) * (c447_Cyt/V_Cyt) - kd110 * (c440_Cyt/V_Cyt))
+r731 : c59_Cyt + c454_Cyt -> c474_Cyt; V_Cyt * (k110 * (c59_Cyt/V_Cyt) * (c454_Cyt/V_Cyt) - kd110 * (c474_Cyt/V_Cyt))
+r732 : c83_Cyt + c454_Cyt -> c475_Cyt; V_Cyt * (k110 * (c83_Cyt/V_Cyt) * (c454_Cyt/V_Cyt) - kd110 * (c475_Cyt/V_Cyt))
+r733 : c59_Cyt + c457_Cyt -> c477_Cyt; V_Cyt * (k110 * (c59_Cyt/V_Cyt) * (c457_Cyt/V_Cyt) - kd110 * (c477_Cyt/V_Cyt))
+r734 : c83_Cyt + c457_Cyt -> c478_Cyt; V_Cyt * (k110 * (c83_Cyt/V_Cyt) * (c457_Cyt/V_Cyt) - kd110 * (c478_Cyt/V_Cyt))
+r735 : c59_Cyt + c460_Cyt -> c480_Cyt; V_Cyt * (k110 * (c59_Cyt/V_Cyt) * (c460_Cyt/V_Cyt) - kd110 * (c480_Cyt/V_Cyt))
+r736 : c83_Cyt + c460_Cyt -> c481_Cyt; V_Cyt * (k110 * (c83_Cyt/V_Cyt) * (c460_Cyt/V_Cyt) - kd110 * (c481_Cyt/V_Cyt))
+r737 : c59_Cyt + c491_Cyt -> c477_Cyt; V_Cyt * (k111 * (c59_Cyt/V_Cyt) * (c491_Cyt/V_Cyt) - kd111 * (c477_Cyt/V_Cyt))
+r738 : c83_Cyt + c491_Cyt -> c478_Cyt; V_Cyt * (k111 * (c83_Cyt/V_Cyt) * (c491_Cyt/V_Cyt) - kd111 * (c478_Cyt/V_Cyt))
+r739 : c59_Cyt + c490_Cyt -> c474_Cyt; V_Cyt * (k111 * (c59_Cyt/V_Cyt) * (c490_Cyt/V_Cyt) - kd111 * (c474_Cyt/V_Cyt))
+r740 : c83_Cyt + c490_Cyt -> c475_Cyt; V_Cyt * (k111 * (c83_Cyt/V_Cyt) * (c490_Cyt/V_Cyt) - kd111 * (c475_Cyt/V_Cyt))
+r741 : c59_Cyt + c410_Cyt -> c438_Cyt; V_Cyt * (k111 * (c59_Cyt/V_Cyt) * (c410_Cyt/V_Cyt) - kd111 * (c438_Cyt/V_Cyt))
+r742 : c83_Cyt + c410_Cyt -> c440_Cyt; V_Cyt * (k111 * (c83_Cyt/V_Cyt) * (c410_Cyt/V_Cyt) - kd111 * (c440_Cyt/V_Cyt))
+r743 : c59_Cyt + c409_Cyt -> c435_Cyt; V_Cyt * (k111 * (c59_Cyt/V_Cyt) * (c409_Cyt/V_Cyt) - kd111 * (c435_Cyt/V_Cyt))
+r744 : c83_Cyt + c409_Cyt -> c437_Cyt; V_Cyt * (k111 * (c83_Cyt/V_Cyt) * (c409_Cyt/V_Cyt) - kd111 * (c437_Cyt/V_Cyt))
+r745 : c59_Cyt + c430_Cyt -> c433_Cyt; V_Cyt * (k111 * (c59_Cyt/V_Cyt) * (c430_Cyt/V_Cyt) - kd111 * (c433_Cyt/V_Cyt))
+r746 : c83_Cyt + c430_Cyt -> c434_Cyt; V_Cyt * (k111 * (c83_Cyt/V_Cyt) * (c430_Cyt/V_Cyt) - kd111 * (c434_Cyt/V_Cyt))
+r747 : c59_Cyt + c488_Cyt -> c431_Cyt; V_Cyt * (k111 * (c59_Cyt/V_Cyt) * (c488_Cyt/V_Cyt) - kd111 * (c431_Cyt/V_Cyt))
+r748 : c83_Cyt + c488_Cyt -> c432_Cyt; V_Cyt * (k111 * (c83_Cyt/V_Cyt) * (c488_Cyt/V_Cyt) - kd111 * (c432_Cyt/V_Cyt))
+r749 : c59_Cyt + c487_Cyt -> c480_Cyt; V_Cyt * (k111 * (c59_Cyt/V_Cyt) * (c487_Cyt/V_Cyt) - kd111 * (c480_Cyt/V_Cyt))
+r750 : c83_Cyt + c487_Cyt -> c481_Cyt; V_Cyt * (k111 * (c83_Cyt/V_Cyt) * (c487_Cyt/V_Cyt) - kd111 * (c481_Cyt/V_Cyt))
+r751 : c26_Cyt + c104_Cyt -> c264_Cyt; V_Cyt * (k112 * (c26_Cyt/V_Cyt) * (c104_Cyt/V_Cyt) - kd112 * (c264_Cyt/V_Cyt))
+r752 : c26_Cyt + c261_Cyt -> c265_Cyt; V_Cyt * (k112 * (c26_Cyt/V_Cyt) * (c261_Cyt/V_Cyt) - kd112 * (c265_Cyt/V_Cyt))
+r753 : c26_Cyt + c262_Cyt -> c266_Cyt; V_Cyt * (k112 * (c26_Cyt/V_Cyt) * (c262_Cyt/V_Cyt) - kd112 * (c266_Cyt/V_Cyt))
+r754 : c26_Cyt + c263_Cyt -> c267_Cyt; V_Cyt * (k112 * (c26_Cyt/V_Cyt) * (c263_Cyt/V_Cyt) - kd112 * (c267_Cyt/V_Cyt))
+r755 : c26_Cyt + c324_Cyt -> c268_Cyt; V_Cyt * (k112 * (c26_Cyt/V_Cyt) * (c324_Cyt/V_Cyt) - kd112 * (c268_Cyt/V_Cyt))
+r756 : c26_Cyt + c405_Cyt -> c269_Cyt; V_Cyt * (k112 * (c26_Cyt/V_Cyt) * (c405_Cyt/V_Cyt) - kd112 * (c269_Cyt/V_Cyt))
+r757 : c26_Cyt + c408_Cyt -> c325_Cyt; V_Cyt * (k112 * (c26_Cyt/V_Cyt) * (c408_Cyt/V_Cyt) - kd112 * (c325_Cyt/V_Cyt))
+r758 : c28_Cyt + c104_Cyt -> c264_Cyt; V_Cyt * (k113 * (c28_Cyt/V_Cyt) * (c104_Cyt/V_Cyt) - kd113 * (c264_Cyt/V_Cyt))
+r759 : c28_Cyt + c261_Cyt -> c265_Cyt; V_Cyt * (k113 * (c28_Cyt/V_Cyt) * (c261_Cyt/V_Cyt) - kd113 * (c265_Cyt/V_Cyt))
+r760 : c28_Cyt + c262_Cyt -> c266_Cyt; V_Cyt * (k113 * (c28_Cyt/V_Cyt) * (c262_Cyt/V_Cyt) - kd113 * (c266_Cyt/V_Cyt))
+r761 : c28_Cyt + c263_Cyt -> c267_Cyt; V_Cyt * (k113 * (c28_Cyt/V_Cyt) * (c263_Cyt/V_Cyt) - kd113 * (c267_Cyt/V_Cyt))
+r762 : c28_Cyt + c324_Cyt -> c268_Cyt; V_Cyt * (k113 * (c28_Cyt/V_Cyt) * (c324_Cyt/V_Cyt) - kd113 * (c268_Cyt/V_Cyt))
+r763 : c28_Cyt + c405_Cyt -> c269_Cyt; V_Cyt * (k113 * (c28_Cyt/V_Cyt) * (c405_Cyt/V_Cyt) - kd113 * (c269_Cyt/V_Cyt))
+r764 : c28_Cyt + c479_Cyt -> c325_Cyt; V_Cyt * (k113 * (c28_Cyt/V_Cyt) * (c479_Cyt/V_Cyt) - kd113 * (c325_Cyt/V_Cyt))
+r765 : c45_Cyt + c497_Cyt -> c472_Cyt; V_Cyt * (k114 * (c45_Cyt/V_Cyt) * (c497_Cyt/V_Cyt) - kd114 * (c472_Cyt/V_Cyt))
+r766 : c72_Cyt + c497_Cyt -> c484_Cyt; V_Cyt * (k114 * (c72_Cyt/V_Cyt) * (c497_Cyt/V_Cyt) - kd114 * (c484_Cyt/V_Cyt))
+r767 : c497_Cyt + c485_Cyt -> c472_Cyt; V_Cyt * (k115 * (c497_Cyt/V_Cyt) * (c485_Cyt/V_Cyt) - kd115 * (c472_Cyt/V_Cyt))
+r768 : c497_Cyt + c485_Cyt -> c484_Cyt; V_Cyt * (k115 * (c497_Cyt/V_Cyt) * (c485_Cyt/V_Cyt) - kd115 * (c484_Cyt/V_Cyt))
+r769 : c60_Cyt -> c520_Cyt; V_Cyt * (StepLate * (c60_Cyt/V_Cyt) - kd116 * (c520_Cyt/V_Cyt))
+r770 : c488_Cyt + c521_Cyt -> c522_Cyt; V_Cyt * (k117 * (c488_Cyt/V_Cyt) * (c521_Cyt/V_Cyt) - kd117 * (c522_Cyt/V_Cyt))
+r771 : c490_Cyt + c521_Cyt -> c523_Cyt; V_Cyt * (k117 * (c490_Cyt/V_Cyt) * (c521_Cyt/V_Cyt) - kd117 * (c523_Cyt/V_Cyt))
+r772 : c409_Cyt + c521_Cyt -> c411_Cyt; V_Cyt * (k117 * (c409_Cyt/V_Cyt) * (c521_Cyt/V_Cyt) - kd117 * (c411_Cyt/V_Cyt))
+r773 : c410_Cyt + c521_Cyt -> c412_Cyt; V_Cyt * (k117 * (c410_Cyt/V_Cyt) * (c521_Cyt/V_Cyt) - kd117 * (c412_Cyt/V_Cyt))
+r774 : c491_Cyt + c521_Cyt -> c456_Cyt; V_Cyt * (k117 * (c491_Cyt/V_Cyt) * (c521_Cyt/V_Cyt) - kd117 * (c456_Cyt/V_Cyt))
+r775 : c430_Cyt + c521_Cyt -> c424_Cyt; V_Cyt * (k117 * (c430_Cyt/V_Cyt) * (c521_Cyt/V_Cyt) - kd117 * (c424_Cyt/V_Cyt))
+r776 : c487_Cyt + c521_Cyt -> c407_Cyt; V_Cyt * (k117 * (c487_Cyt/V_Cyt) * (c521_Cyt/V_Cyt) - kd117 * (c407_Cyt/V_Cyt))
+r777 : c486_Cyt + c521_Cyt -> c522_Cyt; V_Cyt * (k118 * (c486_Cyt/V_Cyt) * (c521_Cyt/V_Cyt) - kd118 * (c522_Cyt/V_Cyt))
+r778 : c454_Cyt + c521_Cyt -> c523_Cyt; V_Cyt * (k118 * (c454_Cyt/V_Cyt) * (c521_Cyt/V_Cyt) - kd118 * (c523_Cyt/V_Cyt))
+r779 : c446_Cyt + c521_Cyt -> c411_Cyt; V_Cyt * (k118 * (c446_Cyt/V_Cyt) * (c521_Cyt/V_Cyt) - kd118 * (c411_Cyt/V_Cyt))
+r780 : c447_Cyt + c521_Cyt -> c412_Cyt; V_Cyt * (k118 * (c447_Cyt/V_Cyt) * (c521_Cyt/V_Cyt) - kd118 * (c412_Cyt/V_Cyt))
+r781 : c457_Cyt + c521_Cyt -> c456_Cyt; V_Cyt * (k118 * (c457_Cyt/V_Cyt) * (c521_Cyt/V_Cyt) - kd118 * (c456_Cyt/V_Cyt))
+r782 : c445_Cyt + c521_Cyt -> c424_Cyt; V_Cyt * (k118 * (c445_Cyt/V_Cyt) * (c521_Cyt/V_Cyt) - kd118 * (c424_Cyt/V_Cyt))
+r783 : c460_Cyt + c521_Cyt -> c407_Cyt; V_Cyt * (k118 * (c460_Cyt/V_Cyt) * (c521_Cyt/V_Cyt) - kd118 * (c407_Cyt/V_Cyt))
+r784 : c140_Cyt -> c142_Cyt; V_Cyt * (c514*Step10Mio * (c140_Cyt/V_Cyt) - kd119 * (c142_Cyt/V_Cyt))
+r785 : c143_Cyt -> c144_Cyt; V_Cyt * (c514*Step10Mio * (c143_Cyt/V_Cyt) - kd119 * (c144_Cyt/V_Cyt))
+r786 : c141_Cyt + c142_Cyt -> c355_Cyt; V_Cyt * (k120 * (c141_Cyt/V_Cyt) * (c142_Cyt/V_Cyt) - kd120 * (c355_Cyt/V_Cyt))
+r787 : c155_Cyt + c157_Cyt -> c421_Cyt; V_Cyt * (k120 * (c155_Cyt/V_Cyt) * (c157_Cyt/V_Cyt) - kd120 * (c421_Cyt/V_Cyt))
+r788 : c141_Cyt + c144_Cyt -> c345_Cyt; V_Cyt * (k120 * (c141_Cyt/V_Cyt) * (c144_Cyt/V_Cyt) - kd120 * (c345_Cyt/V_Cyt))
+r789 : c155_Cyt + c158_Cyt -> c422_Cyt; V_Cyt * (k120 * (c155_Cyt/V_Cyt) * (c158_Cyt/V_Cyt) - kd120 * (c422_Cyt/V_Cyt))
+r790 : c2_Cyt + c142_Cyt -> c516_Cyt; V_Cyt * (k120b * (c2_Cyt/V_Cyt) * (c142_Cyt/V_Cyt) - kd120 * (c516_Cyt/V_Cyt))
+r791 : c2_Cyt + c144_Cyt -> c517_Cyt; V_Cyt * (k120b * (c2_Cyt/V_Cyt) * (c144_Cyt/V_Cyt) - kd120 * (c517_Cyt/V_Cyt))
+r792 : c6_Cyt + c157_Cyt -> c518_Cyt; V_Cyt * (k120b * (c6_Cyt/V_Cyt) * (c157_Cyt/V_Cyt) - kd120 * (c518_Cyt/V_Cyt))
+r793 : c6_Cyt + c158_Cyt -> c519_Cyt; V_Cyt * (k120b * (c6_Cyt/V_Cyt) * (c158_Cyt/V_Cyt) - kd120 * (c519_Cyt/V_Cyt))
+r794 : c105_Cyt + c5_Cyt -> c115_Cyt; V_Cyt * (k123h * (c105_Cyt/V_Cyt) * (c5_Cyt/V_Cyt) - kd123h * (c115_Cyt/V_Cyt))
+r795 : c105_Cyt + c5_Cyt -> c121_Cyt; V_Cyt * (k123h * (c105_Cyt/V_Cyt) * (c5_Cyt/V_Cyt) - kd123h * (c121_Cyt/V_Cyt))
+r796 : c105_Cyt + c5_Cyt -> c556_Cyt; V_Cyt * (k123h * (c105_Cyt/V_Cyt) * (c5_Cyt/V_Cyt) - kd123h * (c556_Cyt/V_Cyt))
+r797 : c105_Cyt + c5_Cyt -> c558_Cyt; V_Cyt * (k123h * (c105_Cyt/V_Cyt) * (c5_Cyt/V_Cyt) - kd123h * (c558_Cyt/V_Cyt))
+r798 : c105_Cyt + c5_Cyt -> c116_Cyt; V_Cyt * (k123 * (c105_Cyt/V_Cyt) * (c5_Cyt/V_Cyt) - kd123 * (c116_Cyt/V_Cyt))
+r799 : c105_Cyt + c148_Cyt -> c122_Cyt; V_Cyt * (k123 * (c105_Cyt/V_Cyt) * (c148_Cyt/V_Cyt) - kd123 * (c122_Cyt/V_Cyt))
+r800 : c105_Cyt + c162_Cyt -> c123_Cyt; V_Cyt * (k123 * (c105_Cyt/V_Cyt) * (c162_Cyt/V_Cyt) - kd123 * (c123_Cyt/V_Cyt))
+r801 : c105_Cyt + c163_Cyt -> c124_Cyt; V_Cyt * (k123 * (c105_Cyt/V_Cyt) * (c163_Cyt/V_Cyt) - kd123 * (c124_Cyt/V_Cyt))
+r802 : c105_Cyt + c164_Cyt -> c125_Cyt; V_Cyt * (k123 * (c105_Cyt/V_Cyt) * (c164_Cyt/V_Cyt) - kd123 * (c125_Cyt/V_Cyt))
+r803 : c105_Cyt + c8_Cyt -> c126_Cyt; V_Cyt * (k123 * (c105_Cyt/V_Cyt) * (c8_Cyt/V_Cyt) - kd123 * (c126_Cyt/V_Cyt))
+r804 : c105_Cyt + c149_Cyt -> c127_Cyt; V_Cyt * (k123 * (c105_Cyt/V_Cyt) * (c149_Cyt/V_Cyt) - kd123 * (c127_Cyt/V_Cyt))
+r805 : c105_Cyt + c150_Cyt -> c128_Cyt; V_Cyt * (k123 * (c105_Cyt/V_Cyt) * (c150_Cyt/V_Cyt) - kd123 * (c128_Cyt/V_Cyt))
+r806 : c105_Cyt + c289_Cyt -> c129_Cyt; V_Cyt * (k123 * (c105_Cyt/V_Cyt) * (c289_Cyt/V_Cyt) - kd123 * (c129_Cyt/V_Cyt))
+r807 : c105_Cyt + c445_Cyt -> c130_Cyt; V_Cyt * (k123 * (c105_Cyt/V_Cyt) * (c445_Cyt/V_Cyt) - kd123 * (c130_Cyt/V_Cyt))
+r808 : c105_Cyt + c446_Cyt -> c131_Cyt; V_Cyt * (k123 * (c105_Cyt/V_Cyt) * (c446_Cyt/V_Cyt) - kd123 * (c131_Cyt/V_Cyt))
+r809 : c105_Cyt + c447_Cyt -> c132_Cyt; V_Cyt * (k123 * (c105_Cyt/V_Cyt) * (c447_Cyt/V_Cyt) - kd123 * (c132_Cyt/V_Cyt))
+r810 : c105_Cyt + c454_Cyt -> c133_Cyt; V_Cyt * (k123 * (c105_Cyt/V_Cyt) * (c454_Cyt/V_Cyt) - kd123 * (c133_Cyt/V_Cyt))
+r811 : c105_Cyt + c457_Cyt -> c134_Cyt; V_Cyt * (k123 * (c105_Cyt/V_Cyt) * (c457_Cyt/V_Cyt) - kd123 * (c134_Cyt/V_Cyt))
+r812 : c105_Cyt + c460_Cyt -> c135_Cyt; V_Cyt * (k123 * (c105_Cyt/V_Cyt) * (c460_Cyt/V_Cyt) - kd123 * (c135_Cyt/V_Cyt))
+r813 : c105_Cyt + c486_Cyt -> c136_Cyt; V_Cyt * (k123 * (c105_Cyt/V_Cyt) * (c486_Cyt/V_Cyt) - kd123 * (c136_Cyt/V_Cyt))
+r814 : c105_Cyt + c149_Cyt -> c137_Cyt; V_Cyt * (k123 * (c105_Cyt/V_Cyt) * (c149_Cyt/V_Cyt) - kd123 * (c137_Cyt/V_Cyt))
+r815 : c105_Cyt + c150_Cyt -> c138_Cyt; V_Cyt * (k123 * (c105_Cyt/V_Cyt) * (c150_Cyt/V_Cyt) - kd123 * (c138_Cyt/V_Cyt))
+r816 : c336_Cyt + c105_Cyt -> c139_Cyt; V_Cyt * (k123 * (c336_Cyt/V_Cyt) * (c105_Cyt/V_Cyt) - kd123 * (c139_Cyt/V_Cyt))
+r817 : c335_Cyt + c105_Cyt -> c168_Cyt; V_Cyt * (k123 * (c335_Cyt/V_Cyt) * (c105_Cyt/V_Cyt) - kd123 * (c168_Cyt/V_Cyt))
+r818 : c105_Cyt + c337_Cyt -> c169_Cyt; V_Cyt * (k123 * (c105_Cyt/V_Cyt) * (c337_Cyt/V_Cyt) - kd123 * (c169_Cyt/V_Cyt))
+r819 : c105_Cyt + c338_Cyt -> c170_Cyt; V_Cyt * (k123 * (c105_Cyt/V_Cyt) * (c338_Cyt/V_Cyt) - kd123 * (c170_Cyt/V_Cyt))
+r820 : c105_Cyt + c5_Cyt -> c555_Cyt; V_Cyt * (k123 * (c105_Cyt/V_Cyt) * (c5_Cyt/V_Cyt) - kd123 * (c555_Cyt/V_Cyt))
+r821 : c105_Cyt + c5_Cyt -> c557_Cyt; V_Cyt * (k123 * (c105_Cyt/V_Cyt) * (c5_Cyt/V_Cyt) - kd123 * (c557_Cyt/V_Cyt))
+r822 : c154_Cyt -> c157_Cyt; V_Cyt * (-kd10 * (c157_Cyt/V_Cyt))
+r823 : c531_Cyt -> c286_Cyt; V_Cyt * (-kd97 * (c286_Cyt/V_Cyt))
+r824 : c141_Cyt -> c502_Cyt; V_Cyt * (-kd98 * (c502_Cyt/V_Cyt))
+r825 : c143_Cyt -> c503_Cyt; V_Cyt * (-kd99 * (c503_Cyt/V_Cyt))
+r826 : c140_Cyt -> c506_Cyt; V_Cyt * (-kd100 * (c506_Cyt/V_Cyt))
+r827 : c532_Cyt -> c525_Cyt; V_Cyt * (-kd97c * (c525_Cyt/V_Cyt))

@@ -144,8 +144,8 @@ def main(argv=None):
     L += ["## Summary", "",
           f"* **What is simulated:** PyAntiGen's definition is {sim_petab.bytes / sim_pa.bytes:.1f}x "
           f"{'smaller' if sim_pa.bytes < sim_petab.bytes else 'larger'} in bytes than PEtab's ({sim_pa.bytes:,} against "
-          f"{sim_petab.bytes:,}; {sim_petab.gzip / sim_pa.gzip:.1f}x after gzip). PEtab's SBML is {sbml.bytes / module.bytes:.1f}x the module. The "
-          "the one condition has no column, so it needs no table here.",
+          f"{sim_petab.bytes:,}; {sim_petab.gzip / sim_pa.gzip:.1f}x after gzip). PEtab's SBML is {sbml.bytes / module.bytes:.1f}x the module. "
+          "The one condition has no column, so it needs no table here.",
           f"* **Estimation problem:** {pa_total.bytes / petab_total.bytes:.2f}x the bytes of PEtab's tables "
           f"({pa_total.bytes:,} against {petab_total.bytes:,}). The measurement table is {pt['measurements'].bytes:,} bytes against "
           f"{datacsv.bytes + py['Data'].bytes:,} for the data file and its loader (PEtab repeats the observable id, the condition id, the noise parameter "

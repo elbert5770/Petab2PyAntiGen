@@ -230,7 +230,17 @@ def main(argv=None):
     noise = noise_names(problem)
     pdf = problem.parameters
     linear = frozenset(pdf.index[pdf["parameterScale"] == "lin"]) if "parameterScale" in pdf else frozenset()
-    base = score(problem, nominal)
+    # A problem whose fitted parameter vectors RoadRunner cannot integrate (Chen: CVODE does not return at the ligand step) is re-scored with AMICI's likelihood of PEtab's own problem instead:
+    # benchmarks/<problem>/scores_amici.json, label -> {nll, neg_log_l} in score()'s conventions, written by that problem's scoring script.
+    amici_scores = {}
+    if (out / "scores_amici.json").exists():
+        amici_scores = json.loads((out / "scores_amici.json").read_text(encoding="utf-8"))
+    if "published" in amici_scores:
+        declared = [float(v) for v in problem.measurements["noiseParameters"]]           # every sigma is a number in its row
+        base = {"nll": amici_scores["published"]["nll"], "neg_log_l": amici_scores["published"]["neg_log_l"], "sse": math.nan, "sigma_ml": float(np.median(declared)),
+                "n_sigmas": len(declared), "n_estimated": 0}
+    else:
+        base = score(problem, nominal)
     fits = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((out / "fits").glob("*.json"))]
     if not fits:
         sys.exit(f"no fits in {out / 'fits'}: run fit_problem.py and amici_direct.py first")
@@ -238,7 +248,13 @@ def main(argv=None):
     rows = []
     for f in fits:
         try:
-            sc = score(problem, f["params"], joint=carries_noise(problem, f["params"]))
+            if amici_scores:
+                got = amici_scores.get(f["label"], {})
+                if got.get("nll") is None:
+                    raise RuntimeError("AMICI cannot integrate this parameter vector")
+                sc = {"sse": math.nan, "sigma_ml": base["sigma_ml"], "n_sigmas": base["n_sigmas"], "nll": got["nll"], "neg_log_l": got["neg_log_l"], "n_estimated": 0}
+            else:
+                sc = score(problem, f["params"], joint=carries_noise(problem, f["params"]))
         except RuntimeError:                      # the reference solver cannot integrate this parameter vector (stiff corner of the box)
             sc = {"sse": math.nan, "sigma_ml": math.nan, "n_sigmas": base["n_sigmas"], "nll": math.nan, "neg_log_l": math.nan}
         ag = parameter_agreement(f, nominal, noise, linear)
@@ -255,7 +271,7 @@ def main(argv=None):
         "Every route starts from the same perturbed point (seed 1: each parameter x 10**U(-0.3, 0.3), inside its bounds; "
         "a route listed with another seed starts from that seed's point, the same for every route with that seed) and "
         "fits the problem's parameters on a log10 scale. Each fitted parameter vector is then **re-scored with one objective, "
-        "PEtab's own** (SBML + tables, RoadRunner, each noise parameter at its ML value), so the routes are compared on the "
+        "PEtab's own** (SBML + tables, " + ("AMICI through the PEtab importer: RoadRunner cannot integrate these vectors" if amici_scores else "RoadRunner") + ", each noise parameter at its ML value), so the routes are compared on the "
         "same footing.",
         "",
         f"PEtab's published parameters score NLL = {base['nll']:.4f} (-log L = {base['neg_log_l']:.4f}; "

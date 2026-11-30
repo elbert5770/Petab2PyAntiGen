@@ -197,3 +197,19 @@ def project_modules():
         sys.path.insert(0, str(project))
 
     return use
+
+
+@pytest.fixture(scope="session")
+def crauste_petab():
+    d = BENCHMARK / "problems" / "Crauste_CellSystems2017" / "v1"
+    if not (d / "problem.yaml").exists():
+        pytest.skip(f"PEtab Crauste_CellSystems2017 not found at {d} (set PETAB_BENCHMARK_DIR)")
+    return d
+
+
+@pytest.fixture(scope="session")
+def chen_petab():
+    d = BENCHMARK / "problems" / "Chen_MSB2009" / "v1"
+    if not (d / "problem.yaml").exists():
+        pytest.skip(f"PEtab Chen_MSB2009 not found at {d} (set PETAB_BENCHMARK_DIR)")
+    return d

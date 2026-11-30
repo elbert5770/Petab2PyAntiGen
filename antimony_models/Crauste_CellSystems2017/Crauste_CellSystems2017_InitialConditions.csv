@@ -1,0 +1,6 @@
+Species,InitialCondition,Units,Comment
+Naive_Default,8090.0,,
+EarlyEffector_Default,0.0,,
+LateEffector_Default,0.0,,
+Memory_Default,0.0,,
+Pathogen_Default,1.0,,

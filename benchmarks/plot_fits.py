@@ -207,11 +207,29 @@ def main(argv=None):
     many = len(set(zip(problem.measurements["simulationConditionId"], problem.measurements["observableId"]))) > 100
     noise = noise_names(problem)
     dense = (lambda pr, params, pu: simulate_petab(pr, {k: v for k, v in params.items() if k not in noise})) if many else _dense      # noqa: E731
-    curves = {"published": dense(problem, nominal_values(problem), per_unit)}
-    published = score(problem, nominal_values(problem))            # its noise at ML; on the footing of a fit that carries its sigmas:
-    nll = {"published": published["nll"] + (published.get("profile_const", 0.0) if any(carries_noise(problem, f["params"]) for f in fits) else 0.0)}
+    # Chen: RoadRunner cannot integrate the fitted vectors, so the curves and the NLLs come from AMICI (chen_score_amici.py: curves/<label>.csv, scores_amici.json; see compare_fits.py)
+    amici_scores = json.loads((out / "scores_amici.json").read_text(encoding="utf-8")) if (out / "scores_amici.json").exists() else {}
+
+    def from_amici(label):
+        c = pd.read_csv(out / "curves" / f"{label}.csv").rename(columns={"condition": "simulationConditionId", "observable": "observableId"})
+        c["observableParameters"] = np.nan
+        return c
+
+    if amici_scores:
+        curves = {"published": from_amici("published")}
+        nll = {"published": amici_scores["published"]["nll"]}
+    else:
+        curves = {"published": dense(problem, nominal_values(problem), per_unit)}
+        published = score(problem, nominal_values(problem))            # its noise at ML; on the footing of a fit that carries its sigmas:
+        nll = {"published": published["nll"] + (published.get("profile_const", 0.0) if any(carries_noise(problem, f["params"]) for f in fits) else 0.0)}
     for f in fits:
         try:
+            if amici_scores:
+                if amici_scores.get(f["label"], {}).get("nll") is None:
+                    raise RuntimeError("AMICI cannot integrate this parameter vector")
+                curves[f["label"]] = from_amici(f["label"])
+                nll[f["label"]] = amici_scores[f["label"]]["nll"]
+                continue
             curves[f["label"]] = dense(problem, f["params"], per_unit)
             nll[f["label"]] = score(problem, f["params"], joint=carries_noise(problem, f["params"]))["nll"]
         except RuntimeError:                      # the reference solver cannot integrate this fitted vector (stiff corner of the box)
@@ -313,7 +331,7 @@ def main(argv=None):
     for ax, panel in zip(axes, panels):
         if panel.get("xlabel") != "condition":
             ax.set_xlabel(panel.get("xlabel", "time"), color=MUTED, fontsize=8, labelpad=2)
-    fig.suptitle(f"{args.problem}: final fit of every route, re-simulated with PEtab's reference simulator",
+    fig.suptitle(f"{args.problem}: final fit of every route, re-simulated with " + ("AMICI (PEtab importer)" if amici_scores else "PEtab's reference simulator") + "",
                  x=0.01, ha="left", fontsize=12 if len(args.problem) < 24 else 10, color=INK)             # a long problem name must fit the width
     fig.text(0.01, 0.005, f"Lower NLL is better; routes within {spread:.2f} NLL of each other overlay. One start per curve, "
              "so routes may end in different optima." if spread < 5 else

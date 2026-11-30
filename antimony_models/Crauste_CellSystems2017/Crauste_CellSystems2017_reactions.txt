@@ -1,0 +1,20 @@
+compartment Default := V_Default
+
+substanceOnly species EarlyEffector_Default in Default
+substanceOnly species LateEffector_Default in Default
+substanceOnly species Memory_Default in Default
+substanceOnly species Naive_Default in Default
+substanceOnly species Pathogen_Default in Default
+
+Naive_death : Naive_Default ->; V_Default * (Naive_Default/V_Default) * mu_N
+Naive_to_EarlyEffector : Naive_Default -> EarlyEffector_Default; V_Default * (Naive_Default/V_Default) * (Pathogen_Default/V_Default) * delta_NE
+EarlyEffector_proliferation : -> EarlyEffector_Default; V_Default * (EarlyEffector_Default/V_Default) * (Pathogen_Default/V_Default) * rho_E
+EarlyEffector_death : EarlyEffector_Default ->; V_Default * (EarlyEffector_Default/V_Default)^2 * mu_EE
+EarlyEffector_to_LateEffector : EarlyEffector_Default -> LateEffector_Default; V_Default * (EarlyEffector_Default/V_Default) * delta_EL
+LateEffector_death : LateEffector_Default ->; V_Default * (LateEffector_Default/V_Default)^2 * mu_LL
+LateEffector_killed_by_EarlyEffector : LateEffector_Default ->; V_Default * (EarlyEffector_Default/V_Default) * (LateEffector_Default/V_Default) * mu_LE
+LateEffector_to_Memory : LateEffector_Default -> Memory_Default; V_Default * (LateEffector_Default/V_Default) * delta_LM
+Pathogen_growth : -> Pathogen_Default; V_Default * (Pathogen_Default/V_Default)^2 * rho_P
+Pathogen_killed_by_EarlyEffector : Pathogen_Default ->; V_Default * (EarlyEffector_Default/V_Default) * (Pathogen_Default/V_Default) * mu_PE
+Pathogen_killed_by_LateEffector : Pathogen_Default ->; V_Default * (LateEffector_Default/V_Default) * (Pathogen_Default/V_Default) * mu_PL
+Pathogen_decay : Pathogen_Default ->; V_Default * (Pathogen_Default/V_Default) * mu_P

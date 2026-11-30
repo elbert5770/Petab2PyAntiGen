@@ -85,6 +85,8 @@ ap.add_argument("--max-evals", type=int, default=6000, help="evaluation budget (
 ap.add_argument("--fail-value", type=float, default=1e10, help="objective given to a point AMICI cannot integrate at any tolerance of --retry (a zero gradient: the line search backs off, as in "
                 "PyAntiGen's engine); 0: raise instead")
 ap.add_argument("--rtol", type=float, default=None, help="solver relative tolerance (default: AMICI's)")
+ap.add_argument("--wall", type=float, default=None, help="wall-time budget in seconds: the best point found so far is the result when it is spent (Chen: one gradient costs minutes)")
+ap.add_argument("--klu", action="store_true", help="sparse (KLU) linear solver, for a large sparse network (Chen: 500 states, 5x faster than AMICI's dense default)")
 ap.add_argument("--atol", type=float, default=None, help="solver absolute tolerance (default: AMICI's, 1e-16)")
 ap.add_argument("--fsa-rtol", type=float, default=None, help="relative tolerance of the sensitivities (default: AMICI's; Lang needs it looser than the states')")
 ap.add_argument("--fsa-atol", type=float, default=None, help="absolute tolerance of the sensitivities (default: AMICI's)")
@@ -118,6 +120,8 @@ print(f"RESULT import/compile: {time.time() - t:.1f} s")
 solver = model.create_solver()
 solver.set_sensitivity_order(amici.sim.sundials.SensitivityOrder.first)
 solver.set_max_steps(2000000)           # AMICI's default step budget is small for a stiff network (PyAntiGen's default is 2e6 too)
+if args.klu:
+    solver.set_linear_solver(amici.sim.sundials.LinearSolver.KLU)
 if args.rtol:
     solver.set_relative_tolerance(args.rtol)
 if args.atol:       # Smith: the sensitivity integration fails ("too much work") at AMICI's default atol of 1e-16
@@ -261,7 +265,16 @@ print("RESULT start: noise parameters at their ML values:", {g: round(start_pars
 
 
 
+class _OutOfTime(Exception):
+    pass
+
+
+best = {"f": math.inf, "x": None}
+
+
 def fun(x):
+    if args.wall and time.time() - t0 > args.wall:
+        raise _OutOfTime()
     pars = dict(nominal)
     pars.update({n: from_x(n, v) for n, v in zip(free, x)})
     t = time.time()
@@ -284,6 +297,8 @@ def fun(x):
         pn, pg = prior_value_and_gradient({p: to_x(p, pars[p]) for p in PRIORS})
         nll += pn
         g = g + np.array([pg.get(n, 0.0) for n in free])
+    if nll < best["f"]:
+        best["f"], best["x"] = nll, np.array(x, dtype=float)
     if calls["n"] % 25 == 0:
         print(f"RESULT progress: {calls['n']} calls, -llh - constant = {nll - CONST:.4f}, {time.time() - t0:.0f} s", flush=True)
     return nll, g
@@ -291,8 +306,12 @@ def fun(x):
 
 x0 = np.array([to_x(n, start_pars[n]) for n in free])
 t0 = time.time()
-res = minimize(fun, x0, jac=True, method="L-BFGS-B", bounds=[(lo[p], hi[p]) for p in free],
-               options={"maxiter": 2000, "maxfun": args.max_evals})
+try:
+    res = minimize(fun, x0, jac=True, method="L-BFGS-B", bounds=[(lo[p], hi[p]) for p in free],
+                   options={"maxiter": 2000, "maxfun": args.max_evals})
+except _OutOfTime:                                                  # the budget is spent: the best point so far is the result
+    from scipy.optimize import OptimizeResult
+    res = OptimizeResult(x=best["x"], fun=best["f"], success=False, message=f"wall-time budget of {args.wall:g} s spent", nit=0, nfev=calls["n"])
 wall = time.time() - t0
 print(f"RESULT success={res.success} msg={res.message}")
 print(f"RESULT integration failures retried at a looser tolerance: {calls['retried']} of {calls['n']} calls; scored as failed evaluations: {calls.get('failed', 0)}")

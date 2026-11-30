@@ -1,0 +1,42 @@
+{
+ "published": {
+  "nll": 130481.48111194327,
+  "neg_log_l": 130591.75373592784,
+  "solver": "AMICI rtol 1e-08 atol 1e-12"
+ },
+ "direct_amici_lbfgsb_seed2": {
+  "nll": 1351.5154443912847,
+  "neg_log_l": 1461.7880683758456,
+  "solver": "AMICI rtol 1e-08 atol 1e-12"
+ },
+ "pyantigen_amici_lbfgsb": {
+  "nll": 11802.533120851367,
+  "neg_log_l": 11912.805744835929,
+  "solver": "AMICI rtol 1e-08 atol 1e-12"
+ },
+ "pyantigen_amici_lbfgsb_seed0": {
+  "nll": 6178.532892216233,
+  "neg_log_l": 6288.805516200794,
+  "solver": "AMICI rtol 1e-08 atol 1e-12"
+ },
+ "pyantigen_amici_lbfgsb_seed2": {
+  "nll": 280864.11958501005,
+  "neg_log_l": 280974.3922089946,
+  "solver": "AMICI rtol 1e-08 atol 1e-12"
+ },
+ "pyantigen_amici_lm": {
+  "nll": 7425.1840427897605,
+  "neg_log_l": 7535.456666774321,
+  "solver": "AMICI rtol 1e-08 atol 1e-12"
+ },
+ "pyantigen_amici_lm_seed0": {
+  "nll": 17953.643669818066,
+  "neg_log_l": 18063.916293802627,
+  "solver": "AMICI rtol 1e-08 atol 1e-12"
+ },
+ "pyantigen_amici_lm_seed2": {
+  "nll": 6277.790936696433,
+  "neg_log_l": 6388.063560680994,
+  "solver": "AMICI rtol 1e-08 atol 1e-12"
+ }
+}

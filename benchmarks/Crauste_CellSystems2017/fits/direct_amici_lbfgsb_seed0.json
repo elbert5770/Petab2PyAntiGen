@@ -1,0 +1,33 @@
+{
+ "problem": "Crauste_CellSystems2017",
+ "label": "direct_amici_lbfgsb_seed0",
+ "route": "PEtab -> AMICI directly / L-BFGS-B",
+ "backend": "amici",
+ "method": "L-BFGS-B",
+ "sigma": "estimated jointly (PEtab parameters)",
+ "exact_derivatives": true,
+ "seed": 0,
+ "params": {
+  "delta_EL": 0.5179459374243324,
+  "delta_LM": 0.02258063694160389,
+  "delta_NE": 0.011930787933651647,
+  "mu_EE": 3.9135946593959796e-05,
+  "mu_LE": 1.0000000000000696e-10,
+  "mu_LL": 8.115201304983263e-06,
+  "mu_N": 0.7399073043963249,
+  "mu_P": 1.0000000352209394e-05,
+  "mu_PE": 1.4124872408479404e-10,
+  "mu_PL": 3.634030862462872e-05,
+  "rho_E": 0.5074156490100896,
+  "rho_P": 0.12638229262361805
+ },
+ "objective": 171.66626837195415,
+ "success": true,
+ "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+ "nfev": 8,
+ "nit": 1,
+ "wall_s": 0.4,
+ "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+ "python": "3.12.3",
+ "note": "objective = -llh + priors - N/2 ln(2 pi) - N_est/2 (N_est: points of estimated noise parameters); solver rtol 1e-10, atol 1e-14, retry [(1e-09, 1e-12), (1e-08, 1e-11)]"
+}

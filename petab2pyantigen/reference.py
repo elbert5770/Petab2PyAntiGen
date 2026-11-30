@@ -163,6 +163,7 @@ def simulate_petab(problem: PetabProblem, parameters: dict[str, float] | None = 
     species = list(r.model.getFloatingSpeciesIds()) + list(r.model.getBoundarySpeciesIds())
     doc = libsbml.readSBMLFromFile(str(problem.sbml_path))
     substance_only = {sp.getId() for sp in doc.getModel().getListOfSpecies() if sp.getHasOnlySubstanceUnits()}
+    windows = _ramp_windows(doc.getModel())
     for pid in model_params & set(pars):
         # assignment-rule targets (e.g. inflow) are not settable; their drivers are
         try:
@@ -241,7 +242,7 @@ def simulate_petab(problem: PetabProblem, parameters: dict[str, float] | None = 
             chunk = np.array([lo] + [float(t) + offset for t in times if lo < t + offset < stop] + [stop])
             if j:
                 r.model.setTime(lo)
-            piece = r.simulate(times=chunk, selections=selections)
+            piece = _simulate_chunk(r, chunk, selections, windows, abs_tol, rel_tol)
             pieces.append(piece if last else piece[:-1])                       # the row at ``stop`` is the next chunk's first, at ``hi``
         res = np.vstack(pieces)
         sim_df = pd.DataFrame(res, columns=["time"] + species + ruled)
@@ -254,6 +255,43 @@ def simulate_petab(problem: PetabProblem, parameters: dict[str, float] | None = 
             y = float(_eval(obs["observableFormula"], ns))
             rows.append({**m.to_dict(), "simulation": y})
     return pd.DataFrame(rows)
+
+
+def _ramp_windows(model) -> list[tuple[float, float]]:
+    """Windows of time in which the SBML's rules switch an input on with a short ramp (Chen: ``Step1 := A * piecewise(0, time - 1800 < 0, 1) + sin(50 * pi * (time - 1799.99)) * (...)``,
+    a quarter sine over 0.01 s). RoadRunner's CVODE cannot cross the first breakpoint at a tight tolerance (it never returns); at rtol 1e-4 inside the window it does, and agrees with AMICI,
+    which handles the breakpoints as events, to 1e-7 afterwards. Breakpoints are the ``time - T`` of the rules' formulas, those less than a second apart one window."""
+    points = sorted({float(t) for i in range(model.getNumRules())
+                     for t in re.findall(r"time - ([0-9][0-9.]*(?:[eE][-+]?[0-9]+)?)\)", libsbml.formulaToL3String(model.getRule(i).getMath()))})
+    windows: list[list[float]] = []
+    for t in points:
+        if windows and t - windows[-1][1] < 1.0:
+            windows[-1][1] = t
+        else:
+            windows.append([t, t])
+    return [(lo, hi) for lo, hi in windows if hi > lo]
+
+
+def _simulate_chunk(r, chunk, selections, windows, abs_tol, rel_tol):
+    """``r.simulate`` over ``chunk``, with the tolerance loosened inside every ramp window (from 1 ms before it to 20 ms after it)."""
+    if not windows:
+        return r.simulate(times=chunk, selections=selections)
+    bounds = [b for lo, hi in windows for b in (lo - 1e-3, hi + 0.02)]
+    pts = np.array(sorted({float(t) for t in chunk} | {b for b in bounds if chunk[0] < b < chunk[-1]}))
+    loose = [any(lo - 1e-3 <= a and b <= hi + 0.02 + 1e-12 for lo, hi in windows) for a, b in zip(pts[:-1], pts[1:])]
+    pieces, k = [], 0
+    while k < len(loose):
+        j = k
+        while j + 1 < len(loose) and loose[j + 1] == loose[k]:
+            j += 1
+        r.integrator.relative_tolerance, r.integrator.absolute_tolerance = (1e-4, 1e-8) if loose[k] else (rel_tol, abs_tol)
+        if k:
+            r.model.setTime(pts[k])
+        out = r.simulate(times=pts[k:j + 2], selections=selections)
+        pieces.append(out if j + 2 == len(pts) else out[:-1])
+        k = j + 1
+    r.integrator.relative_tolerance, r.integrator.absolute_tolerance = rel_tol, abs_tol
+    return np.vstack(pieces)
 
 
 def placeholders(row, pars: dict, kind: str, column: str) -> dict:

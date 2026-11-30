@@ -1,0 +1,4 @@
+observable_Naive := Naive_Default
+observable_EarlyEffector := EarlyEffector_Default
+observable_LateEffector := LateEffector_Default
+observable_Memory := Memory_Default

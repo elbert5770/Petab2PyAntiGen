@@ -51,6 +51,6 @@ Together 40 code lines, plus the reaction module (29 code lines) and one small d
 
 ## Summary
 
-* **What is simulated:** PyAntiGen's definition is 3.6x smaller in bytes than PEtab's (6,508 against 23,445; 1.1x after gzip). PEtab's SBML is 6.1x the module. The the one condition has no column, so it needs no table here.
+* **What is simulated:** PyAntiGen's definition is 3.6x smaller in bytes than PEtab's (6,508 against 23,445; 1.1x after gzip). PEtab's SBML is 6.1x the module. The one condition has no column, so it needs no table here.
 * **Estimation problem:** 1.60x the bytes of PEtab's tables (9,546 against 5,960). The measurement table is 3,926 bytes against 1,443 for the data file and its loader (PEtab repeats the observable id, the condition id, the noise parameter and a dataset id on every row; here an observable is a column). The rest is code that PEtab has no place for (the optimizer variant, the loss configuration, the solver settings).
 * **Everything, harness excluded:** 16,054 bytes against 29,405 (1.8x).
