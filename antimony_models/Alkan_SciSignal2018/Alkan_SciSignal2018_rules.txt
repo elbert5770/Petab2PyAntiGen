@@ -1,0 +1,12 @@
+CellsCasp_count := ((Cells_Apo4_Well/V_Well) + (Cells_Apo_ReOx_Well/V_Well))
+Cells_count := ((Cells_Well/V_Well) + (Cells_Cycle_S_Well/V_Well) + (Cells_Cycle_G2_Well/V_Well) + (Cells_SSBDamage_S_Well/V_Well) + (Cells_DSBDamage_S_Well/V_Well) + (Cells_DSBDamage_G2_Well/V_Well) + (Cells_Apo_Well/V_Well) + (Cells_Apo1_Well/V_Well) + (Cells_Apo2_Well/V_Well) + (Cells_Apo3_Well/V_Well) + (Cells_Apo4_Well/V_Well) + (Cells_Apo_ReOx_Well/V_Well))
+Wip1_mRNA_fold := scale_wip1_mRNA_fold * ((Wip1_mRNA_G2_Well/V_Well) + (Wip1_mRNA_S_Well/V_Well)) + 1
+p21_mRNA_fold := scale_p21_mRNA_fold * ((p21_mRNA_S_Well/V_Well) + (p21_mRNA_G2_Well/V_Well)) + 1
+pATM_au := scale_patm_au * ((pATM_G2_Well/V_Well) + (pATM_S_Well/V_Well))
+pChk1_au := scale_pchk1_au * ((pChk1_G2_Well/V_Well) + (pChk1_S_Well/V_Well))
+pChk2_au := scale_pchk2_au * ((pChk2_S_Well/V_Well) + (pChk2_G2_Well/V_Well))
+pDNAPK_au := scale_pdnapk_au * ((pDNAPK_G2_Well/V_Well) + (pDNAPK_S_Well/V_Well))
+pp53_au := scale_pp53_au * ((pp53_S_Well/V_Well) + (pp53_G2_Well/V_Well))
+tp21_au := scale_tp21_au * ((p21_S_Well/V_Well) + (p21_G2_Well/V_Well))
+tp53_au := scale_tp53_au * ((pp53_S_Well/V_Well) + (pp53_G2_Well/V_Well))
+yH2AX_au := scale_yh2ax_au * ((yH2AX_S_Well/V_Well) + (yH2AX_G2_Well/V_Well))

@@ -1,0 +1,135 @@
+compartment Well := V_Well
+
+substanceOnly species Cells_Apo1_Well in Well
+substanceOnly species Cells_Apo2_Well in Well
+substanceOnly species Cells_Apo3_Well in Well
+substanceOnly species Cells_Apo4_Well in Well
+substanceOnly species Cells_Apo_ReOx_Well in Well
+substanceOnly species Cells_Apo_Well in Well
+substanceOnly species Cells_Cycle_G2_Well in Well
+substanceOnly species Cells_Cycle_S_Well in Well
+substanceOnly species Cells_DSBDamage_G2_Well in Well
+substanceOnly species Cells_DSBDamage_S_Well in Well
+substanceOnly species Cells_Dead_Well in Well
+substanceOnly species Cells_SSBDamage_S_Well in Well
+substanceOnly species Cells_Well in Well
+substanceOnly species Space_Well in Well
+substanceOnly species Wip1_G2_Well in Well
+substanceOnly species Wip1_S_Well in Well
+substanceOnly species Wip1_mRNA_G2_Well in Well
+substanceOnly species Wip1_mRNA_S_Well in Well
+substanceOnly species p21_G2_Well in Well
+substanceOnly species p21_S_Well in Well
+substanceOnly species p21_mRNA_G2_Well in Well
+substanceOnly species p21_mRNA_S_Well in Well
+substanceOnly species pATM_G2_Well in Well
+substanceOnly species pATM_S_Well in Well
+substanceOnly species pATR_G2_Well in Well
+substanceOnly species pATR_S_Well in Well
+substanceOnly species pChk1_G2_Well in Well
+substanceOnly species pChk1_S_Well in Well
+substanceOnly species pChk2_G2_Well in Well
+substanceOnly species pChk2_S_Well in Well
+substanceOnly species pDNAPK_G2_Well in Well
+substanceOnly species pDNAPK_S_Well in Well
+substanceOnly species pp53_G2_Well in Well
+substanceOnly species pp53_S_Well in Well
+substanceOnly species yH2AX_G2_Well in Well
+substanceOnly species yH2AX_S_Well in Well
+
+R1_enter_S : Space_Well + Cells_Well -> Cells_Cycle_S_Well; V_Well * (((Cells_Well/V_Well)/V_Well) * ((Space_Well/V_Well)/V_Well) * kt / init_Space)
+R2_S_to_G2 : Cells_Cycle_S_Well -> Cells_Cycle_G2_Well; V_Well * (((Cells_Cycle_S_Well/V_Well)/V_Well) * kt * (init_Cells_Cycle_G2_rel - 1) * (init_Cells_Cycle_S_rel - 1) * (init_Cells * init_Cells_Cycle_S_rel + init_Cells * (init_Cells_Cycle_G2_rel - 1) * (init_Cells_Cycle_S_rel - 1) - 2 * init_Cells * init_Cells_Cycle_G2_rel * (init_Cells_Cycle_S_rel - 1)) / (init_Cells_Cycle_S_rel * (2 * init_Cells * init_Cells_Cycle_S_rel + init_Cells * (init_Cells_Cycle_G2_rel - 1) * (init_Cells_Cycle_S_rel - 1) - 2 * init_Cells * init_Cells_Cycle_G2_rel * (init_Cells_Cycle_S_rel - 1))))
+R3_G2_to_Cells : Cells_Cycle_G2_Well -> 2 Cells_Well; V_Well * (((Cells_Cycle_G2_Well/V_Well)/V_Well) * -(init_Cells * kt * (init_Cells_Cycle_G2_rel - 1) * (init_Cells_Cycle_S_rel - 1) * (init_Cells * init_Cells_Cycle_S_rel + init_Cells * (init_Cells_Cycle_G2_rel - 1) * (init_Cells_Cycle_S_rel - 1) - init_Cells * init_Cells_Cycle_G2_rel * (init_Cells_Cycle_S_rel - 1))) / ((init_Cells^2 * init_Cells_Cycle_G2_rel * (init_Cells_Cycle_G2_rel - 1) * (init_Cells_Cycle_S_rel - 1)^2 - 2 * init_Cells^2 * init_Cells_Cycle_G2_rel^2 * (init_Cells_Cycle_S_rel - 1)^2) + 2 * init_Cells^2 * init_Cells_Cycle_G2_rel * init_Cells_Cycle_S_rel * (init_Cells_Cycle_S_rel - 1)))
+R4_Cells_Apo_to_Cells_Apo1 : Cells_Apo_Well -> Cells_Apo1_Well; k_death_delay * (Cells_Apo_Well/V_Well) * V_Well
+R5_Cells_Apo1_to_Cells_Apo2 : Cells_Apo1_Well -> Cells_Apo2_Well; k_death_delay * (Cells_Apo1_Well/V_Well) * V_Well
+R6_Cells_Apo2_to_Cells_Apo3 : Cells_Apo2_Well -> Cells_Apo3_Well; k_death_delay * (Cells_Apo2_Well/V_Well) * V_Well
+R7_Cells_Apo3_to_Cells_Apo4 : Cells_Apo3_Well -> Cells_Apo4_Well; k_death_delay * (Cells_Apo3_Well/V_Well) * V_Well
+R8_Apo4_to_Dead : Cells_Apo4_Well -> Cells_Dead_Well; k_death * (Cells_Apo4_Well/V_Well) * V_Well
+R9_Cells_dox_to_ReOx : Cells_Well -> Cells_Apo_ReOx_Well; V_Well * (((Cells_Well/V_Well)/V_Well) * k_dox_apo * (Dox_level^6 / (Dox_level^6 + k_dox_kd^6)))
+R10_Cells_Cycle_S_dox_to_ReOx : Cells_Cycle_S_Well -> Cells_Apo_ReOx_Well; V_Well * (((Cells_Cycle_S_Well/V_Well)/V_Well) * k_dox_apo * (Dox_level^6 / (Dox_level^6 + k_dox_kd^6)))
+R11_Cells_Cycle_G2_dox_to_ReOx : Cells_Cycle_G2_Well -> Cells_Apo_ReOx_Well; V_Well * (((Cells_Cycle_G2_Well/V_Well)/V_Well) * k_dox_apo * (Dox_level^6 / (Dox_level^6 + k_dox_kd^6)))
+R12_Cells_SSBDamage_S_dox_to_ReOx : Cells_SSBDamage_S_Well -> Cells_Apo_ReOx_Well; V_Well * (((Cells_SSBDamage_S_Well/V_Well)/V_Well) * k_dox_apo * (Dox_level^6 / (Dox_level^6 + k_dox_kd^6)))
+R13_Cells_DSBDamage_S_dox_to_ReOx : Cells_DSBDamage_S_Well -> Cells_Apo_ReOx_Well; V_Well * (((Cells_DSBDamage_S_Well/V_Well)/V_Well) * k_dox_apo * (Dox_level^6 / (Dox_level^6 + k_dox_kd^6)))
+R14_Cells_DSBDamage_G2_dox_to_ReOx : Cells_DSBDamage_G2_Well -> Cells_Apo_ReOx_Well; V_Well * (((Cells_DSBDamage_G2_Well/V_Well)/V_Well) * k_dox_apo * (Dox_level^6 / (Dox_level^6 + k_dox_kd^6)))
+R15_Cells_Apo_dox_to_ReOx : Cells_Apo_Well -> Cells_Apo_ReOx_Well; V_Well * (((Cells_Apo_Well/V_Well)/V_Well) * k_dox_apo * (Dox_level^6 / (Dox_level^6 + k_dox_kd^6)))
+R16_Cells_Apo1_dox_to_ReOx : Cells_Apo1_Well -> Cells_Apo_ReOx_Well; V_Well * (((Cells_Apo1_Well/V_Well)/V_Well) * k_dox_apo * (Dox_level^6 / (Dox_level^6 + k_dox_kd^6)))
+R17_Cells_Apo2_dox_to_ReOx : Cells_Apo2_Well -> Cells_Apo_ReOx_Well; V_Well * (((Cells_Apo2_Well/V_Well)/V_Well) * k_dox_apo * (Dox_level^6 / (Dox_level^6 + k_dox_kd^6)))
+R18_Cells_Apo3_dox_to_ReOx : Cells_Apo3_Well -> Cells_Apo_ReOx_Well; V_Well * (((Cells_Apo3_Well/V_Well)/V_Well) * k_dox_apo * (Dox_level^6 / (Dox_level^6 + k_dox_kd^6)))
+R19_Cells_Apo4_dox_to_ReOx : Cells_Apo4_Well -> Cells_Apo_ReOx_Well; V_Well * (((Cells_Apo4_Well/V_Well)/V_Well) * k_dox_apo * (Dox_level^6 / (Dox_level^6 + k_dox_kd^6)))
+R20_ReOx_to_Dead : Cells_Apo_ReOx_Well -> Cells_Dead_Well; k_death_reox * (Cells_Apo_ReOx_Well/V_Well) * V_Well
+R21_Dead_to_Space : Cells_Dead_Well -> Space_Well; k_lyse * (Cells_Dead_Well/V_Well) * V_Well
+R22_gem_SSB : Cells_Cycle_S_Well -> Cells_SSBDamage_S_Well; V_Well * (Gem_level * ((Cells_Cycle_S_Well/V_Well)/V_Well) * k_damage_gem_ssb)
+R23_dox_DSB_G2 : Cells_Cycle_G2_Well -> Cells_DSBDamage_G2_Well; V_Well * (((Cells_Cycle_G2_Well/V_Well)/V_Well) * k_damage_dox_dsb * Dox_level)
+R24_sn38_SSB : Cells_Cycle_S_Well -> Cells_SSBDamage_S_Well; V_Well * (SN38_level * ((Cells_Cycle_S_Well/V_Well)/V_Well) * k_damage_sn38_ssb)
+R25_SSB_to_DSB : Cells_SSBDamage_S_Well -> Cells_DSBDamage_S_Well; V_Well * (((Cells_SSBDamage_S_Well/V_Well)/V_Well) * (k_ssb_to_dsb + k_ssb_to_dsb_sn38 * piecewise(1, SN38_level > 0, 0)))
+R26_SSB_repair_S : Cells_SSBDamage_S_Well -> Cells_Cycle_S_Well; V_Well * (((Cells_SSBDamage_S_Well/V_Well)/V_Well) * k_rep_s * ((pATR_S_Well/V_Well)/V_Well))
+R27_DSB_repair_nhej_S : Cells_DSBDamage_S_Well -> Cells_Cycle_S_Well; V_Well * (((Cells_DSBDamage_S_Well/V_Well)/V_Well) * k_rep_nhej * ((pDNAPK_S_Well/V_Well)/V_Well) / (((Cells_DSBDamage_S_Well/V_Well)/V_Well) + k_rep_nhej_sat))
+R28_DSB_repair_nhej_G2 : Cells_DSBDamage_G2_Well -> Cells_Cycle_G2_Well; V_Well * (((Cells_DSBDamage_G2_Well/V_Well)/V_Well) * k_rep_nhej * ((pDNAPK_G2_Well/V_Well)/V_Well) / (((Cells_DSBDamage_G2_Well/V_Well)/V_Well) + k_rep_nhej_sat))
+R29_DSB_repair_hr_G2 : Cells_DSBDamage_G2_Well -> Cells_Cycle_G2_Well; V_Well * (((Cells_DSBDamage_G2_Well/V_Well)/V_Well) * k_rep_hr * ((pATM_G2_Well/V_Well)/V_Well) * ((pATR_G2_Well/V_Well)/V_Well))
+R30_SSB_apo_p53 : Cells_SSBDamage_S_Well -> Cells_Apo_Well; V_Well * (((Cells_SSBDamage_S_Well/V_Well)/V_Well) * k_apo_ssb * ((pp53_S_Well/V_Well)/V_Well))
+R31_DSB_apo_p53_S : Cells_DSBDamage_S_Well -> Cells_Apo_Well; V_Well * (((Cells_DSBDamage_S_Well/V_Well)/V_Well) * k_apo_dsb_s * ((pp53_S_Well/V_Well)/V_Well))
+R32_DSB_apo_p53_G2 : Cells_DSBDamage_G2_Well -> Cells_Apo_Well; V_Well * (((Cells_DSBDamage_G2_Well/V_Well)/V_Well) * k_apo_dsb_g2 * ((pp53_G2_Well/V_Well)/V_Well))
+R33_SSB_apo_chk1 : Cells_SSBDamage_S_Well -> 2 Cells_Apo_Well; V_Well * (((Cells_SSBDamage_S_Well/V_Well)/V_Well) * kt_apo / (k_cyc_arr_chk1 * ((pChk1_S_Well/V_Well)/V_Well) + 1))
+R34_DSB_apo_chk1 : Cells_DSBDamage_S_Well -> 2 Cells_Apo_Well; V_Well * (((Cells_DSBDamage_S_Well/V_Well)/V_Well) * kt_apo / (k_cyc_arr_chk1 * ((pChk1_S_Well/V_Well)/V_Well) + 1))
+R35_DSB_apo_chk2 : Cells_DSBDamage_G2_Well -> 2 Cells_Apo_Well; V_Well * (((Cells_DSBDamage_G2_Well/V_Well)/V_Well) * kt_apo / (k_cyc_arr_chk2 * ((pChk2_G2_Well/V_Well)/V_Well) + 1))
+R36_pATR_act_SSB_S : -> pATR_S_Well; V_Well * (((Cells_SSBDamage_S_Well/V_Well)/V_Well) * p_atr_act_ssb * (1 - ((pATR_S_Well/V_Well)/V_Well)) / (((Cells_Well/V_Well)/V_Well) + ((Cells_Cycle_S_Well/V_Well)/V_Well) + ((Cells_Cycle_G2_Well/V_Well)/V_Well) + ((Cells_SSBDamage_S_Well/V_Well)/V_Well) + ((Cells_DSBDamage_S_Well/V_Well)/V_Well) + ((Cells_DSBDamage_G2_Well/V_Well)/V_Well) + ((Cells_Apo_Well/V_Well)/V_Well) + ((Cells_Apo1_Well/V_Well)/V_Well) + ((Cells_Apo2_Well/V_Well)/V_Well) + ((Cells_Apo3_Well/V_Well)/V_Well) + ((Cells_Apo4_Well/V_Well)/V_Well) + ((Cells_Apo_ReOx_Well/V_Well)/V_Well)))
+R37_pATR_act_pATM_S : -> pATR_S_Well; V_Well * (((pATM_S_Well/V_Well)/V_Well) * p_atr_act_atm * (1 - ((pATR_S_Well/V_Well)/V_Well)))
+R38_pATR_decay_S : pATR_S_Well ->; r_decay * (pATR_S_Well/V_Well) * V_Well
+R39_pChk1_act_pATR_S : -> pChk1_S_Well; V_Well * (((pATR_S_Well/V_Well)/V_Well) * p_chk1_act * (1 - ((pChk1_S_Well/V_Well)/V_Well)))
+R40_pChk1_decay_S : pChk1_S_Well ->; r_decay * (pChk1_S_Well/V_Well) * V_Well
+R41_pChk1_dea_Wip1_S : pChk1_S_Well ->; V_Well * (((Wip1_S_Well/V_Well)/V_Well) * ((pChk1_S_Well/V_Well)/V_Well) * p_chk1_dea_wip1)
+R42_pATM_act_DSB_S : -> pATM_S_Well; V_Well * (((Cells_DSBDamage_S_Well/V_Well)/V_Well) * p_atm_act_dsb * (1 - ((pATM_S_Well/V_Well)/V_Well)) / (((Cells_Well/V_Well)/V_Well) + ((Cells_Cycle_S_Well/V_Well)/V_Well) + ((Cells_Cycle_G2_Well/V_Well)/V_Well) + ((Cells_SSBDamage_S_Well/V_Well)/V_Well) + ((Cells_DSBDamage_S_Well/V_Well)/V_Well) + ((Cells_DSBDamage_G2_Well/V_Well)/V_Well) + ((Cells_Apo_Well/V_Well)/V_Well) + ((Cells_Apo1_Well/V_Well)/V_Well) + ((Cells_Apo2_Well/V_Well)/V_Well) + ((Cells_Apo3_Well/V_Well)/V_Well) + ((Cells_Apo4_Well/V_Well)/V_Well) + ((Cells_Apo_ReOx_Well/V_Well)/V_Well)))
+R43_pATM_decay_S : pATM_S_Well ->; r_decay * (pATM_S_Well/V_Well) * V_Well
+R44_pChk2_act_pATM_S : -> pChk2_S_Well; V_Well * (((pATM_S_Well/V_Well)/V_Well) * p_chk2_act * (1 - ((pChk2_S_Well/V_Well)/V_Well)))
+R45_pChk2_decay_S : pChk2_S_Well ->; r_decay * (pChk2_S_Well/V_Well) * V_Well
+R46_pChk2_dea_Wip1_S : pChk2_S_Well ->; V_Well * (((Wip1_S_Well/V_Well)/V_Well) * ((pChk2_S_Well/V_Well)/V_Well) * p_chk2_dea_wip1)
+R47_pDNAPK_act_DSB_S : -> pDNAPK_S_Well; V_Well * (((Cells_DSBDamage_S_Well/V_Well)/V_Well) * p_dnapk_act * (1 - ((pDNAPK_S_Well/V_Well)/V_Well)) / (((Cells_Well/V_Well)/V_Well) + ((Cells_Cycle_S_Well/V_Well)/V_Well) + ((Cells_Cycle_G2_Well/V_Well)/V_Well) + ((Cells_SSBDamage_S_Well/V_Well)/V_Well) + ((Cells_DSBDamage_S_Well/V_Well)/V_Well) + ((Cells_DSBDamage_G2_Well/V_Well)/V_Well) + ((Cells_Apo_Well/V_Well)/V_Well) + ((Cells_Apo1_Well/V_Well)/V_Well) + ((Cells_Apo2_Well/V_Well)/V_Well) + ((Cells_Apo3_Well/V_Well)/V_Well) + ((Cells_Apo4_Well/V_Well)/V_Well) + ((Cells_Apo_ReOx_Well/V_Well)/V_Well)))
+R48_pDNAPK_decay_S : pDNAPK_S_Well ->; r_decay * (pDNAPK_S_Well/V_Well) * V_Well
+R49_pDNAPK_dea_Wip1_S : pDNAPK_S_Well ->; V_Well * (((Wip1_S_Well/V_Well)/V_Well) * ((pDNAPK_S_Well/V_Well)/V_Well) * p_dnapk_dea_wip1)
+R50_pp53_act_pATR_S : -> pp53_S_Well; V_Well * (((pATR_S_Well/V_Well)/V_Well) * p_p53_act_atr * (1 - ((pp53_S_Well/V_Well)/V_Well)))
+R51_pp53_act_pChk1_S : -> pp53_S_Well; V_Well * (((pChk1_S_Well/V_Well)/V_Well) * p_p53_act_chk1 * (1 - ((pp53_S_Well/V_Well)/V_Well)))
+R52_pp53_act_pATM_S : -> pp53_S_Well; V_Well * (((pATM_S_Well/V_Well)/V_Well) * p_p53_act_atm * (1 - ((pp53_S_Well/V_Well)/V_Well)))
+R53_pp53_act_pChk2_S : -> pp53_S_Well; V_Well * (((pChk2_S_Well/V_Well)/V_Well) * p_p53_act_chk2 * (1 - ((pp53_S_Well/V_Well)/V_Well)))
+R54_pp53_decay_S : pp53_S_Well ->; r_decay * (pp53_S_Well/V_Well) * V_Well
+R55_p21_mRNA_synthesis_S : -> p21_mRNA_S_Well; V_Well * (p_p21_mrna_turn * ((pp53_S_Well/V_Well)/V_Well) / (p_mrna_exp_inh_dox * (Dox_level^6 / (Dox_level^6 + p_mrna_exp_inh_dox_kd^6)) + 1))
+R56_p21_mRNA_decay_S : p21_mRNA_S_Well ->; V_Well * (((p21_mRNA_S_Well/V_Well)/V_Well) * p_p21_mrna_turn)
+R57_p21_synthesis_S : -> p21_S_Well; V_Well * (((p21_mRNA_S_Well/V_Well)/V_Well) * p_p21_turn)
+R58_p21_decay_S : p21_S_Well ->; V_Well * (((p21_S_Well/V_Well)/V_Well) * p_p21_turn)
+R59_Wip1_mRNA_synthesis_S : -> Wip1_mRNA_S_Well; V_Well * (p_wip1_mrna_turn * ((pp53_S_Well/V_Well)/V_Well) / (p_mrna_exp_inh_dox * (Dox_level^6 / (Dox_level^6 + p_mrna_exp_inh_dox_kd^6)) + 1))
+R60_Wip1_mRNA_decay_S : Wip1_mRNA_S_Well ->; V_Well * (((Wip1_mRNA_S_Well/V_Well)/V_Well) * p_wip1_mrna_turn)
+R61_Wip1_synthesis_S : -> Wip1_S_Well; V_Well * (((Wip1_mRNA_S_Well/V_Well)/V_Well) * p_wip1_turn)
+R62_Wip1_decay_S : Wip1_S_Well ->; V_Well * (((Wip1_S_Well/V_Well)/V_Well) * p_wip1_turn)
+R63_yH2AX_act_pATM_S : -> yH2AX_S_Well; V_Well * (((pATM_S_Well/V_Well)/V_Well) * p_h2ax_act_atm * (1 - ((yH2AX_S_Well/V_Well)/V_Well)))
+R64_yH2AX_act_pATR_S : -> yH2AX_S_Well; V_Well * (((pATR_S_Well/V_Well)/V_Well) * p_h2ax_act_atr * (1 - ((yH2AX_S_Well/V_Well)/V_Well)))
+R65_yH2AX_act_pDNAPK_S : -> yH2AX_S_Well; V_Well * (((pDNAPK_S_Well/V_Well)/V_Well) * p_h2ax_act_dnapk * (1 - ((yH2AX_S_Well/V_Well)/V_Well)))
+R66_yH2AX_decay_S : yH2AX_S_Well ->; V_Well * (p_h2ax_dea * ((yH2AX_S_Well/V_Well)/V_Well))
+R67_pATR_act_pATM_G2 : -> pATR_G2_Well; V_Well * (((pATM_G2_Well/V_Well)/V_Well) * p_atr_act_atm * (1 - ((pATR_G2_Well/V_Well)/V_Well)))
+R68_pATR_decay_G2 : pATR_G2_Well ->; r_decay * (pATR_G2_Well/V_Well) * V_Well
+R69_pChk1_act_pATR_G2 : -> pChk1_G2_Well; V_Well * (((pATR_G2_Well/V_Well)/V_Well) * p_chk1_act * (1 - ((pChk1_G2_Well/V_Well)/V_Well)))
+R70_pChk1_decay_G2 : pChk1_G2_Well ->; r_decay * (pChk1_G2_Well/V_Well) * V_Well
+R71_pChk1_dea_Wip1_G2 : pChk1_G2_Well ->; V_Well * (((Wip1_G2_Well/V_Well)/V_Well) * ((pChk1_G2_Well/V_Well)/V_Well) * p_chk1_dea_wip1)
+R72_pATM_act_DSB_G2 : -> pATM_G2_Well; V_Well * (((Cells_DSBDamage_G2_Well/V_Well)/V_Well) * p_atm_act_dsb * (1 - ((pATM_G2_Well/V_Well)/V_Well)) / (((Cells_Well/V_Well)/V_Well) + 2 * ((Cells_Cycle_G2_Well/V_Well)/V_Well) + ((Cells_SSBDamage_S_Well/V_Well)/V_Well) + ((Cells_DSBDamage_S_Well/V_Well)/V_Well) + ((Cells_DSBDamage_G2_Well/V_Well)/V_Well) + ((Cells_Apo_Well/V_Well)/V_Well) + ((Cells_Apo1_Well/V_Well)/V_Well) + ((Cells_Apo2_Well/V_Well)/V_Well) + ((Cells_Apo3_Well/V_Well)/V_Well) + ((Cells_Apo4_Well/V_Well)/V_Well) + ((Cells_Apo_ReOx_Well/V_Well)/V_Well)))
+R73_pATM_decay_G2 : pATM_G2_Well ->; r_decay * (pATM_G2_Well/V_Well) * V_Well
+R74_pChk2_act_pATM_G2 : -> pChk2_G2_Well; V_Well * (((pATM_G2_Well/V_Well)/V_Well) * p_chk2_act * (1 - ((pChk2_G2_Well/V_Well)/V_Well)))
+R75_pChk2_decay_G2 : pChk2_G2_Well ->; r_decay * (pChk2_G2_Well/V_Well) * V_Well
+R76_pChk2_dea_Wip1_G2 : pChk2_G2_Well ->; V_Well * (((Wip1_G2_Well/V_Well)/V_Well) * ((pChk2_G2_Well/V_Well)/V_Well) * p_chk2_dea_wip1)
+R77_pDNAPK_act_DSB_G2 : -> pDNAPK_G2_Well; V_Well * (((Cells_DSBDamage_G2_Well/V_Well)/V_Well) * p_dnapk_act * (1 - ((pDNAPK_G2_Well/V_Well)/V_Well)) / (((Cells_Well/V_Well)/V_Well) + 2 * ((Cells_Cycle_G2_Well/V_Well)/V_Well) + ((Cells_SSBDamage_S_Well/V_Well)/V_Well) + ((Cells_DSBDamage_S_Well/V_Well)/V_Well) + ((Cells_DSBDamage_G2_Well/V_Well)/V_Well) + ((Cells_Apo_Well/V_Well)/V_Well) + ((Cells_Apo1_Well/V_Well)/V_Well) + ((Cells_Apo2_Well/V_Well)/V_Well) + ((Cells_Apo3_Well/V_Well)/V_Well) + ((Cells_Apo4_Well/V_Well)/V_Well) + ((Cells_Apo_ReOx_Well/V_Well)/V_Well)))
+R78_pDNAPK_decay_G2 : pDNAPK_G2_Well ->; r_decay * (pDNAPK_G2_Well/V_Well) * V_Well
+R79_pDNAPK_dea_Wip1_G2 : pDNAPK_G2_Well ->; V_Well * (((Wip1_G2_Well/V_Well)/V_Well) * ((pDNAPK_G2_Well/V_Well)/V_Well) * p_dnapk_dea_wip1)
+R80_pp53_act_pATR_G2 : -> pp53_G2_Well; V_Well * (((pATR_G2_Well/V_Well)/V_Well) * p_p53_act_atr * (1 - ((pp53_G2_Well/V_Well)/V_Well)))
+R81_pp53_act_pChk1_G2 : -> pp53_G2_Well; V_Well * (((pChk1_G2_Well/V_Well)/V_Well) * p_p53_act_chk1 * (1 - ((pp53_G2_Well/V_Well)/V_Well)))
+R82_pp53_act_pATM_G2 : -> pp53_G2_Well; V_Well * (((pATM_G2_Well/V_Well)/V_Well) * p_p53_act_atm * (1 - ((pp53_G2_Well/V_Well)/V_Well)))
+R83_pp53_act_pChk2_G2 : -> pp53_G2_Well; V_Well * (((pChk2_G2_Well/V_Well)/V_Well) * p_p53_act_chk2 * (1 - ((pp53_G2_Well/V_Well)/V_Well)))
+R84_pp53_decay_G2 : pp53_G2_Well ->; r_decay * (pp53_G2_Well/V_Well) * V_Well
+R85_p21_mRNA_synthesis_G2 : -> p21_mRNA_G2_Well; V_Well * (p_p21_mrna_turn * ((pp53_G2_Well/V_Well)/V_Well) / (p_mrna_exp_inh_dox * (Dox_level^6 / (Dox_level^6 + p_mrna_exp_inh_dox_kd^6)) + 1))
+R86_p21_mRNA_decay_G2 : p21_mRNA_G2_Well ->; V_Well * (((p21_mRNA_G2_Well/V_Well)/V_Well) * p_p21_mrna_turn)
+R87_p21_synthesis_G2 : -> p21_G2_Well; V_Well * (((p21_mRNA_G2_Well/V_Well)/V_Well) * p_p21_turn)
+R88_p21_decay_G2 : p21_G2_Well ->; V_Well * (((p21_G2_Well/V_Well)/V_Well) * p_p21_turn)
+R89_Wip1_mRNA_synthesis_G2 : -> Wip1_mRNA_G2_Well; V_Well * (p_wip1_mrna_turn * ((pp53_G2_Well/V_Well)/V_Well) / (p_mrna_exp_inh_dox * (Dox_level^6 / (Dox_level^6 + p_mrna_exp_inh_dox_kd^6)) + 1))
+R90_Wip1_mRNA_decay_G2 : Wip1_mRNA_G2_Well ->; V_Well * (((Wip1_mRNA_G2_Well/V_Well)/V_Well) * p_wip1_mrna_turn)
+R91_Wip1_synthesis_G2 : -> Wip1_G2_Well; V_Well * (((Wip1_mRNA_G2_Well/V_Well)/V_Well) * p_wip1_turn)
+R92_Wip1_decay_G2 : Wip1_G2_Well ->; V_Well * (((Wip1_G2_Well/V_Well)/V_Well) * p_wip1_turn)
+R93_yH2AX_act_pATM_G2 : -> yH2AX_G2_Well; V_Well * (((pATM_G2_Well/V_Well)/V_Well) * p_h2ax_act_atm * (1 - ((yH2AX_G2_Well/V_Well)/V_Well)))
+R94_yH2AX_act_pATR_G2 : -> yH2AX_G2_Well; V_Well * (((pATR_G2_Well/V_Well)/V_Well) * p_h2ax_act_atr * (1 - ((yH2AX_G2_Well/V_Well)/V_Well)))
+R95_yH2AX_act_pDNAPK_G2 : -> yH2AX_G2_Well; V_Well * (((pDNAPK_G2_Well/V_Well)/V_Well) * p_h2ax_act_dnapk * (1 - ((yH2AX_G2_Well/V_Well)/V_Well)))
+R96_yH2AX_decay_G2 : yH2AX_G2_Well ->; V_Well * (p_h2ax_dea * ((yH2AX_G2_Well/V_Well)/V_Well))

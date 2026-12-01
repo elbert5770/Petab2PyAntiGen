@@ -285,3 +285,11 @@ def armistead_petab():
     if not (d / "problem.yaml").exists():
         pytest.skip(f"PEtab Armistead_CellDeathDis2024 not found at {d} (set PETAB_BENCHMARK_DIR)")
     return d
+
+
+@pytest.fixture(scope="session")
+def alkan_petab():
+    d = BENCHMARK / "problems" / "Alkan_SciSignal2018" / "v1"
+    if not (d / "problem.yaml").exists():
+        pytest.skip(f"PEtab Alkan_SciSignal2018 not found at {d} (set PETAB_BENCHMARK_DIR)")
+    return d
