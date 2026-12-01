@@ -82,11 +82,33 @@ def signal_noise(problem) -> bool:
     return any("__y" in noise_formula_of(o) or _noise_uses_parameters(problem, o) for _, o in problem.observables.iterrows())
 
 
+def profiled_noise(problem) -> set:
+    """In a problem whose noise is a formula of estimated parameters for some observables (Bachmann: ``sd_STAT5_au + sd_pSTAT5_socs3oe``), the estimated noise parameters that are the WHOLE noise of the rows
+    that use them and that no such formula uses: PEtab's shared sigma per observable group, which the engine profiles out (the others are fitted with the rest). Empty when every noise is a formula
+    (Fiedler, Isensee)."""
+    meas, table = problem.measurements, problem.parameters
+    if "noiseParameters" not in meas:
+        return set()
+    declared_obs = {o for o, row in problem.observables.iterrows() if "__y" in noise_formula_of(row) or _noise_uses_parameters(problem, row)}
+    if not declared_obs:
+        return set()
+    used_by_formulas, whole = set(), {}
+    for o, v in zip(meas["observableId"], meas["noiseParameters"]):
+        ids = [] if pd.isna(v) else [q.strip() for q in str(v).split(";") if q.strip() and not _is_number(q.strip())]
+        if o in declared_obs:
+            used_by_formulas.update(ids)
+        elif len(ids) == 1 and str(v).strip() == ids[0]:
+            whole[ids[0]] = True
+        else:
+            used_by_formulas.update(ids)
+    return {p for p in whole if p not in used_by_formulas and p in table.index and int(table.loc[p, "estimate"]) == 1}
+
+
 def noise_names(problem) -> set:
     """The ESTIMATED noise parameters: they are not model parameters, and the score puts each at its ML value (none when the noise depends on the
     signal: they are fitted parameters then, see :func:`signal_noise`)."""
     if signal_noise(problem):
-        return set()
+        return profiled_noise(problem)
     return _noise_ids(problem) - set(known_sigmas(problem)) | ({"sigma"} if "sigma" in _noise_ids(problem) else set())
 
 
@@ -123,7 +145,10 @@ def score(problem, params: dict, bounded: bool = True, joint: bool = False) -> d
     (``sigma_at_bound`` names it); ``bounded=False`` leaves it profiled, which is what the engine does.
     """
     if signal_noise(problem):
-        return _score_signal_noise(problem, params)
+        prof = profiled_noise(problem)
+        if prof and joint:
+            return _score_signal_noise(problem, params, noise_kind="joint")
+        return _score_mixed(problem, params, prof, bounded) if prof else _score_signal_noise(problem, params)
     if joint:                                   # the fit carries its noise parameters (see carries_noise): PEtab's full likelihood, estimated jointly
         return _score_signal_noise(problem, params, noise_kind="joint")
     noise = noise_names(problem)
@@ -178,6 +203,43 @@ def score(problem, params: dict, bounded: bool = True, joint: bool = False) -> d
             + 0.5 * sum(len(r) for g, r in sims.groupby(key) if g not in known and g not in clipped),
             # what profiling a sigma leaves out of the NLL: a fit that carries its sigmas (noise_model "joint") has the full likelihood, n_g/2 more per estimated group
             "profile_const": 0.5 * sum(len(r) for g, r in sims.groupby(key) if g not in known and g not in clipped)}
+
+
+def _score_mixed(problem, params: dict, prof: set, bounded: bool = True) -> dict:
+    """The score when some noise parameters are profiled (``prof``: each is the whole noise of the rows that use it) and the others are formulas of fitted parameters (Bachmann): the
+    profiled groups give ``(n/2) ln(SSE/n)``, every other row ``ln(sigma) + res^2 / (2 sigma^2)`` with its sigma from the formula at ``params``."""
+    sims = simulate_petab(problem, {k: v for k, v in params.items() if k not in prof})
+    pars = {**nominal_values(problem), **params}
+    kind = sims["observableId"].map(lambda o: str(problem.observables.loc[o].get("observableTransformation", "lin")))
+    res = np.array([_transform(m, k) - _transform(y, k) for m, y, k in zip(sims["measurement"], sims["simulation"], kind)])
+    jac = float(sum(math.log(m) if k == "log" else math.log(m * math.log(10)) if k == "log10" else 0.0 for m, k in zip(sims["measurement"], kind)))
+    group = sims["noiseParameters"].astype(str).str.strip()
+    table = problem.parameters
+    nll, sigmas, clipped, n_profiled = 0.0, [], [], 0
+    for g in sorted(prof):
+        idx = np.flatnonzero((group == g).values)
+        sse, n = float((res[idx] ** 2).sum()), len(idx)
+        sg = math.sqrt(sse / n)
+        lo, hi = float(table.loc[g, "lowerBound"]), float(table.loc[g, "upperBound"])
+        if bounded and not lo <= sg <= hi:
+            sg = min(max(sg, lo), hi)
+            clipped.append(g)
+            nll += n * math.log(sg) + sse / (2 * sg * sg) - 0.5 * n
+        else:
+            nll += 0.5 * n * math.log(sse / n)
+            n_profiled += n
+        sigmas.append(sg)
+    for i in np.flatnonzero(~group.isin(prof).values):
+        row = sims.iloc[i]
+        sg = float(_eval(noise_formula_of(problem.observables.loc[row["observableId"]]), {**pars, **placeholders(row, pars, "noise", "noiseParameters"), "__y": float(row["simulation"])}))
+        nll += math.log(sg) + res[i] ** 2 / (2 * sg * sg)
+        sigmas.append(sg)
+    prior_nll, prior_const = prior_terms(problem, params)
+    nll += prior_nll
+    n_all = len(sims)
+    return {"sse": float((res ** 2).sum()), "sigma_ml": float(np.median(sigmas)), "n_sigmas": len(sigmas), "nll": nll, "sigma_at_bound": clipped, "prior_nll": prior_nll,
+            "n_estimated": len(prof), "noise_model": "mixed", "profile_const": 0.5 * n_profiled,
+            "neg_log_l": nll + 0.5 * n_all * math.log(2 * math.pi) + jac + prior_const + 0.5 * n_profiled}
 
 
 def _score_signal_noise(problem, params: dict, noise_kind: str = "signal") -> dict:

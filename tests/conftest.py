@@ -269,3 +269,11 @@ def beer_petab():
     if not (d / "problem.yaml").exists():
         pytest.skip(f"PEtab Beer_MolBioSystems2014 not found at {d} (set PETAB_BENCHMARK_DIR)")
     return d
+
+
+@pytest.fixture(scope="session")
+def bachmann_petab():
+    d = BENCHMARK / "problems" / "Bachmann_MSB2011" / "v1"
+    if not (d / "problem.yaml").exists():
+        pytest.skip(f"PEtab Bachmann_MSB2011 not found at {d} (set PETAB_BENCHMARK_DIR)")
+    return d

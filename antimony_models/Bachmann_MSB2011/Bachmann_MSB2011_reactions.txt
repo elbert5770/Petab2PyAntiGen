@@ -1,0 +1,65 @@
+compartment Cyt := V_Cyt
+compartment Nuc := V_Nuc
+
+substanceOnly species CISRNA_Cyt in Cyt
+substanceOnly species CIS_Cyt in Cyt
+substanceOnly species CISnRNA1_Nuc in Nuc
+substanceOnly species CISnRNA2_Nuc in Nuc
+substanceOnly species CISnRNA3_Nuc in Nuc
+substanceOnly species CISnRNA4_Nuc in Nuc
+substanceOnly species CISnRNA5_Nuc in Nuc
+substanceOnly species EpoRJAK2_CIS_Cyt in Cyt
+substanceOnly species EpoRJAK2_Cyt in Cyt
+substanceOnly species EpoRpJAK2_Cyt in Cyt
+substanceOnly species SHP1Act_Cyt in Cyt
+substanceOnly species SHP1_Cyt in Cyt
+substanceOnly species SOCS3RNA_Cyt in Cyt
+substanceOnly species SOCS3_Cyt in Cyt
+substanceOnly species SOCS3nRNA1_Nuc in Nuc
+substanceOnly species SOCS3nRNA2_Nuc in Nuc
+substanceOnly species SOCS3nRNA3_Nuc in Nuc
+substanceOnly species SOCS3nRNA4_Nuc in Nuc
+substanceOnly species SOCS3nRNA5_Nuc in Nuc
+substanceOnly species STAT5_Cyt in Cyt
+substanceOnly species npSTAT5_Nuc in Nuc
+substanceOnly species p12EpoRpJAK2_Cyt in Cyt
+substanceOnly species p1EpoRpJAK2_Cyt in Cyt
+substanceOnly species p2EpoRpJAK2_Cyt in Cyt
+substanceOnly species pSTAT5_Cyt in Cyt
+
+EpoRJAK2_phosphorylation : EpoRJAK2_Cyt -> EpoRpJAK2_Cyt; V_Cyt * (Epo * (EpoRJAK2_Cyt/V_Cyt) * JAK2ActEpo / ((SOCS3_Cyt/V_Cyt) * SOCS3Inh / SOCS3Eqc + 1))
+EpoRpJAK2_dephosphorylation : EpoRpJAK2_Cyt -> EpoRJAK2_Cyt; V_Cyt * ((EpoRpJAK2_Cyt/V_Cyt) * JAK2EpoRDeaSHP1 * (SHP1Act_Cyt/V_Cyt) / init_SHP1)
+EpoRpJAK2_to_p1 : EpoRpJAK2_Cyt -> p1EpoRpJAK2_Cyt; V_Cyt * ((EpoRpJAK2_Cyt/V_Cyt) * EpoRActJAK2 / ((SOCS3_Cyt/V_Cyt) * SOCS3Inh / SOCS3Eqc + 1))
+EpoRpJAK2_to_p2 : EpoRpJAK2_Cyt -> p2EpoRpJAK2_Cyt; V_Cyt * (3 * (EpoRpJAK2_Cyt/V_Cyt) * EpoRActJAK2 / (((SOCS3_Cyt/V_Cyt) * SOCS3Inh / SOCS3Eqc + 1) * (EpoRCISInh * (EpoRJAK2_CIS_Cyt/V_Cyt) + 1)))
+p1_to_p12 : p1EpoRpJAK2_Cyt -> p12EpoRpJAK2_Cyt; V_Cyt * (3 * EpoRActJAK2 * (p1EpoRpJAK2_Cyt/V_Cyt) / (((SOCS3_Cyt/V_Cyt) * SOCS3Inh / SOCS3Eqc + 1) * (EpoRCISInh * (EpoRJAK2_CIS_Cyt/V_Cyt) + 1)))
+p2_to_p12 : p2EpoRpJAK2_Cyt -> p12EpoRpJAK2_Cyt; V_Cyt * (EpoRActJAK2 * (p2EpoRpJAK2_Cyt/V_Cyt) / ((SOCS3_Cyt/V_Cyt) * SOCS3Inh / SOCS3Eqc + 1))
+p1_dephosphorylation : p1EpoRpJAK2_Cyt -> EpoRJAK2_Cyt; V_Cyt * (JAK2EpoRDeaSHP1 * (SHP1Act_Cyt/V_Cyt) * (p1EpoRpJAK2_Cyt/V_Cyt) / init_SHP1)
+p2_dephosphorylation : p2EpoRpJAK2_Cyt -> EpoRJAK2_Cyt; V_Cyt * (JAK2EpoRDeaSHP1 * (SHP1Act_Cyt/V_Cyt) * (p2EpoRpJAK2_Cyt/V_Cyt) / init_SHP1)
+p12_dephosphorylation : p12EpoRpJAK2_Cyt -> EpoRJAK2_Cyt; V_Cyt * (JAK2EpoRDeaSHP1 * (SHP1Act_Cyt/V_Cyt) * (p12EpoRpJAK2_Cyt/V_Cyt) / init_SHP1)
+EpoRJAK2_CIS_removal : EpoRJAK2_CIS_Cyt ->; V_Cyt * ((EpoRJAK2_CIS_Cyt/V_Cyt) * EpoRCISRemove * ((p12EpoRpJAK2_Cyt/V_Cyt) + (p1EpoRpJAK2_Cyt/V_Cyt)) / init_EpoRJAK2)
+SHP1_activation : SHP1_Cyt -> SHP1Act_Cyt; V_Cyt * ((SHP1_Cyt/V_Cyt) * SHP1ActEpoR * ((EpoRpJAK2_Cyt/V_Cyt) + (p12EpoRpJAK2_Cyt/V_Cyt) + (p1EpoRpJAK2_Cyt/V_Cyt) + (p2EpoRpJAK2_Cyt/V_Cyt)) / init_EpoRJAK2)
+SHP1_deactivation : SHP1Act_Cyt -> SHP1_Cyt; V_Cyt * SHP1Dea * (SHP1Act_Cyt/V_Cyt)
+STAT5_phosphorylation_by_JAK2 : STAT5_Cyt -> pSTAT5_Cyt; V_Cyt * ((STAT5_Cyt/V_Cyt) * STAT5ActJAK2 * ((EpoRpJAK2_Cyt/V_Cyt) + (p12EpoRpJAK2_Cyt/V_Cyt) + (p1EpoRpJAK2_Cyt/V_Cyt) + (p2EpoRpJAK2_Cyt/V_Cyt)) / (init_EpoRJAK2 * ((SOCS3_Cyt/V_Cyt) * SOCS3Inh / SOCS3Eqc + 1)))
+STAT5_phosphorylation_by_receptor : STAT5_Cyt -> pSTAT5_Cyt; V_Cyt * ((STAT5_Cyt/V_Cyt) * STAT5ActEpoR * ((p12EpoRpJAK2_Cyt/V_Cyt) + (p1EpoRpJAK2_Cyt/V_Cyt))^2 / (init_EpoRJAK2^2 * ((SOCS3_Cyt/V_Cyt) * SOCS3Inh / SOCS3Eqc + 1) * ((CIS_Cyt/V_Cyt) * CISInh / CISEqc + 1)))
+pSTAT5_import : pSTAT5_Cyt -> npSTAT5_Nuc; V_Cyt * STAT5Imp * (pSTAT5_Cyt/V_Cyt)
+npSTAT5_export : npSTAT5_Nuc -> STAT5_Cyt; V_Nuc * STAT5Exp * (npSTAT5_Nuc/V_Nuc)
+CIS_transcription : -> CISnRNA1_Nuc; V_Nuc * (CISRNAEqc * CISRNATurn * (npSTAT5_Nuc/V_Nuc) * ActD / init_STAT5)
+CISnRNA1_to_2 : CISnRNA1_Nuc -> CISnRNA2_Nuc; V_Nuc * (CISnRNA1_Nuc/V_Nuc) * CISRNADelay
+CISnRNA2_to_3 : CISnRNA2_Nuc -> CISnRNA3_Nuc; V_Nuc * (CISnRNA2_Nuc/V_Nuc) * CISRNADelay
+CISnRNA3_to_4 : CISnRNA3_Nuc -> CISnRNA4_Nuc; V_Nuc * (CISnRNA3_Nuc/V_Nuc) * CISRNADelay
+CISnRNA4_to_5 : CISnRNA4_Nuc -> CISnRNA5_Nuc; V_Nuc * (CISnRNA4_Nuc/V_Nuc) * CISRNADelay
+CISnRNA5_export : CISnRNA5_Nuc -> CISRNA_Cyt; V_Nuc * (CISnRNA5_Nuc/V_Nuc) * CISRNADelay
+CISRNA_degradation : CISRNA_Cyt ->; V_Cyt * (CISRNA_Cyt/V_Cyt) * CISRNATurn
+CIS_translation : -> CIS_Cyt; V_Cyt * ((CISRNA_Cyt/V_Cyt) * CISEqc * CISTurn / CISRNAEqc)
+CIS_degradation : CIS_Cyt ->; V_Cyt * (CIS_Cyt/V_Cyt) * CISTurn
+SOCS3_transcription : -> SOCS3nRNA1_Nuc; V_Nuc * (SOCS3RNAEqc * SOCS3RNATurn * (npSTAT5_Nuc/V_Nuc) * ActD / init_STAT5)
+SOCS3nRNA1_to_2 : SOCS3nRNA1_Nuc -> SOCS3nRNA2_Nuc; V_Nuc * (SOCS3nRNA1_Nuc/V_Nuc) * SOCS3RNADelay
+SOCS3nRNA2_to_3 : SOCS3nRNA2_Nuc -> SOCS3nRNA3_Nuc; V_Nuc * (SOCS3nRNA2_Nuc/V_Nuc) * SOCS3RNADelay
+SOCS3nRNA3_to_4 : SOCS3nRNA3_Nuc -> SOCS3nRNA4_Nuc; V_Nuc * (SOCS3nRNA3_Nuc/V_Nuc) * SOCS3RNADelay
+SOCS3nRNA4_to_5 : SOCS3nRNA4_Nuc -> SOCS3nRNA5_Nuc; V_Nuc * (SOCS3nRNA4_Nuc/V_Nuc) * SOCS3RNADelay
+SOCS3nRNA5_export : SOCS3nRNA5_Nuc -> SOCS3RNA_Cyt; V_Nuc * (SOCS3nRNA5_Nuc/V_Nuc) * SOCS3RNADelay
+SOCS3RNA_degradation : SOCS3RNA_Cyt ->; V_Cyt * (SOCS3RNA_Cyt/V_Cyt) * SOCS3RNATurn
+SOCS3_translation : -> SOCS3_Cyt; V_Cyt * ((SOCS3RNA_Cyt/V_Cyt) * SOCS3Eqc * SOCS3Turn / SOCS3RNAEqc)
+SOCS3_degradation : SOCS3_Cyt ->; V_Cyt * (SOCS3_Cyt/V_Cyt) * SOCS3Turn
+CIS_overexpression : -> CIS_Cyt; V_Cyt * CISEqc * CISTurn * CISEqcOE * CISoe
+SOCS3_overexpression : -> SOCS3_Cyt; V_Cyt * SOCS3oe * SOCS3Eqc * SOCS3Turn * SOCS3EqcOE
