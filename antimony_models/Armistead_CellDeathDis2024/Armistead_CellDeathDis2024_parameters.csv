@@ -1,0 +1,21 @@
+Parameter,Value,Units,Comment
+V_Cell,1.0,,volume of the compartment
+S_on,1.0,,set by each condition
+init_Sphinga,0.000732,,set by each condition
+init_Cer,0.988,,set by each condition
+init_Sphingo,0.000395,,set by each condition
+init_S1P,1.551,,set by each condition
+k00,0.2380825042587659,,estimated
+k0,999.9999277151476,,estimated
+k_d,0.9067726310954474,,estimated
+k1,0.3011283251370408,,estimated
+k2,999.9972374722312,,estimated
+k3,0.0010000471839981,,estimated
+k4,2.3616885412588227,,estimated
+k5,0.0010007718402407,,estimated
+alpha_hai1a,0.5000000538784732,,estimated
+alpha_cer,-0.327493798071068,,estimated
+sd_Sphinga_obs,0.0881292786235259,,estimated
+sd_Cer_obs,0.0917316172137666,,estimated
+sd_Sphingo_obs,0.1318419361692151,,estimated
+sd_S1P_obs,0.0974467251675001,,estimated

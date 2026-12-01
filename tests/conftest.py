@@ -277,3 +277,11 @@ def bachmann_petab():
     if not (d / "problem.yaml").exists():
         pytest.skip(f"PEtab Bachmann_MSB2011 not found at {d} (set PETAB_BENCHMARK_DIR)")
     return d
+
+
+@pytest.fixture(scope="session")
+def armistead_petab():
+    d = BENCHMARK / "problems" / "Armistead_CellDeathDis2024" / "v1"
+    if not (d / "problem.yaml").exists():
+        pytest.skip(f"PEtab Armistead_CellDeathDis2024 not found at {d} (set PETAB_BENCHMARK_DIR)")
+    return d

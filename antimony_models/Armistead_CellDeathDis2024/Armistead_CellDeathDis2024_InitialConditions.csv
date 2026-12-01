@@ -1,0 +1,5 @@
+Species,InitialCondition,Units,Comment
+Sphinga_Cell,init_Sphinga * V_Cell,,
+Cer_Cell,init_Cer * V_Cell,,
+Sphingo_Cell,init_Sphingo * V_Cell,,
+S1P_Cell,init_S1P * V_Cell,,

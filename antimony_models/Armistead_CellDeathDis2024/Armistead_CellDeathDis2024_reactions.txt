@@ -1,0 +1,15 @@
+compartment Cell := V_Cell
+
+substanceOnly species Cer_Cell in Cell
+substanceOnly species S1P_Cell in Cell
+substanceOnly species Sphinga_Cell in Cell
+substanceOnly species Sphingo_Cell in Cell
+
+R1_Sphinga_synthesis : -> Sphinga_Cell; V_Cell * k00 * (1 + S_on * alpha_cer)
+R2_Sphinga_to_Cer : Sphinga_Cell -> Cer_Cell; k0 * (Sphinga_Cell/V_Cell) * V_Cell
+R3_Cer_to_Sphingo : Cer_Cell -> Sphingo_Cell; k1 * (Cer_Cell/V_Cell) * V_Cell
+R4_Sphingo_to_Cer : Sphingo_Cell -> Cer_Cell; k2 * (Sphingo_Cell/V_Cell) * V_Cell
+R5_Cer_degradation : Cer_Cell ->; k_d * (Cer_Cell/V_Cell) * V_Cell
+R6_Sphingo_to_S1P : Sphingo_Cell -> S1P_Cell; V_Cell * k3 * (1 - S_on * alpha_hai1a) * (Sphingo_Cell/V_Cell)
+R7_S1P_to_Sphingo : S1P_Cell -> Sphingo_Cell; k4 * (S1P_Cell/V_Cell) * V_Cell
+R8_S1P_degradation : S1P_Cell ->; k5 * (S1P_Cell/V_Cell) * V_Cell

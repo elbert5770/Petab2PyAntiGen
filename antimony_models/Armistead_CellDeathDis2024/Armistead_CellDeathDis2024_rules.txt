@@ -1,0 +1,8 @@
+Sphinga_obs := Sphinga_Cell / V_Cell
+noise_Sphinga_obs := sd_Sphinga_obs * Sphinga_obs
+Cer_obs := Cer_Cell / V_Cell
+noise_Cer_obs := sd_Cer_obs * Cer_obs
+Sphingo_obs := Sphingo_Cell / V_Cell
+noise_Sphingo_obs := sd_Sphingo_obs * Sphingo_obs
+S1P_obs := S1P_Cell / V_Cell
+noise_S1P_obs := sd_S1P_obs * S1P_obs
