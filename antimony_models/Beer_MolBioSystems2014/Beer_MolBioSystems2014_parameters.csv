@@ -1,0 +1,78 @@
+Parameter,Value,Units,Comment
+V_Medium,1.0,,volume of the compartment
+Bacmax,0.627258497884162,,set by each condition
+beta,0.006240568160694,,set by each condition
+kdegi,0.010700824999592,,set by each condition
+kdim,7.67023154667708e-05,,set by each condition
+ksyn,0.005025909238224,,set by each condition
+tau,1044.52421452662,,set by each condition
+init_Bac,0.013816608995338,,estimated
+Bacmax_typeIDT1_ExpID1,0.690284078913072,,estimated: a condition uses it
+Bacmax_typeIDT1_ExpID2,0.686559360559314,,estimated: a condition uses it
+Bacmax_typeIDT1_ExpID3,0.681379272137127,,estimated: a condition uses it
+Bacmax_typeIDT1_ExpID4,0.689753205882903,,estimated: a condition uses it
+Bacmax_typeIDT1_ExpID5,0.715029075759644,,estimated: a condition uses it
+Bacmax_typeIDT1_ExpID6,0.722510272365865,,estimated: a condition uses it
+Bacmax_typeIDT3_ExpID1,0.858021733557635,,estimated: a condition uses it
+Bacmax_typeIDT3_ExpID2,0.992966373281161,,estimated: a condition uses it
+Bacmax_typeIDT3_ExpID3,0.948424949688061,,estimated: a condition uses it
+Bacmax_typeIDT3_ExpID4,0.850142395850864,,estimated: a condition uses it
+Bacmax_typeIDT3_ExpID5,0.938152168805454,,estimated: a condition uses it
+Bacmax_typeIDT3_ExpID6,0.821652094951978,,estimated: a condition uses it
+Bacmax_typeIDT5_ExpID1,0.815597211556127,,estimated: a condition uses it
+Bacmax_typeIDT5_ExpID2,0.835041084602459,,estimated: a condition uses it
+Bacmax_typeIDT5_ExpID3,0.816959394986618,,estimated: a condition uses it
+Bacmax_typeIDT5_ExpID4,0.821771993968611,,estimated: a condition uses it
+Bacmax_typeIDT5_ExpID5,0.812982240337939,,estimated: a condition uses it
+Bacmax_typeIDT5_ExpID6,0.840059251638254,,estimated: a condition uses it
+Bacmax_typeIDwt_ExpID4,0.627258497884162,,estimated: a condition uses it
+beta_typeIDT1_ExpID1,0.003681582229086,,estimated: a condition uses it
+beta_typeIDT1_ExpID2,0.003719534202825,,estimated: a condition uses it
+beta_typeIDT1_ExpID3,0.003729595354247,,estimated: a condition uses it
+beta_typeIDT1_ExpID4,0.003721065534692,,estimated: a condition uses it
+beta_typeIDT1_ExpID5,0.003672433123878,,estimated: a condition uses it
+beta_typeIDT1_ExpID6,0.003559835717311,,estimated: a condition uses it
+beta_typeIDT3_ExpID1,0.002183139734286,,estimated: a condition uses it
+beta_typeIDT3_ExpID2,0.002164162384219,,estimated: a condition uses it
+beta_typeIDT3_ExpID3,0.002150623215474,,estimated: a condition uses it
+beta_typeIDT3_ExpID4,0.002221651599144,,estimated: a condition uses it
+beta_typeIDT3_ExpID5,0.002094505924306,,estimated: a condition uses it
+beta_typeIDT3_ExpID6,0.002118019861794,,estimated: a condition uses it
+beta_typeIDT5_ExpID1,0.005596426430683,,estimated: a condition uses it
+beta_typeIDT5_ExpID2,0.004185783637797,,estimated: a condition uses it
+beta_typeIDT5_ExpID3,0.004177196195634,,estimated: a condition uses it
+beta_typeIDT5_ExpID4,0.004097660547909,,estimated: a condition uses it
+beta_typeIDT5_ExpID5,0.0047433486867,,estimated: a condition uses it
+beta_typeIDT5_ExpID6,0.003891156360938,,estimated: a condition uses it
+beta_typeIDwt_ExpID4,0.006240568160694,,estimated: a condition uses it
+kdegi_typeIDT1,0.003122537258986,,estimated: a condition uses it
+kdegi_typeIDT3,0.003944678241777,,estimated: a condition uses it
+kdegi_typeIDT5,3.84500512404274,,estimated: a condition uses it
+kdegi_typeIDwt,0.010700824999592,,estimated: a condition uses it
+kdim_typeIDT1,5.83250831890056e-05,,estimated: a condition uses it
+kdim_typeIDT3,0.001677567484834,,estimated: a condition uses it
+kdim_typeIDT5,18.1949646811653,,estimated: a condition uses it
+kdim_typeIDwt,7.67023154667708e-05,,estimated: a condition uses it
+ksyn_typeIDT1,0.008319481267433,,estimated: a condition uses it
+ksyn_typeIDT3,0.000883074159227,,estimated: a condition uses it
+ksyn_typeIDT5,0.095782898201617,,estimated: a condition uses it
+ksyn_typeIDwt,0.005025909238224,,estimated: a condition uses it
+tau_typeIDT1_ExpID1,0.163686586774761,,estimated: a condition uses it
+tau_typeIDT1_ExpID2,0.055487869019712,,estimated: a condition uses it
+tau_typeIDT1_ExpID3,0.003181239500361,,estimated: a condition uses it
+tau_typeIDT1_ExpID4,2.56941090436867,,estimated: a condition uses it
+tau_typeIDT1_ExpID5,0.064923120511828,,estimated: a condition uses it
+tau_typeIDT1_ExpID6,0.29931942792129,,estimated: a condition uses it
+tau_typeIDT3_ExpID1,0.020024772094431,,estimated: a condition uses it
+tau_typeIDT3_ExpID2,20.2285763267388,,estimated: a condition uses it
+tau_typeIDT3_ExpID3,0.012232114649765,,estimated: a condition uses it
+tau_typeIDT3_ExpID4,36.5402552274508,,estimated: a condition uses it
+tau_typeIDT3_ExpID5,0.000907004547265,,estimated: a condition uses it
+tau_typeIDT3_ExpID6,0.027663606412915,,estimated: a condition uses it
+tau_typeIDT5_ExpID1,223.655024181572,,estimated: a condition uses it
+tau_typeIDT5_ExpID2,0.107117442362155,,estimated: a condition uses it
+tau_typeIDT5_ExpID3,0.001493430452605,,estimated: a condition uses it
+tau_typeIDT5_ExpID4,0.009498406487016,,estimated: a condition uses it
+tau_typeIDT5_ExpID5,152.048602311963,,estimated: a condition uses it
+tau_typeIDT5_ExpID6,0.193284981152434,,estimated: a condition uses it
+tau_typeIDwt_ExpID4,1044.52421452662,,estimated: a condition uses it

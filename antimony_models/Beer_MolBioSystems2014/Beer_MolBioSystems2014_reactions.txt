@@ -1,0 +1,11 @@
+compartment Medium := V_Medium
+
+substanceOnly species Bac_Medium in Medium
+substanceOnly species Glu_Medium in Medium
+substanceOnly species Ind_Medium in Medium
+substanceOnly species cGlu_Medium in Medium
+
+Bac_growth : -> Bac_Medium; V_Medium * ((Bac_Medium/V_Medium) * beta * lag * (Bacmax - (Bac_Medium/V_Medium)) / Bacmax)
+Glu_consumption : -> Glu_Medium; V_Medium * (-(Bac_Medium/V_Medium) * (Glu_Medium/V_Medium) * ksyn)
+cGlu_synthesis : -> cGlu_Medium; V_Medium * ((Bac_Medium/V_Medium) * (Glu_Medium/V_Medium) * ksyn - (cGlu_Medium/V_Medium)^2 * kdim)
+Ind_synthesis : -> Ind_Medium; V_Medium * ((cGlu_Medium/V_Medium)^2 * kdim - (Ind_Medium/V_Medium) * kdegi)

@@ -1,0 +1,3 @@
+lag := piecewise(0, time - tau < 0, 1)
+Bacnorm := Bac_Medium
+IndconcNormRange := Ind_Medium

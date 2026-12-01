@@ -1,0 +1,5 @@
+Species,InitialCondition,Units,Comment
+Bac_Medium,init_Bac,,
+Glu_Medium,10.0,,
+cGlu_Medium,0.0,,
+Ind_Medium,0.0,,

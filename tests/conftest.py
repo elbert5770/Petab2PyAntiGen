@@ -261,3 +261,11 @@ def bertozzi_petab():
     if not (d / "problem.yaml").exists():
         pytest.skip(f"PEtab Bertozzi_PNAS2020 not found at {d} (set PETAB_BENCHMARK_DIR)")
     return d
+
+
+@pytest.fixture(scope="session")
+def beer_petab():
+    d = BENCHMARK / "problems" / "Beer_MolBioSystems2014" / "v1"
+    if not (d / "problem.yaml").exists():
+        pytest.skip(f"PEtab Beer_MolBioSystems2014 not found at {d} (set PETAB_BENCHMARK_DIR)")
+    return d
